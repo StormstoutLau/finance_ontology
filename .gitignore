@@ -1,0 +1,9 @@
+# 解释器瞬时产物（以 PYTHONDONTWRITEBYTECODE=1 抑制，此处兜底）
+__pycache__/
+*.pyc
+
+# 会话临时区约定：下划线前缀 = 用后即删的取证/脚本/校验输出临时文件，兜底防漏
+_*.py
+_ev_*
+_v_*.txt
+_*.tmp

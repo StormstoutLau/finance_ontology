@@ -1,0 +1,233 @@
+# CODE_WIKI · finance2kg 知识库索引与版本权威源
+
+---
+
+id: F2K-CODE-WIKI
+type: framework
+version: 1.7
+status: active
+date: 2026-12-24
+depends: [F2K-SPEC-PROCESS]
+upstream: null
+---
+
+> **定位**：本仓的知识库索引、版本权威源与派生视图载体。**声明 = 机械重数**——本文件 §2.1 的树、§9 的索引行、§10 的 stats 机读块全部由 `scripts\repo_stats.py` 与文件系统对账。
+> **上游权威源**：`%SPEC_WORKFLOW_ROOT%\CODE_WIKI.md`（上游仓的同名文件，**不合并**）。本文件是本仓自维护的对应物。
+
+---
+
+## 1. 快速导航
+
+| 我要看 | 去这里 |
+|--------|--------|
+| 流程宪法 | [SPEC_PROCESS.md](./SPEC_PROCESS.md) |
+| 调研与取证 | [spec/finance2kg-knowledge-engineering/RESEARCH.md](./spec/finance2kg-knowledge-engineering/RESEARCH.md) |
+| 总体设计 | [spec/finance2kg-knowledge-engineering/DESIGN.md](./spec/finance2kg-knowledge-engineering/DESIGN.md) |
+| 实施规格 | [spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md](./spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md) |
+| 验收清单 | [spec/finance2kg-knowledge-engineering/CHECKLIST.md](./spec/finance2kg-knowledge-engineering/CHECKLIST.md) |
+| 证据账本 | [docs/M7_EVIDENCE_LOG.md](./docs/M7_EVIDENCE_LOG.md) |
+| 待办 | [docs/PROGRESS.md](./docs/PROGRESS.md) |
+| 上游符合性判定 | [docs/COMPLIANCE_TABLE.md](./docs/COMPLIANCE_TABLE.md) |
+| 决策索引 | [adr/README.md](./adr/README.md) |
+| 决策登记 | [docs/decisions/DECISION_REGISTRY.md](./docs/decisions/DECISION_REGISTRY.md) |
+| 发现日志 | [docs/discoveries/README.md](./docs/discoveries/README.md) |
+| 独立审查报告 | [docs/audit/INDEPENDENT_PASS_20261223_REPORT.md](./docs/audit/INDEPENDENT_PASS_20261223_REPORT.md) |
+| 独立审查报告（第二轮 · 双基座交叉） | [docs/audit/INDEPENDENT_PASS_20261224_R2_REPORT.md](./docs/audit/INDEPENDENT_PASS_20261224_R2_REPORT.md) |
+| 第二轮审查双会话原始输出 | [docs/audit/INDEPENDENT_PASS_20261224_R2_RAW.txt](./docs/audit/INDEPENDENT_PASS_20261224_R2_RAW.txt) |
+| 第二轮审查哈希基线 | [docs/audit/INDEPENDENT_PASS_20261224_R2_BASELINE.sha256](./docs/audit/INDEPENDENT_PASS_20261224_R2_BASELINE.sha256) |
+| 开发日志 | [docs/dev-log/DEV-LOG-003-independent-pass-r2.md](./docs/dev-log/DEV-LOG-003-independent-pass-r2.md) |
+| 进度落档（当前进度快照） | [docs/dev-log/DEV-LOG-004-progress-archive.md](./docs/dev-log/DEV-LOG-004-progress-archive.md) |
+| P-018 上游裁决包（已受理并裁定） | [docs/audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md](./docs/audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md) |
+| 裁决包只读预审报告 | [docs/audit/P018_UPSTREAM_ADJUDICATION_PREREVIEW.md](./docs/audit/P018_UPSTREAM_ADJUDICATION_PREREVIEW.md) |
+| 上游哈希基线（2026-12-24） | [docs/audit/UPSTREAM_BASELINE_20261224.sha256](./docs/audit/UPSTREAM_BASELINE_20261224.sha256) |
+| 源质量与交叉验证 | [docs/SOURCE_QUALITY_CROSSVALIDATION.md](./docs/SOURCE_QUALITY_CROSSVALIDATION.md) |
+| 低密度高噪音源处理 | [docs/NOISY_SOURCE_EXTRACTION.md](./docs/NOISY_SOURCE_EXTRACTION.md) |
+
+## 2. 仓库结构
+
+### 2.1 目录树
+
+```
+finance2kg/
+├── SPEC_PROCESS.md
+├── CODE_WIKI.md
+├── README.md
+├── VERSION
+├── .pre-commit-config.yaml
+├── .gitattributes      （字节精确：全仓禁用行尾转换，ADR-0006）
+├── .gitignore          （解释器瞬时产物与下划线临时区兜底）
+├── _backup/            （回退件：DESIGN v1.2 改造前快照）
+├── adr/
+│   ├── README.md
+│   ├── ADR-0001-finance2kg-as-downstream-consumer.md
+│   ├── ADR-0002-assertion-grading-and-evidence-ledger.md
+│   ├── ADR-0003-design-only-delivery-boundary.md
+│   ├── ADR-0004-namespace-registration.md
+│   ├── ADR-0005-adopt-spec-workflow-validators.md
+│   └── ADR-0006-git-initialization-and-sanitized-publishing.md
+├── docs/
+│   ├── ASSERTION_EVIDENCE_FRAMEWORK.md
+│   ├── DECISION_RECORD_CONTRACT.md
+│   ├── M7_EVIDENCE_LOG.md
+│   ├── PROGRESS.md
+│   ├── COMPLIANCE_TABLE.md
+│   ├── evidence.svg
+│   ├── SOURCE_QUALITY_CROSSVALIDATION.md
+│   ├── NOISY_SOURCE_EXTRACTION.md
+│   ├── PUBLISHING.md
+│   ├── decisions/DECISION_REGISTRY.md
+│   ├── dev-log/DEV-LOG-001-spec-compliance-rebuild.md
+│   ├── dev-log/DEV-LOG-002-independent-pass.md
+│   ├── dev-log/DEV-LOG-003-independent-pass-r2.md
+│   ├── dev-log/DEV-LOG-004-progress-archive.md
+│   ├── audit/INDEPENDENT_PASS_20261223_TASK.md
+│   ├── audit/INDEPENDENT_PASS_20261223_REPORT.md
+│   ├── audit/INDEPENDENT_PASS_20261223_RAW.txt
+│   ├── audit/INDEPENDENT_PASS_20261223_BASELINE.sha256
+│   ├── audit/UPSTREAM_BASELINE_20261224.sha256
+│   ├── audit/INDEPENDENT_PASS_20261224_R2_TASK.md
+│   ├── audit/INDEPENDENT_PASS_20261224_R2_BASELINE.sha256
+│   ├── audit/INDEPENDENT_PASS_20261224_R2_REPORT.md
+│   ├── audit/INDEPENDENT_PASS_20261224_R2_RAW.txt
+│   ├── audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md
+│   ├── audit/P018_UPSTREAM_ADJUDICATION_PREREVIEW.md
+│   └── discoveries/README.md
+├── scripts/
+│   ├── dc_validator.py
+│   ├── m7_stats.py
+│   ├── repo_stats.py
+│   └── sanitizer.py
+└── spec/
+    ├── templates/         （上游六份模板：RESEARCH / DESIGN / IMPLEMENTATION / CHECKLIST / ADR / DECISION_MATRIX）
+    └── finance2kg-knowledge-engineering/
+        ├── RESEARCH.md
+        ├── DESIGN.md
+        ├── IMPLEMENTATION.md
+        └── CHECKLIST.md
+```
+
+> **省略规则**（2026-12-23 补，承异基座独立审查轮发现 F-11）：本树列**受管制品与治理视图**。① 根目录四份历史制品（`金融投研知识工程体系_架构设计方案.md` 及其 `_v1.0` / `_v1.1` 快照、`设计评审报告_盲区扫描与外部锚点.md`）属**历史快照链**，按上游 P-173 补注「存量不追溯回填」不属 DC 契约面，**按设计不入树**；② `scripts/__pycache__/` 为解释器**瞬时产物**（以 `PYTHONDONTWRITEBYTECODE=1` 抑制），**不入树**；③ `spec/templates/` 六份上游模板以目录 + 文件名并列示，不逐份列行；④ `_backup/` 为回退件，已在树中标注；⑤ `.git/` 为版本控制内部状态（2026-12-26 git 化，ADR-0006），**不入树**。
+
+## 3. 知识库版本线
+
+本仓**两条版本线解耦**（详见 [SPEC_PROCESS §8](./SPEC_PROCESS.md)）：
+
+| 线 | 语义 | 权威位点 |
+|----|------|---------|
+| 制品版本线 | 文档自身 vX.Y | 各文件 front-matter `version` |
+| 知识库版本线 | `ontology_version` / `snapshot_id` / `pipeline_run_id` / `release_version` | [DESIGN.md](./spec/finance2kg-knowledge-engineering/DESIGN.md) §7.1 |
+
+## 4. 命名空间
+
+见 [SPEC_PROCESS §5](./SPEC_PROCESS.md) 的 DC4 登记表。本仓稳定 ID 前缀统一为 `F2K-`（与上游 `FWK-` / `ADR-` 不重号）。
+
+## 5. 门禁
+
+| 校验器 | 覆盖面 | 命令 |
+|-------|-------|------|
+| dc_validator | DC1–DC6 + R7（声明 = 重数） | `python scripts\dc_validator.py` |
+| m7_stats | M7 账本表算术 + hits 块对账 | `python scripts\m7_stats.py` |
+| repo_stats | 派生视图与真值源对账 | `python scripts\repo_stats.py` |
+| sanitizer | 发布仓脱敏投影 + 推送门禁（敏感残留零命中才放行） | `python scripts\sanitizer.py` |
+
+## 6. 门禁声明
+
+当前态：spec feature 目录 1 个；ADR 文件 7 份（6 份 ADR + 1 份索引 README）；开发日志 4 篇；校验脚本 4 个；模板 6 份；门禁 hook 3 道；待办条目 36 项；M7 样本 39 行；形态 II 合计 101 处。
+视图层合计 26 处（含 discoveries 索引与 evidence.svg 节点——上游命名规则 CODE_WIKI|README|evidence.svg 命中），占形态 II 总量 25%。
+
+## 7. 声明载体说明
+
+| 声明 | 载体 | 真值源 | 校验 |
+|------|------|--------|------|
+| 制品计数 | 本文件 §6 | 文件系统枚举 | repo_stats |
+| feature 树与索引 | 本文件 §2.1 / §9 | `spec/` 目录枚举 | repo_stats |
+| 断言计数 | RESEARCH §0 | 全文机械重数 | dc_validator |
+| 验收统计 | CHECKLIST §10.1 | 表算术 | dc_validator |
+| 核验轮次 | M7 §1 | 样本表 | m7_stats |
+| 上游差异 | COMPLIANCE_TABLE | 逐项读数 | 人工 + 上游工具可复核 |
+
+## 8. 变更纪律
+
+承上游：同一文件多次修改**严格串行**；批量编辑后**全覆盖终验 grep（不抽样）**并运行三校验器；**不得手改统计声明**；破坏性操作前备份。
+
+## 9. 文档索引
+
+| 文件 | 版本 | 定位 |
+|------|------|------|
+| [RESEARCH.md](./spec/finance2kg-knowledge-engineering/RESEARCH.md) | v1.11 | 调研与外部取证（Step 1–2；……v1.7 = P-034 合并调研轮：增 A-46 ~ A-49；v1.8 = 支撑审计轮：§3.3 DA 表补 D9–D11、§4.2 补 BS-10/13/14/15/16；v1.9 = P-035/P-036 待办登记轮：DA-9/DA-10 表述更新；v1.10 = P-035 调研轮：增 A-50 ~ A-52、DA-9 支撑强度升「中」；v1.11 = P-036 调研轮：增 A-53 ~ A-55、DA-10 支撑强度升「中」） |
+| [DESIGN.md](./spec/finance2kg-knowledge-engineering/DESIGN.md) | v1.16 | 总体架构设计（Step 3–4；……v1.13 = 引用同步版 7：→ RESEARCH v1.8；v1.14 = 引用同步版 8：→ RESEARCH v1.9；v1.15 = 引用同步版 9：→ RESEARCH v1.10；v1.16 = 引用同步版 10：→ RESEARCH v1.11） |
+| [IMPLEMENTATION.md](./spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md) | v1.13 | 实施规格与复用证据（Step 5–6；v1.10 = 引用同步：基于设计 v1.13 / 基于调研 v1.8；v1.11 = 引用同步：基于设计 v1.14 / 基于调研 v1.9；v1.12 = 引用同步：基于设计 v1.15 / 基于调研 v1.10；v1.13 = 引用同步：基于设计 v1.16 / 基于调研 v1.11） |
+| [CHECKLIST.md](./spec/finance2kg-knowledge-engineering/CHECKLIST.md) | v1.14 | 审查验收清单（Step 7–8、10；v1.10 = 引用同步：基于实施 v1.10 / 基于设计 v1.13；v1.11 = 引用同步：基于实施 v1.11 / 基于设计 v1.14；v1.12 = 引用同步：基于实施 v1.12 / 基于设计 v1.15；v1.13 = 引用同步：基于实施 v1.13 / 基于设计 v1.16；v1.14 = git 化轮：已知偏差清单 C-3 / C-9 表述更新） |
+| [SPEC_PROCESS.md](./SPEC_PROCESS.md) | v1.4 | 本仓流程宪法（v1.3 钉住上游 v1.8.2 / v1.5.0 / v1.13；v1.4 = Step 9 条件性裁剪语义精确化：对当前总纲调研批次任务不适用、总纲定版后按路线图执行细化实施时适用） |
+| [docs/M7_EVIDENCE_LOG.md](./docs/M7_EVIDENCE_LOG.md) | v1.22 | 证据账本（……v1.18 增样本 35 总纲支撑覆盖审计轮；v1.19 增样本 36 设计决策支撑待办登记轮；v1.20 增样本 37 D9 PIT 专项调研轮；v1.21 增样本 38 D10 证据综合层专项调研轮；v1.22 增样本 39 git 初始化与脱敏发布落地轮） |
+| [docs/PROGRESS.md](./docs/PROGRESS.md) | v1.18 | 待办与任务状态（……v1.14 = P-034 合并调研轮结案：P-034 done，残余边界 5 → 4 条；v1.15 = 设计决策支撑待办登记轮：新增 P-035 / P-036，残余边界 4 → 6 条；v1.16 = P-035 调研轮结案：P-035 done、F2K-DIS-024 转 resolved，残余边界 6 → 5 条；v1.17 = P-036 调研轮结案：P-036 done、F2K-DIS-025 转 resolved，残余边界 5 → 4 条；v1.18 = git 化与脱敏发布轮：P-023 前置更新 + 发布纪律注记（ADR-0006） |
+| [docs/COMPLIANCE_TABLE.md](./docs/COMPLIANCE_TABLE.md) | v1.17 | 上游符合性判定表（……v1.13 = 支撑审计轮：DC5 / §5 同步；v1.14 = P-035/P-036 待办登记轮：§6.1 增 F2K-DIS-024/025，残余边界 6 条；v1.15 = P-035 调研轮级联：§3 A 类行 52 条、§6.1 移出 F2K-DIS-024，残余边界 5 条；v1.16 = P-036 调研轮级联：§3 A 类行 55 条、§6.1 移出 F2K-DIS-025，残余边界 4 条；v1.17 = git 化与脱敏发布轮：J-1 / J-2 口径更新、C-3 结案、新增 C-9、DC1 受管面 26 |
+| [docs/ASSERTION_EVIDENCE_FRAMEWORK.md](./docs/ASSERTION_EVIDENCE_FRAMEWORK.md) | v1.3 | 断言证据框架适配层（v1.2 增 A-E1 三要素口径；v1.3 = P-026/P-027 落地轮：§2.1–2.4 X 轴四节 + §3 Q 轴与 PROMPT 五维 + §3.1 材料处理轴） |
+| [docs/DECISION_RECORD_CONTRACT.md](./docs/DECISION_RECORD_CONTRACT.md) | v1.1 | 决策记录契约适配层 |
+| [docs/decisions/DECISION_REGISTRY.md](./docs/decisions/DECISION_REGISTRY.md) | v1.6 | 决策登记汇总（v1.6 增 F2K-DEC-028：总纲写法规范——索引式回写、控制内容膨胀） |
+| [docs/audit/INDEPENDENT_PASS_20261223_REPORT.md](./docs/audit/INDEPENDENT_PASS_20261223_REPORT.md) | v1.0 | 异基座独立审查报告（M7 样本 9） |
+| [docs/audit/INDEPENDENT_PASS_20261223_TASK.md](./docs/audit/INDEPENDENT_PASS_20261223_TASK.md) | v1.0 | 独立审查任务书 |
+| [docs/audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md](./docs/audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md) | v1.2 | P-018 上游裁决包（**已受理并裁定**；M7 样本 12 修正轮 / 样本 13 级联终验轮 / 样本 14 裁定落地轮） |
+| [docs/audit/P018_UPSTREAM_ADJUDICATION_PREREVIEW.md](./docs/audit/P018_UPSTREAM_ADJUDICATION_PREREVIEW.md) | v1.2 | 裁决包只读预审报告（M7 样本 12 复跑轮 / 样本 13 级联终验轮 / 样本 14 裁定落地轮） |
+| [docs/audit/UPSTREAM_BASELINE_20261224.sha256](./docs/audit/UPSTREAM_BASELINE_20261224.sha256) | — | 上游两仓哈希基线（2026-12-24 重新基线；594 文件） |
+| [docs/SOURCE_QUALITY_CROSSVALIDATION.md](./docs/SOURCE_QUALITY_CROSSVALIDATION.md) | v1.2 | 源质量分层与交叉验证机制：现状盘点 + 提案（M7 样本 16 调研分析轮；v1.2 = P-026 评审轮**修改后采纳**（DEC-024）；**已落地（2026-12-25 落地轮，M7 样本 26）：适配层 + RESEARCH §2.5 + M7 §6/M10 + 判定表 C-7**） |
+| [docs/audit/INDEPENDENT_PASS_20261224_R2_TASK.md](./docs/audit/INDEPENDENT_PASS_20261224_R2_TASK.md) | v1.0 | 异基座独立审查**第二轮**任务书（双基座交叉；审查项 A1–A12） |
+| [docs/audit/INDEPENDENT_PASS_20261224_R2_REPORT.md](./docs/audit/INDEPENDENT_PASS_20261224_R2_REPORT.md) | v1.1 | 异基座独立审查**第二轮（双基座交叉）**报告（M7 样本 18；v1.1 = §4.1 形态 II 计数口径修订版） |
+| [docs/audit/INDEPENDENT_PASS_20261224_R2_RAW.txt](./docs/audit/INDEPENDENT_PASS_20261224_R2_RAW.txt) | — | 第二轮双会话原始最终输出（逐字保留） |
+| [docs/audit/INDEPENDENT_PASS_20261224_R2_BASELINE.sha256](./docs/audit/INDEPENDENT_PASS_20261224_R2_BASELINE.sha256) | — | 第二轮审查前哈希基线（本仓 49 + 上游两仓 594 = 643 行；零改写证明的对照基准） |
+| [docs/dev-log/DEV-LOG-003-independent-pass-r2.md](./docs/dev-log/DEV-LOG-003-independent-pass-r2.md) | — | 开发日志：第二轮双基座交叉审查 + 发现编号命名空间迁移 |
+| [docs/dev-log/DEV-LOG-004-progress-archive.md](./docs/dev-log/DEV-LOG-004-progress-archive.md) | — | 开发日志：进度落档（2026-12-24 时点快照） |
+| [docs/NOISY_SOURCE_EXTRACTION.md](./docs/NOISY_SOURCE_EXTRACTION.md) | v1.3 | 低密度高噪音源的有效信息提取：去噪 / 压缩 / 增量 / 真伪判别——现状盘点 + 提案（M7 样本 17 调研分析轮；v1.3 = P-027 评审轮**修改后采纳**（DEC-025）；**已落地（2026-12-25 落地轮，M7 样本 26）：适配层 §3.1 + RESEARCH §2.5/附录 C + M7 §7/M11 + 判定表 C-8**） |
+| [docs/PUBLISHING.md](./docs/PUBLISHING.md) | v1.0 | 发布仓机制说明（ADR-0006 双仓脱敏投影：占位符表 / 排除清单 / 白名单 / 每轮发布流程） |
+| [finance2kg-knowledge-engineering/](./spec/finance2kg-knowledge-engineering/) | — | feature 目录（四文档管道） |
+
+## 10. 机读声明块（stats）
+
+```stats
+{
+  "pattern_lib_version": 1,
+  "carriers": {
+    "living": ["CODE_WIKI.md", "docs/discoveries/README.md"],
+    "facade": ["docs/evidence.svg"]
+  },
+  "patterns": [
+    {"id": "P-SPEC-DIRS", "regex": "spec feature 目录 (\\d+) 个", "truth": "fs.spec_feature_dirs", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-ADR-FILES", "regex": "ADR 文件 (\\d+) 份", "truth": "fs.adr_files", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-DEV-LOGS", "regex": "开发日志 (\\d+) 篇", "truth": "fs.dev_logs", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-SCRIPTS", "regex": "校验脚本 (\\d+) 个", "truth": "fs.scripts", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-TEMPLATES", "regex": "模板 (\\d+) 份", "truth": "fs.templates", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-HOOKS", "regex": "门禁 hook (\\d+) 道", "truth": "fs.hooks", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-PROGRESS", "regex": "待办条目 (\\d+) 项", "truth": "fs.progress_tasks", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-SAMPLES", "regex": "M7 样本 (\\d+) 行", "truth": "hits.samples", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-FORM2-TOTAL", "regex": "形态 II 合计 (\\d+) 处", "truth": "hits.form2_total", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-VIEW-TOTAL", "regex": "视图层合计 (\\d+) 处", "truth": "derived.view_layer_total", "scope": ["CODE_WIKI.md"]},
+    {"id": "P-VIEW-PCT", "regex": "占形态 II 总量 (\\d+)%", "truth": "derived.view_layer_pct", "scope": ["CODE_WIKI.md"]}
+  ],
+  "declared": {
+    "spec_feature_dirs": 1,
+    "adr_files": 7,
+    "dev_logs": 4,
+    "scripts": 4,
+    "templates": 6,
+    "hooks": 3,
+    "progress_tasks": 36
+  },
+  "view_layer_samples": [9, 11, 12, 13, 14, 15, 16, 17, 18, 29, 35],
+  "doc_registry": [
+    {"label": "调研", "path": "spec/finance2kg-knowledge-engineering/RESEARCH.md"},
+    {"label": "设计", "path": "spec/finance2kg-knowledge-engineering/DESIGN.md"},
+    {"label": "实施", "path": "spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md"},
+    {"label": "验收", "path": "spec/finance2kg-knowledge-engineering/CHECKLIST.md"}
+  ],
+  "facade_baseline": {
+    "docs/evidence.svg": {"as_of": "2026-12-26", "values": {"hits.samples": 39, "hits.form2_total": 101, "derived.view_layer_total": 26}}
+  },
+  "suppress": [],
+  "size_policy": {
+    "max_bytes": 256000,
+    "max_line_chars": 8000,
+    "carriers": ["CODE_WIKI.md", "docs/PROGRESS.md", "docs/M7_EVIDENCE_LOG.md"],
+    "baseline": []
+  }
+}
+```

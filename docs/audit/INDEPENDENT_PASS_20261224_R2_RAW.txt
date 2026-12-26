@@ -1,0 +1,386 @@
+# 独立审查原始输出 · 异基座第二轮（双基座交叉）· 2026-12-24
+
+> **性质**：本文件是本仓第二轮异基座独立审查**两个会话的原始最终输出**（作者侧归档件，逐字保留，未改写）。
+> **任务书**：[INDEPENDENT_PASS_20261224_R2_TASK.md](./INDEPENDENT_PASS_20261224_R2_TASK.md)｜**作者侧报告**：[INDEPENDENT_PASS_20261224_R2_REPORT.md](./INDEPENDENT_PASS_20261224_R2_REPORT.md)｜**审查前哈希基线**：[INDEPENDENT_PASS_20261224_R2_BASELINE.sha256](./INDEPENDENT_PASS_20261224_R2_BASELINE.sha256)
+> **两会话互不可见**：各自独立执行同一任务书，彼此看不到对方产出，也看不到第一轮发现清单。
+> **只读**：两会话全程禁写盘（含 `PYTHONDONTWRITEBYTECODE=1` 抑制字节码写入）；审查前后全仓 SHA-256 逐行比对 **diff = 0**（643 行 = 本仓 49 + 上游 594）。
+> **编号已迁移（2026-12-24）**：本文件正文中的 `DIS-NNN` 为**迁移前**编号（本仓发现编号已全序列迁至 `F2K-DIS-NNN`）。**历史正文不改写**；跨仓检索请按 `docs/discoveries/README.md` 的「编号别名对照表」判读。
+
+========================================================================
+
+## 审查会话 A · 基座 opencode/deepseek-v4.1-flash-free（DeepSeek 系）
+
+> 与第一轮（2026-12-23）同基座 ⇒ 跨轮可比；与生成端（MiniMax 系）异基座。
+
+## 审查结果
+
+### 4.1 审查元信息
+
+- **审查会话**：opencode CLI 独立会话（异基座、双基座交叉中的一臂；本会话全程只读，未创建、修改或删除任何文件，未给 `m7_stats.py` 加 `--write`，所有 Python 调用均设 `PYTHONDONTWRITEBYTECODE=1`；未打开或引用 `docs/audit/INDEPENDENT_PASS_20261223_RAW.txt`、`..._REPORT.md` 的发现内容）。
+- **审查项覆盖**：A1–A12 全部完成；其中 A6 判为「不适用」，A4、A9、A12 判为「违规」，其余判为「符合」。
+
+**实际读过的判据源（绝对路径）**
+
+- `%F2K_ROOT%\docs\audit\INDEPENDENT_PASS_20261224_R2_TASK.md`（任务书全文，L1–L227）
+- `%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md`（DC1 L44–L60、DC2 L64–L81、DC2.1 L83–L98、DC3 L103–L112、DC4 L114–L125、DC5 L127–L140、DC6 L142–L158）
+- `%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md`
+- `%SPEC_WORKFLOW_ROOT%\docs\DECISION_RECORD_CONTRACT.md`（§2.1 L76–L86、§2.2 L88–L97）
+- `%SPEC_WORKFLOW_ROOT%\SPEC_PROCESS.md`
+- `%SPEC_WORKFLOW_ROOT%\docs\discoveries\README.md`（L1–L38）
+- `%F2K_ROOT%\SPEC_PROCESS.md`（§5 L103–L124、§6 L126–L153、§7 L155–L174）
+
+**实际执行过的命令与退出码**
+
+1. `$env:PYTHONDONTWRITEBYTECODE='1'; python scripts\dc_validator.py` → **EXIT=0**
+
+```text
+[skip] README.md: 不在 DC 契约范围（无 front-matter）
+[skip] adr\README.md: 不在 DC 契约范围（无 front-matter）
+[skip] docs\dev-log\DEV-LOG-001-spec-compliance-rebuild.md: 不在 DC 契约范围（无 front-matter）
+[skip] docs\dev-log\DEV-LOG-002-independent-pass.md: 不在 DC 契约范围（无 front-matter）
+[skip] docs\discoveries\README.md: 不在 DC 契约范围（无 front-matter）
+[skip] spec\templates\CHECKLIST_TEMPLATE.md: §10.1 单元格非纯整数（不适用本校验；新批次请依模板）
+[skip] 设计评审报告_盲区扫描与外部锚点.md: 不在 DC 契约范围（无 front-matter）
+[skip] 金融投研知识工程体系_架构设计方案.md: 不在 DC 契约范围（无 front-matter）
+[skip] 金融投研知识工程体系_架构设计方案_v1.0.md: 不在 DC 契约范围（无 front-matter）
+[skip] 金融投研知识工程体系_架构设计方案_v1.1.md: 不在 DC 契约范围（无 front-matter）
+DC 契约校验通过：39 文件，10 结果，0 违规
+```
+
+2. `$env:PYTHONDONTWRITEBYTECODE='1'; python scripts\m7_stats.py` → **EXIT=0**
+
+```text
+M7 统计校验通过：0 结果，0 违规
+```
+
+3. `$env:PYTHONDONTWRITEBYTECODE='1'; python scripts\repo_stats.py` → **EXIT=0**
+
+```text
+repo_stats 视图层对账通过：0 违规（P3 提示 0）
+```
+
+4. `python -`（stdin 只读脚本：T1–T18 前 12 行 front-matter 围栏/七字段/开围栏位置枚举）→ exit 0（24 个带 `id:` 文件；排除禁读报告后 23 个）。
+5. `python -`（stdin 只读脚本：全仓相对链接解析，跳过代码围栏与 `spec/templates/`）→ exit 0（303 条链接，未解析 0）。
+6. `python -`（stdin 只读脚本：全仓跨仓 markdown 链接扫描）→ exit 0（19 条 = 带档位前缀 8 条 + 无前缀 11 条；不含禁读报告）。
+7. `python -`（stdin 只读脚本：M7 §1 样本行解析）→ exit 0（17 行；样本 16 前导 3、括注枚举 4；“发现”列 N 合计 103 = hits 14+73+16）。
+8. `python -`（stdin 只读脚本：PROGRESS §1 状态列计数）→ exit 0（27 行 = done 17 / pending 9 / blocked 1）。
+9. `python -`（stdin 只读脚本：全仓 front-matter `id` 唯一性）→ exit 0（23 个 id，重复 0）；同批计数枚举：spec feature 1、ADR 6、dev-log 2、scripts 3、templates 6、hooks 3。
+10. `grep` 只读检索（ADR 决策记录节与十字段、T10 关键词、验收/登记行）→ 全部命中。
+11. 探索性只读脚本 2 条曾因 PowerShell 管道中文字面量编码/语法笔误非零退出（exit 1），未用于任何判定，已改用 Unicode 转义与 `grep` 重跑并核验。
+
+### 4.2 逐项结论表
+
+| 审查项 | 结论 | 一句话理由 |
+|---|---|---|
+| A1 三校验器复跑 | 符合 | 三校验器均 EXIT=0：`dc_validator` 39 文件 / 10 结果 / 0 违规；`m7_stats` 0 结果 / 0 违规；`repo_stats` 0 违规（P3 提示 0），与 RULE-5 要求一致。 |
+| A2 DC1 front-matter | 符合 | T1–T5、T10–T12、T14、T16–T18 共 16 个对象围栏闭合、七字段齐全、开围栏均在前 10 行，T16/T17/T18 的 `upstream` 为 null；T15 为存量 `docs/**` 无 front-matter，按 `PLAN.md:62` 适用范围注不适用、不报违规。 |
+| A3 DC2 / DC2.1 状态词表 | 符合 | 受管 type/status 均落在 DC2 词表，CHECKLIST 因 id 含 `-CHECKLIST` 段走实例档 `accepted`；PROGRESS §1 共 27 行状态只含 done 17 / pending 9 / blocked 1。 |
+| A4 DC3 引用标注 / DC4 命名空间 | 违规 | 11 条跨仓链接缺档位前缀（5 个载体，F-01~F-05）；本地 `DIS-007~010` 与上游撞号（F-11）且 T9 宣称“不重号”（F-12）；§5 漏登跨文档引用的 `F2K-AUDIT-P018-PACKAGE`（F-13）；303 条仓内相对链接全部可解析、23 个 id 仓内唯一。 |
+| A5 DC5 版本引用一致性 | 符合 | 6 条头部声明行版本全部一致：DESIGN L18→RESEARCH v1.1；IMPLEMENTATION L18 →DESIGN v1.4、L19→RESEARCH v1.1；CHECKLIST L18→IMPLEMENTATION v1.2、L19→DESIGN v1.4；CHECKLIST L20「被验收物」无版本写法属 DC5 不判定面。 |
+| A6 DC6 实施复用证据结构 | 不适用 | DC6-1（`PLAN.md:148`）只对 feature 关联 `P≥187` 的 `IMPLEMENTATION.md` 生效；本仓 PROGRESS 任务为 P-001~P-027，最高 `P-027 < 187`（`docs/PROGRESS.md:50`），机械不触发。 |
+| A7 断言分级与声明=机械重数 | 符合 | RESEARCH §0 声明 A 21 / B 10 / H 16，与 `dc_validator` M4 机械重数一致；抽查 A-01、A-04、A-09 均带 URL 与可 grep 原文引文；T10 覆盖双源规则、T4 转述回溯、A 类原文引文与 E5 禁用。 |
+| A8 决策记录十字段 | 符合 | 5 份 ADR 均含「## 决策记录（record_decision 字段映射）」节（ADR-0001 L56 / 0002 L48 / 0003 L47 / 0004 L47 / 0005 L46）且十字段逐行可定位；DECISION_REGISTRY 共 20 条（DEC-001~020），ADR-0001~0005 一一对应。 |
+| A9 M7 账本对账 | 违规 | 形式算术全部自洽（§1 17 行 N 合计 103 = hits 14+73+16，§2 合计 51，hits 自洽），但样本 16 的「3（3P2」与括注枚举 4 条发现及 DEC-019「4 条发现」相互矛盾（F-15）。 |
+| A10 派生视图与真值源对账 | 符合 | 实际枚举与 CODE_WIKI §6/§10 一致（1/6/2/3/6/3/27/17/51/18 与 35%）；§2.1 树与文件系统一致（`_backup` 已标注、省略规则见 L95）；§9 的 T16/T17 版本 v1.0 与 front-matter 一致；`evidence.svg` 三节点 17/51/18 等于 hits 与分桶视图层合计。 |
+| A11 本轮新增制品与登记面闭合 | 符合 | T16/T17 已入 §1/§2.1/§9；§10 `progress_tasks=27` 等于 PROGRESS 27 行；`facade_baseline` 与 hits 一致；DIS-019 open 挂 P-027，P-027 为 pending 且 §2/§3 均提及；DEC-020 十字段可定位；样本 17 在账本、§2 行和 51；§6.1 的 7 条与 M7 §4 的 7 条一一对应；§3 A 类行已引材料处理轴指针（DIS-019/P-027）。 |
+| A12 诚实边界执行 | 违规 | T16 无“提案已落地”句、未直取条目未被当判据、§4 已声明转述级与不作判据、§10 四项齐备；但三处“本仓当前不执行”表述不一致：PROGRESS §4 仅列 DIS-014~016，未含 DIS-019/P-027（F-17）。 |
+
+### 4.3 发现清单
+
+### F-01 | P2 | %F2K_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md
+
+- 定位：L14、L90
+- 判据：%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:105-L112（DC3 四档；L112「链接文本的档位前缀是 `dc_validator` M5 的既有豁免面（`TIER_PREFIXES`），故必须保留前缀」）
+- 问题：两处指向上游 `%SPEC_WORKFLOW_ROOT%` 的 markdown 链接未带 `源项目·` 档位前缀，违反 DC3 档 2 标注要求。
+- 原文引文：
+  > > **上游权威源**：`%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md`（FWK-ASSERTION **v1.5.0**，2026-12-24 依上游 [ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1 裁定增列 §1.1「A-E1 本机可复算变体」与三要素），**只读**。
+  > | C-5 | A 类断言的「本机可复算（A-E1）」变体：A-17~A-21 以 E1 可重放命令 + 读数承载，不带 URL / 原文引文 | **上游已裁**（[ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1 `accepted`，受理批 P-190，2026-12-24）
+- 建议：两处链接文本改为 `[源项目·ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md)`。
+
+### F-02 | P2 | %F2K_ROOT%\docs\audit\P018_UPSTREAM_ADJUDICATION_PACKAGE.md
+
+- 定位：L14
+- 判据：%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:105-L112（DC3 四档 + P-173 前缀保留注）
+- 问题：L14 两处指向上游 ADR 的链接未带 `源项目·` 档位前缀。
+- 原文引文：
+  > > **状态**：**已提交并被上游受理**（上游 [ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1 `accepted`，受理批 P-190，2026-12-24；[ADR-0006](%SPEC_WORKFLOW_ROOT%/adr/ADR-0006-assertion-framework-dual-copy-authority.md) 附录 A 入表 **RF-002**，计入 = 是，窗口 W2）。
+- 建议：两处链接补 `源项目·` 前缀。
+
+### F-03 | P2 | %F2K_ROOT%\docs\audit\P018_UPSTREAM_ADJUDICATION_PREREVIEW.md
+
+- 定位：L15、L109
+- 判据：%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:105-L112（DC3 四档 + P-173 前缀保留注）
+- 问题：两处指向上游 ADR-0012 的链接未带 `源项目·` 档位前缀。
+- 原文引文：
+  > **2026-12-24 上游已受理**：上游 [ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1 `accepted`（受理批 P-190）
+  > | 受理载体 | 上游 [ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1（`accepted`，受理批 P-190，session `specwf-p190-20261224`） |
+- 建议：两处链接补 `源项目·` 前缀。
+
+### F-04 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L38、L99
+- 判据：%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:105-L112（DC3 四档 + P-173 前缀保留注）
+- 问题：L38 与 L99 共 4 处指向上游 ADR-0012/ADR-0006 的链接均未带 `源项目·` 档位前缀。
+- 原文引文：
+  > > **上游变更登记（2026-12-24）**：本仓 P-018 裁决包已于 2026-12-24 由上游受理（[ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1 `accepted`，受理批 P-190；[ADR-0006](%SPEC_WORKFLOW_ROOT%/adr/ADR-0006-assertion-framework-dual-copy-authority.md) 附录 A 入表 **RF-002**，计入 = 是，窗口 W2）。
+  > （[ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1 `accepted`，受理批 P-190，2026-12-24）……[ADR-0006](%SPEC_WORKFLOW_ROOT%/adr/ADR-0006-assertion-framework-dual-copy-authority.md) 附录 A 入表 **RF-002**（计入 = 是，窗口 W2）
+- 建议：4 处链接文本补 `源项目·` 前缀（如 `[源项目·ADR-0012]`、`[源项目·ADR-0006]`）。
+
+### F-05 | P2 | %F2K_ROOT%\spec\finance2kg-knowledge-engineering\RESEARCH.md
+
+- 定位：L112
+- 判据：%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:105-L112（DC3 四档 + P-173 前缀保留注）
+- 问题：L112 指向上游 ADR-0012 的链接未带 `源项目·` 档位前缀。
+- 原文引文：
+  > > **上游依据**：上游 [ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1（`accepted`，受理批 P-190，2026-12-24）裁定 **Q1 是**
+- 建议：链接文本改为 `[源项目·ADR-0012](…)`。
+
+### F-06 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L56（§2 DC3 引用四档行）
+- 判据：%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:16（「判定纪律：读数须可复算（给命令或给文件位点）；差异必须在结论列有记录」）；%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:105-L112
+- 问题：T9 声明 DC3 档 2 共「9 处」且「均带 `源项目·` 前缀」，实测（排除禁读报告）跨仓 markdown 链接 19 条 = 带前缀 8 条 + 无前缀 11 条，计数与“均带前缀”声明均失实。
+- 原文引文：
+  > | DC3 引用四档 | 档 1 全部可解析；档 2 **9 处**（RESEARCH 附录 A 4 + IMPLEMENTATION §11.2 3 + SPEC_PROCESS 头部 1 + 审查报告 F-05 处置引文 1），均带 `源项目·` 前缀且目标可解析；档 3 **零**；档 4 本机外部仓一律行内代码承载 | **通过**（M5 检档 1 相对链接可解析；档 2 计数为人工实读，口径 = 档位前缀**链接**数，非命中行数） |
+- 建议：按机械枚举改写为「带前缀 8 处 / 未带前缀 11 处（待补前缀）」并修复 F-01~F-05 后重算。
+
+### F-07 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L53（§2 DC1 七字段行）
+- 判据：%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:16（读数须可复算）；任务书 L85（A2 逐个读 T1–T18 前 12 行核对 front-matter）
+- 问题：T9 声明受管面「计 **19** 个」，实测按同口径（全仓带 front-matter 的 `.md` 减去 `spec/templates/` 六份模板，排除禁读报告）为 23 个（含禁读报告则 24 个），声明计数过期。
+- 原文引文：
+  > | DC1 七字段 front-matter | **受管面 = 全仓带 front-matter 的 .md 减去 `spec/templates/` 六份上游模板**（口径写死，便于复算），计 **19** 个，全部具备 `id / type / version / status / date / depends / upstream`；历史快照件（根目录 `*_v1.0.md` / `*_v1.1.md`）按上游 P-173 补注**不入契约面** | **通过**（`dc_validator` M2 读数） |
+- 建议：将「19」重算改为 23（或按实际口径并列明是否含报告与审计件），使读数可复算。
+
+### F-08 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L84（§4 视图与真值源一致行）
+- 判据：%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:16（读数须可复算）；%F2K_ROOT%\CODE_WIKI.md:120（「待办条目 27 项」）、L192（`"progress_tasks": 27`）
+- 问题：T9 声明 `progress 26`，实测 PROGRESS §1 任务行 27 行、`repo_stats` 的 `progress_tasks` 为 27，声明过期。
+- 原文引文：
+  > | 视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 6 / dev-log 2 / scripts 3 / templates 6 / hooks 3 / progress 26） | **通过**（repo_stats） |
+- 建议：将 `progress 26` 改为 `progress 27`。
+
+### F-09 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L98（C-4 行）
+- 判据：任务书 L221（C-1~C-5 只核对 T9 登记准确性，不通过须另开发现并注明「与 T9 登记不符」）；%F2K_ROOT%\docs\PROGRESS.md:50（P-027 行）
+- 问题：C-4 登记称「最高 P-022 < 187」，实际 PROGRESS §1 已含 P-023~P-027，最高为 P-027；登记描述与制品实际不符（与 T9 登记不符）。
+- 原文引文：
+  > | C-4 | DC6 机械触发条件（上游 P≥187）在本仓不成立 | DC6-1 | 本仓 PROGRESS 编号自 P-001 起，最高 P-022 < 187 | **自愿合规（登记）**——五节结构已在 IMPLEMENTATION §11 落地；不通过抬高编号来"触发"门禁 |
+- 建议：将「最高 P-022」更新为「最高 P-027」。
+
+### F-10 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L99（C-5 结论列末句）
+- 判据：任务书 L221（C-1~C-5 登记准确性核对，须注明「与 T9 登记不符」）；%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:105-L114（§6.1 实读 7 条 DIS-013~DIS-019）；%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md:83（「残余诚实边界（7 条 open…）」）
+- 问题：C-5 结论列仍写「残余边界登记面见 §6.1（DIS-013 ~ DIS-016，4 条 open）」，与本文件 §6.1 实读 7 条及 M7 §4 的 7 条不一致（与 T9 登记不符）。
+- 原文引文：
+  > **残余边界登记面见 §6.1**（DIS-013 ~ DIS-016，4 条 open）
+- 建议：将括注更新为「DIS-013 ~ DIS-019，7 条 open」，与 §6.1 及 M7 §4 同源。
+
+### F-11 | P2 | %F2K_ROOT%\docs\discoveries\README.md
+
+- 定位：L16–L19
+- 判据：%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114-L125（DC4 编号命名空间登记；L121 `| DIS-007 | 本仓库 |`）；%F2K_ROOT%\adr\ADR-0004-namespace-registration.md:27（本仓稳定 ID「与上游 `FWK-` / `ADR-` / `DIS-` / `RULE-` **不重号**」）；%SPEC_WORKFLOW_ROOT%\docs\discoveries\README.md:13、L23–L26（上游 DIS-007~010 已有定义）
+- 问题：本仓发现日志复用上游命名空间 `DIS-007`~`DIS-010` 登记四条本仓发现，与上游已存在的 DIS-007~010 同号不同义，违反 DC4 与 ADR-0004 不重号决策。
+- 原文引文：
+  > | DIS-007 | resolved | 本仓 ADR-0001~0005 的 front-matter `id` 与上游命名空间撞号，违反本仓 ADR-0004 自定的「F2K- 前缀、不重号」决策 |
+  > | DIS-008 | resolved | 判定表与适配层存在 15 处「声明 = 实际」失配（计数 / 章节锚点 / 引文形态 / 映射闭合），全部计入形态 II |
+  > | DIS-009 | resolved | 派生视图欠账：新增制品入仓后 CODE_WIKI §2.1 树未同批同步（R-C 复发） |
+  > | DIS-010 | resolved | A 类断言的「本机可复算（A-E1）」变体（A-17~A-21 无 URL / 引文）与上游 AEF §1 的 A 类证据形式不同形 |
+- 建议：将本仓发现改用本仓命名空间（如 `F2K-DIS-*` 或另起不与上游重叠的序列）并同步全部引用位点；在 SPEC_PROCESS §5 显式登记。
+
+### F-12 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L57（§2 DC4 命名空间登记行）
+- 判据：%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114-L125（DC4）；%F2K_ROOT%\adr\ADR-0004-namespace-registration.md:27；%SPEC_WORKFLOW_ROOT%\docs\discoveries\README.md:23-L26
+- 问题：T9 声明本仓「与上游 `FWK-`/`ADR-`/`DIS-`/`RULE-` **不重号**」并判「通过」，但本仓 `DIS-007~010` 与上游撞号（F-11），结论与事实不符。
+- 原文引文：
+  > 本仓 ADR 的 front-matter `id` 为 `F2K-ADR-000N`（文件名与标题沿用 `ADR-000N`，见 C-1），与上游 `FWK-`/`ADR-`/`DIS-`/`RULE-` **不重号** | **通过**（M3 核仓内唯一 + 人工核跨仓；M3 不覆盖跨仓撞号——2026-12-23 异基座独立审查轮发现原 id 撞号，已改号）
+- 建议：在 F-11 处置前不得判「通过」；应改为「违规/待处置」并在差异列登记 DIS 撞号。
+
+### F-13 | P2 | %F2K_ROOT%\SPEC_PROCESS.md
+
+- 定位：L105–L124（§5 命名空间登记表）；被引用位点 %F2K_ROOT%\docs\audit\P018_UPSTREAM_ADJUDICATION_PREREVIEW.md:39
+- 判据：%F2K_ROOT%\SPEC_PROCESS.md:105（「**仅跨文档复用的稳定 ID 入册**」）；%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114-L125（DC4）；任务书 L102（核对 §5 与全仓实际 id 集合是否一致）
+- 问题：`F2K-AUDIT-P018-PACKAGE` 被跨文档引用（预审报告 L39 同时写出本包与本报告 id），但 §5 登记表未收录 `F2K-AUDIT-P018-PACKAGE` / `F2K-AUDIT-P018-PREREVIEW`，属漏登。
+- 原文引文：
+  > **仅跨文档复用的稳定 ID 入册**；实例级编号（断言 A/B/C、取证 E1–E5、假设 H#、样本号、逐项修订编号）不入册。
+  > | ID 不撞号 | 上游用 `ADR-000N` / `DIS-0NN` / `RF-00N` | 本包 `F2K-AUDIT-P018-PACKAGE`；本报告 `F2K-AUDIT-P018-PREREVIEW` | **通过** |
+- 建议：在 §5 登记表补入 `F2K-AUDIT-P018-PACKAGE` / `F2K-AUDIT-P018-PREREVIEW` 两行（本仓库）。
+
+### F-14 | P2 | %F2K_ROOT%\SPEC_PROCESS.md
+
+- 定位：L114（§5 登记表）、L128、L132–L137（§6 规则表）、L142（§6.1 编号体系注）
+- 判据：%F2K_ROOT%\SPEC_PROCESS.md:114（「散文中一律称 `F2K-RULE-N`（见 §6 与 §6.1）」）、L142（「散文中为与上游区分，一律写 `F2K-RULE-N`」）
+- 问题：§5 与 §6.1 声明的“散文一律称 `F2K-RULE-N`”未落实：§6 正文 L128 写「承上游 RULE-1~6」、规则表 L132–L137 首列仍为 `RULE-1`~`RULE-6`（机器块 L144–L152 中的 `RULE-N` 属上游固定字面量，不计）；属声明与实际不符。
+- 原文引文：
+  > | F2K-RULE-1~6 | 本仓库 | Review 独立性规则的本仓称谓——散文中一律称 `F2K-RULE-N`（见 §6 与 §6.1） |
+  > 承上游 RULE-1~6，改写为本仓可执行形态：
+  > | RULE-1 | 评审者不得是被评制品的作者 | 评审轮次须由独立会话执行；本仓当前由异基座会话复核 |
+  > > **编号体系**：机器块内必须写固定字面量 `RULE-1~6`（契约要求）；散文中为与上游区分，一律写 `F2K-RULE-N`。两者同指一组规则。
+- 建议：将 §6 规则表首列改为 `F2K-RULE-1`~`F2K-RULE-6`，并把 L128 改为「承上游规则改写为 F2K-RULE-1~6」；机器块保持固定字面量不动。
+
+### F-15 | P2 | %F2K_ROOT%\docs\M7_EVIDENCE_LOG.md
+
+- 定位：L40（§1 样本 16 行「发现」列）
+- 判据：任务书 L133–L137（A9：发现列形如 N（xP1+yP2+zP3：说明）、各级计数之和=N，样本 16 前导须自洽）；%F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md:41（DEC-019 登记「4 条发现（4P2：…」）
+- 问题：样本 16「发现」列前导写 `3（3P2：` 但括注枚举 4 条不同发现（来源分层过窄 / 双源规则不足 / 决策登记行内断裂复发 / 发现日志链接层级错误），与 DEC-019 的「4 条发现（4P2」矛盾；hits p2=73 按错误前导值累计。
+- 原文引文：
+  > 3（3P2：T1–T4 来源分层只按发布主体形式分层，同层内不区分同行评审状态 / 出版载体 / 利益冲突 / 撤稿状态 ⇒ 判据面窄于实际；双源规则只有「数量门槛 + 主体独立性」，无主张级交叉验证矩阵、无源类型多样性约束、无冲突仲裁协议、无证据确定性评级、无源失效监控、无引用语境判定；决策登记 DEC-019 行内断裂第三次复发——按行首匹配的重数口径仍漏检行内断裂；发现日志 DIS-017 / DIS-018 新增链接按本仓目录深度写错（`./SOURCE_QUALITY_CROSSVALIDATION.md` 应为 `../…`），致档 1 链接不可解析）
+  > 登记源质量分层与交叉验证机制调研轮：4 条发现（4P2：源质量分层缺失 / 交叉验证机制不足 / 决策登记行内断裂第三次复发 / 发现日志新增链接层级错误）
+- 建议：按 4 条发现改写为 `4（4P2：…` ，并由作者侧重算 hits（p2 73→74、N 合计 103→104）后复跑 `m7_stats`。
+
+### F-16 | P2 | %F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md
+
+- 定位：L42（F2K-DEC-020 行）
+- 判据：任务书 L157–L158（A11(7) DEC-020 十字段、A11(8) 样本 17 与 §5 hits 自洽）；%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md:41（样本 17「5（5P2：…」）
+- 问题：DEC-020 只登记「4 条发现（4P2：…」，而 M7 样本 17 同轮登记「5（5P2：…」并列出第 5 条（M7 §4 与 §6.1 失配）；两处登记数不一致。
+- 原文引文：
+  > | F2K-DEC-020 | m7_sample | [M7 证据账本](../M7_EVIDENCE_LOG.md) 样本 17 | 登记低密度高噪音源处理机制调研轮：4 条发现（4P2：材料处理轴缺失——去噪/压缩/增量/真伪判别四道闸全无登记面亦无门禁；「不可判定」与「已证伪」在登记面上同形；A-E1 三要素只覆盖本机资产的同一性、未覆盖外部材料抽取过程的可复算性；Q·X 两轴未覆盖材料内部信息密度与材料→断言的转换过程）
+  > 5（5P2：本仓无材料处理轴——去噪 / 压缩 / 增量 / 真伪判别四道闸全无登记面亦无门禁；
+- 建议：DEC-020 与 M7 样本 17 对齐，补齐第 5 条发现并统一为 5 条（5P2）。
+
+### F-17 | P2 | %F2K_ROOT%\docs\PROGRESS.md
+
+- 定位：L92（§4 诚实边界第 3 条）
+- 判据：任务书 L169（A12(4) 发现日志 DIS-019、判定表 §6.1、PROGRESS §4 三处对「本仓当前不执行」表述是否一致）；%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:105-L114（§6.1 七条 DIS-013~DIS-019）；%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md:83（残余诚实边界 7 条 open）
+- 问题：PROGRESS §4 仍只列 DIS-014/015/016 三条，缺 DIS-013 与 DIS-017~019（即缺 DIS-019/P-027 的“不执行、open”登记面），与 §6.1 七条及 M7 §4 七条不一致，三处表述未闭合。
+- 原文引文：
+  > - **残余诚实边界已登记为发现并挂待办**（M7 样本 15 残余边界登记轮）：DIS-014（本地路径资产的**外部可得性**：内容锚只保证同一性，不保证第三方可得性）、DIS-015（NASEM·ACM 两条已由上游补直取但**未并入本仓正文**）、DIS-016（上游「只前向」条款 ⇒ 上游存量无 URL 的 A 类行不追溯）。三条均为 **open**，各挂 pending 待办（P-024 / P-025 / P-015）⇒ **不得宣称已关闭**。
+- 建议：将 §4 该条改写为 DIS-013~DIS-019 七条 open（各挂 P-023/P-024/P-025/P-015/P-026/P-027）并注明材料处理轴当前不执行。
+
+### 4.4 无法判定项
+
+| 编号 | 事项 | 无法判定的原因 |
+|---|---|---|
+| U-01 | T9 L56 所称档 2「审查报告 F-05 处置引文 1」一处的实际存在与是否带 `源项目·` 前缀 | 任务书 L14 禁止读取第一轮审查报告（`docs/audit/INDEPENDENT_PASS_20261223_REPORT.md`），无法直接核验该 1 条；可枚举的其余 19 条（8 带前缀 + 11 无前缀）已复核 |
+
+### 4.5 观察（非违规）
+
+- `F2K-NOISY-SOURCE-EXTRACTION` 未列入 §5 登记表；当前除 T16 自身 front-matter 外未见跨文档引用，按 `SPEC_PROCESS.md:105` 尚不构成漏登，建议与已登记的 `F2K-SOURCE-QUALITY` 对齐补登（载体：%F2K_ROOT%\SPEC_PROCESS.md）
+- `view_layer_samples` 为 `[9, 11, 12, 13, 14, 15, 16]`，未含样本 17；`repo_stats.py:284` 注明该字段为追溯性声明、非求和基础，建议补入 17（载体：%F2K_ROOT%\CODE_WIKI.md）
+- §1 任务表行序中 P-023 排在 P-024~P-026 之后、P-027 之前，非严格升序，建议按编号排序（载体：%F2K_ROOT%\docs\PROGRESS.md）
+- §10 诚实边界条目编号使用 `3b` 造成非连续编号，建议改为连续序号（载体：%F2K_ROOT%\docs\NOISY_SOURCE_EXTRACTION.md）
+
+### 4.6 总体结论
+
+被评制品集**未完全满足**上游 DC1–DC6 与本仓 RULE-1~6 的判据：三校验器均以 exit 0 通过，DC1、DC2/DC2.1、DC5 与断言/决策记录形式面（DC5、DC4 之外的可机读结构）无违规，DC6 因 `P≥187` 作用域不触发而判「不适用」；本轮共发现 **P1 = 0 条、P2 = 17 条**，问题集中在五簇：① DC3 跨仓链接未带档位前缀（11 处、分布在 5 个载体，F-01~F-05）；② `COMPLIANCE_TABLE.md` 多处声明陈旧或失实——DC3 计数与“均带前缀”、受管文档 19 vs 23、`progress 26` vs 27、C-4 最高 P-022 vs P-027、C-5 残余边界 4 vs 7（F-06~F-10）；③ 命名空间治理失配——本地 `DIS-007~010` 与上游撞号而 T9 仍宣称“不重号”、§5 漏登 P018 包 id、散文 `RULE-N` 违反自定 `F2K-RULE-N` 称谓（F-11~F-14）；④ M7 样本 16 与 DEC-019 的 3/4 条、DEC-020 与 M7 样本 17 的 4/5 条计数失配（F-15、F-16）；⑤ PROGRESS §4 残余边界登记仍停在三条（缺 DIS-013、DIS-017~019），导致 A12(4) 三处“当前不执行”表述不闭合（F-17）。
+
+========================================================================
+
+## 审查会话 B · 基座 openrouter/z-ai/glm-5（GLM 系）
+
+> 独立基座 ⇒ 与会话 A 构成跨基座交叉。
+
+## 审查结果
+
+### 4.1 审查元信息
+
+- **审查会话**：opencode CLI 独立会话（异基座，openrouter/z-ai/glm-5）
+- **审查项覆盖**：A1–A12 逐项全部完成
+- **实际读过的判据源文件清单（绝对路径）**：
+  1. `%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md`（§1 DC1–DC6，L1–L250）
+  2. `%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md`（经本仓适配层 `%F2K_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md` 间接核验）
+  3. `%SPEC_WORKFLOW_ROOT%\docs\DECISION_RECORD_CONTRACT.md`（经本仓适配层 `%F2K_ROOT%\docs\DECISION_RECORD_CONTRACT.md` 间接核验）
+  4. `%F2K_ROOT%\SPEC_PROCESS.md`（§2 DC 落点 / §5 命名空间登记 / §6 RULE-1~6）
+- **实际执行过的命令清单（逐条，含退出码）**：
+  1. `python scripts\dc_validator.py --check-all` → 退出码 0（输出：「DC 契约校验通过：39 文件，10 结果，0 违规」）
+  2. `python scripts\m7_stats.py`（未加 --write）→ 退出码 0（输出：「M7 统计校验通过：0 结果，0 违规」）
+  3. `python scripts\repo_stats.py` → 退出码 0（输出：「repo_stats 视图层对账通过：0 违规（P3 提示 0）」）
+  4. `Get-ChildItem '%F2K_ROOT%\adr\*.md'` → 6
+  5. `Select-String -Path '%F2K_ROOT%\docs\PROGRESS.md' -Pattern '^\| P-\d{3}'` → 27
+  6. `Get-ChildItem '%F2K_ROOT%\spec\templates\*.md'` → 6；`Get-ChildItem '%F2K_ROOT%\docs\dev-log\*.md'` → 2；`Get-ChildItem '%F2K_ROOT%\scripts\*.py'` → 3
+  7. `Get-ChildItem '%F2K_ROOT%\spec' -Directory` → finance2kg-knowledge-engineering, templates
+- 全程设 `PYTHONDONTWRITEBYTECODE=1`，未生成 `__pycache__`。
+
+### 4.2 逐项结论表
+
+| 审查项 | 结论 | 一句话理由 |
+|---|---|---|
+| A1 三校验器独立复跑 | **符合** | 三校验器均退出码 0、零违规；dc_validator 39 文件/10 结果/0 违规，m7_stats 0 结果/0 违规，repo_stats 0 违规 |
+| A2 DC1 front-matter | **符合** | T1–T5、T10–T12、T14、T16–T18 围栏闭合、七字段齐全且在前 10 行内；T15（docs/discoveries/README.md）无 front-matter，按 DC1 P-173 适用范围注不判定 |
+| A3 DC2 / DC2.1 状态词表 | **符合** | 全部受管文档 type/status 落在 DC2 词表内；CHECKLIST（id 含 CHECKLIST 段）走 pending/accepting/accepted 副轴；PROGRESS §1 状态列取值 ∈ {done, pending, blocked} |
+| A4 DC3 引用标注 / DC4 命名空间 | **违规** | DC3 档 1 链接全部可解析（M5 通过）、全仓 id 唯一（M3 通过）；但 F2K-NOISY-SOURCE-EXTRACTION 未入 SPEC_PROCESS §5 命名空间登记表（F2K-SOURCE-QUALITY 已入册），属漏登 |
+| A5 DC5 版本引用一致性 | **符合** | DESIGN「基于调研 v1.1」= RESEARCH 1.1；IMPLEMENTATION「基于设计 v1.4」= DESIGN 1.4、「基于调研 v1.1」= RESEARCH 1.1；CHECKLIST「基于实施 v1.2」= IMPL 1.2、「基于设计 v1.4」= DESIGN 1.4——全部一致 |
+| A6 DC6 实施复用证据结构 | **不适用** | DC6-1 作用域为「feature 关联 P≥187」（上游 PLAN.md L148），本仓 PROGRESS 编号 P-001~P-027 均 < 187，机械不触发；本仓自愿按五节落地（IMPLEMENTATION §11.1–§11.5 齐备） |
+| A7 断言分级与「声明 = 机械重数」 | **符合** | A=21、B=10、H=16 与 §0 统计表逐项一致；抽查 A-01/A-04/A-09 三条均带 URL + 可 grep 原文引文；T10 适配层无双源规则/T4 回溯/E5 禁入正文等漏项 |
+| A8 决策记录十字段 | **违规** | 5 份 ADR 均含十字段映射节且字段齐备；DECISION_REGISTRY 20 条与 ADR 一一对应；但 M7 §1 样本 16 声明 3P2 而 DEC-019 登记 4P2、样本 17 声明 5P2 而 DEC-020 登记 4P2，跨文档计数失配 |
+| A9 M7 账本对账 | **符合** | samples=17=§1 行数；form2_total=51=pre_ledger(0)+from_samples(51)；findings p1(14)+p2(73)+p3(16)=103=ΣN；分桶表合计 51=各行小计之和；样本 16/17 前导整数与各级计数自洽；§2 含 M7 载体行(小计 1)=样本 17 形态II复发(1)；R-E 收录样本 17 |
+| A10 派生视图与真值源对账 | **违规** | §2.1 树与实际一致（省略规则覆盖历史快照等）；§6 各计数与机械枚举一致（spec 1/ADR 6/dev-log 2/scripts 3/templates 6/hooks 3/progress 27/M7 17/form2 51/视图层 18/35%）；§9 版本 token 与 front-matter 一致且 T16/T17 已入索引；evidence.svg 三节点=hits；但 COMPLIANCE_TABLE §5 读数列写「progress 26」，实际为 27 |
+| A11 本轮新增制品与登记面闭合 | **违规** | T16/T16 在 CODE_WIKI §1/§2.1/§9 三处登记且版本 token 正确；P-027 在 PROGRESS §1/§2/§3 均提及、状态 pending；DIS-019 open 且编号连续；DEC-020 在登记表且十字段可定位；M7 样本 17 存在且 hits 自洽；§6.1 的 7 行与 M7 §4 声明 7 条同源一致；§3 A 类判据行已引材料处理轴指针；但 F2K-NOISY-SOURCE-EXTRACTION 漏登 §5、COMPLIANCE_TABLE §5「progress 26」、PROGRESS §4 仅列 3/7 残余边界 |
+| A12 诚实边界执行 | **违规** | T16 §0/§5/§8/§10 均标「提案、未落地」；§3.3 未直取清单逐条登记且正文未将其当判据支撑；§4 %FIN_AGENT_ROOT% 全部标转述级；§10 覆盖未直取/转述级/提案未落地/无代码实现四项；无反向风险（外部主张未当 A 级断言支撑）；但 PROGRESS §4 诚实边界仅列 DIS-014/015/016 三条，缺 DIS-013/017/018/019 |
+
+### 4.3 发现清单
+
+#### F-01 | P2 | %F2K_ROOT%\SPEC_PROCESS.md
+
+- **定位**：§5 命名空间登记表（L103–L124）
+- **判据**：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md` L114「DC4. 编号命名空间登记（ADR-0007 附录承载）」；`%F2K_ROOT%\SPEC_PROCESS.md` L105「仅跨文档复用的稳定 ID 入册」
+- **问题**：T16（docs/NOISY_SOURCE_EXTRACTION.md）的 front-matter id `F2K-NOISY-SOURCE-EXTRACTION` 未入 §5 命名空间登记表，而同批新增的 T17 的 id `F2K-SOURCE-QUALITY` 已入册（L116），属漏登。
+- **原文引文**：
+  > `%F2K_ROOT%\docs\NOISY_SOURCE_EXTRACTION.md` L5: `id: F2K-NOISY-SOURCE-EXTRACTION`
+  > `%F2K_ROOT%\SPEC_PROCESS.md` L116: `| F2K-SOURCE-QUALITY | 本仓库 | 源质量分层与交叉验证机制的分析与提案载体（`docs/SOURCE_QUALITY_CROSSVALIDATION.md`） |`
+  > （§5 表内无 F2K-NOISY-SOURCE-EXTRACTION 行——grep 全文零命中）
+- **建议**：在 §5 登记表增 `F2K-NOISY-SOURCE-EXTRACTION` 行，与 `F2K-SOURCE-QUALITY` 同批。
+
+#### F-02 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- **定位**：§5 派生视图层，L84
+- **判据**：`%F2K_ROOT%\SPEC_PROCESS.md` L136「RULE-5 制品定稿后由独立 pass 复跑三校验器并逐项对账」；`%F2K_ROOT%\CODE_WIKI.md` L14「声明 = 机械重数」
+- **问题**：§5 读数列写「progress 26」，但 PROGRESS §1 实际 P- 任务行数为 27（P-001~P-027），CODE_WIKI §6 与 §10 stats 均正确写 27。该读数列在 P-027 新增后未同步更新。
+- **原文引文**：
+  > `%F2K_ROOT%\docs\COMPLIANCE_TABLE.md` L84: `视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 6 / dev-log 2 / scripts 3 / templates 6 / hooks 3 / progress 26） | **通过**（repo_stats）`
+  > `%F2K_ROOT%\CODE_WIKI.md` L120: `待办条目 27 项`
+  > 实际枚举：`Select-String -Path PROGRESS.md -Pattern '^\| P-\d{3}'` → 27
+- **建议**：将 §5 读数列的「progress 26」改为「progress 27」。
+
+#### F-03 | P2 | %F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md
+
+- **定位**：DEC-019 行（L41）
+- **判据**：`%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md` L16「登记纪律：每轮审查 / 审计完成后追加一行样本」；`%F2K_ROOT%\docs\DECISION_RECORD_CONTRACT.md` L15「本表是全仓决策的单一检索面」
+- **问题**：M7 §1 样本 16「发现」列声明 `3（3P2：…）`（前导整数 3 = 0+3+0），而 DECISION_REGISTRY DEC-019 登记 `4 条发现（4P2：源质量分层缺失 / 交叉验证机制不足 / 决策登记行内断裂第三次复发 / 发现日志新增链接层级错误）`——同一轮次的两处载体对发现计数不一致（3 vs 4）。
+- **原文引文**：
+  > `%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md` L40: `3（3P2：T1–T4 来源分层只按发布主体形式分层…；双源规则只有「数量门槛 + 主体独立性」…；决策登记 DEC-019 行内断裂第三次复发…；发现日志 DIS-017 / DIS-018 新增链接按本仓目录深度写错…）`
+  > `%F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md` L41: `登记源质量分层与交叉验证机制调研轮：4 条发现（4P2：源质量分层缺失 / 交叉验证机制不足 / 决策登记行内断裂第三次复发 / 发现日志新增链接层级错误）`
+- **建议**：统一 M7 §1 样本 16 与 DEC-019 的发现计数（M7 描述列出了 4 个分号分隔的独立问题，DEC-019 的 4P2 似更准确）。
+
+#### F-04 | P2 | %F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md
+
+- **定位**：DEC-020 行（L42）
+- **判据**：同 F-03
+- **问题**：M7 §1 样本 17「发现」列声明 `5（5P2：…）`（前导整数 5 = 0+5+0，列出 5 个独立问题），而 DECISION_REGISTRY DEC-020 登记 `4 条发现（4P2：…）`（仅列 4 个，缺第 5 个「M7 §4 残余诚实边界 N 条与判定表 §6.1 实读行数失配」）——跨文档计数失配。
+- **原文引文**：
+  > `%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md` L41: `5（5P2：本仓无材料处理轴…；「不可判定」与「已证伪」在登记面上同形…；A-E1 三要素只覆盖本机资产的同一性…；Q·X 两轴覆盖的是「材料进入本仓之前」…；M7 §4「残余诚实边界 N 条」与判定表 §6.1 实读行数失配…）`
+  > `%F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md` L42: `登记低密度高噪音源处理机制调研轮：4 条发现（4P2：材料处理轴缺失…；「不可判定」与「已证伪」在登记面上同形；A-E1 三要素只覆盖本机资产的同一性…；Q·X 两轴未覆盖材料内部信息密度…）`
+- **建议**：在 DEC-020 补登第 5 条发现（M7 §4 计数失配），或统一两处计数口径。
+
+#### F-05 | P2 | %F2K_ROOT%\docs\PROGRESS.md
+
+- **定位**：§4 诚实边界（L92）
+- **判据**：`%F2K_ROOT%\docs\COMPLIANCE_TABLE.md` L101「§6.1 残余边界与未落地缺口登记（均为 open，各挂待办；不得宣称已关闭）」；`%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md` L83「残余诚实边界（7 条 open，各挂待办，均不得宣称已关闭）」
+- **问题**：PROGRESS §4 诚实边界仅列出 3 条残余边界（DIS-014 / DIS-015 / DIS-016，来自 M7 样本 15），未提及 DIS-013 / DIS-017 / DIS-018 / DIS-019。判定表 §6.1 与 M7 §4 均登记 7 条（DIS-013~DIS-019），PROGRESS §4 的列举窄于实际登记面。
+- **原文引文**：
+  > `%F2K_ROOT%\docs\PROGRESS.md` L92: `- **残余诚实边界已登记为发现并挂待办**（M7 样本 15 残余边界登记轮）：DIS-014（本地路径资产的外部可得性…）、DIS-015（NASEM·ACM 两条已由上游补直取但**未并入本仓正文**）、DIS-016（上游「只前向」条款…）。三条均为 **open**，各挂 pending 待办（P-024 / P-025 / P-015）⇒ **不得宣称已关闭**。`
+  > `%F2K_ROOT%\docs\COMPLIANCE_TABLE.md` L103–L114: §6.1 登记了 DIS-013 / DIS-014 / DIS-015 / DIS-016 / DIS-017 / DIS-018 / DIS-019 共 7 行
+  > `%F2K_ROOT%\docs\M7_EVIDENCE_LOG.md` L83: `残余诚实边界（7 条 open，各挂待办，均不得宣称已关闭）：① **DIS-013**…② **DIS-014**…③ **DIS-015**…④ **DIS-016**…⑤ **DIS-017** / ⑥ **DIS-018**…⑦ **DIS-019**…`
+- **建议**：将 PROGRESS §4 的残余边界列举从 3 条扩展到 7 条（DIS-013~DIS-019），与判定表 §6.1 和 M7 §4 同源同步。
+
+### 4.4 无法判定项
+
+| 编号 | 事项 | 无法判定的原因 |
+|---|---|---|
+| — | — | 本轮全部审查项均可判定，无无法判定项 |
+
+### 4.5 观察（非违规）
+
+- `%F2K_ROOT%\CODE_WIKI.md` §9 索引列入了 `UPSTREAM_BASELINE_20261224.sha256`（版本「—」），但未列入同样在 §2.1 树中的 `INDEPENDENT_PASS_20261224_R2_BASELINE.sha256`。两份 .sha256 文件在索引入册面上不一致；因 .sha256 无 front-matter，不属 DC5 判定面，建议统一索引入册口径。
+- `%F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md` DEC-020 的 `metadata` 字段在 M7 §1 样本 17 与登记表中均未显式定位。该字段按 `%F2K_ROOT%\docs\DECISION_RECORD_CONTRACT.md` L30 标注为「可选」，不构成违规；但 ADR 载体均显式回填了 metadata（如 `{"adr_id": "F2K-ADR-0001", "status": "accepted", "severity": "P2"}`），m7_sample 载体可考虑对齐此实践。
+
+### 4.6 总体结论
+
+被评制品集在 DC1–DC6 与本仓 RULE-1~6 判据面上**总体符合**：三校验器零违规通过（A1），front-matter 七字段齐备且围栏闭合（A2），状态词表与任务态取值合规（A3），版本引用一致（A5），断言计数 = 机械重数（A7），十字段决策记录齐备（A8），M7 账本表算术自洽（A9），派生视图与真值源对账通过（A10），新增制品 T16/T17 的全链登记基本闭合（A11），T16 诚实边界执行到位（A12）。DC6 因只前向作用域（P≥187）整体不适用（A6）。
+
+本轮发现 **0 条 P1、5 条 P2**，主要问题簇为：① **登记面漏登 / 声明滞后**——F2K-NOISY-SOURCE-EXTRACTION 未入 §5 命名空间登记表（F-01）、COMPLIANCE_TABLE §5 读数列「progress 26」滞后于实际 27（F-02）、PROGRESS §4 残余边界仅列 3/7 条（F-05）；② **跨文档计数失配**——M7 §1 样本 16/17 的发现计数与 DECISION_REGISTRY DEC-019/DEC-020 不一致（F-03、F-04）。上述 5 条均不阻断三校验器通过（机械面全绿），但属「声明与实际不符」类形态 II 同族问题，建议作者侧逐条裁决后登记进 M7 证据账本。

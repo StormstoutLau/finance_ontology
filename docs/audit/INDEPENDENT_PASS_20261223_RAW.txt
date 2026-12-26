@@ -1,0 +1,300 @@
+> **编号已迁移（2026-12-24）**：本文件正文中的 `DIS-NNN` 为**迁移前**编号（本仓发现编号已全序列迁至 `F2K-DIS-NNN`）。**历史正文不改写**；跨仓检索请按 `docs/discoveries/README.md` 的「编号别名对照表」判读。
+
+## 审查结果
+
+### 4.1 审查元信息
+
+- 审查会话：opencode CLI 独立会话（异基座，DeepSeek 系模型）
+- 审查项覆盖：A1–A10 全部完成（A6 按判据判为「不适用」，已引用判据原文行号；无跳过项）
+- 实际读过的判据源文件（绝对路径）：
+  - `%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md`（DC1 L44–62、DC2 L64–79、DC2.1 L83–100、DC3 L103–112、DC4 L114–125、DC5 L127–140、DC6 L142–158 全文核读）
+  - `%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md`（L15–62、L228–250，347 行全文）
+  - `%SPEC_WORKFLOW_ROOT%\docs\DECISION_RECORD_CONTRACT.md`（category 枚举行 L39、§2.2 映射表）
+  - `%SPEC_WORKFLOW_ROOT%\SPEC_PROCESS.md`（front-matter 版本 L6；RULE-1~6 L250 起）
+  - `%F2K_ROOT%\SPEC_PROCESS.md`（§2 L63–82、§5 L100–115、§6/§6.1 L117–144、§7 L146–163、§9 L174–179）
+  - 被评制品 T1–T15 全部（`%F2K_ROOT%\spec\finance2kg-knowledge-engineering\{RESEARCH,DESIGN,IMPLEMENTATION,CHECKLIST}.md`、`%F2K_ROOT%\SPEC_PROCESS.md`、`%F2K_ROOT%\CODE_WIKI.md`、`%F2K_ROOT%\docs\{M7_EVIDENCE_LOG,PROGRESS,COMPLIANCE_TABLE,ASSERTION_EVIDENCE_FRAMEWORK,DECISION_RECORD_CONTRACT}.md`、`%F2K_ROOT%\adr\ADR-0001*.md ~ ADR-0005*.md`、`%F2K_ROOT%\adr\README.md`、`%F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md`、`%F2K_ROOT%\docs\discoveries\README.md`）
+  - 交叉核对：`%SPEC_WORKFLOW_ROOT%\adr\ADR-0004-adopt-external-benchmark-heterogeneity-quarantine.md`、`%SPEC_WORKFLOW_ROOT%\adr\ADR-0005-audit-evidence-binding-spec-workflow.md`、`%SPEC_WORKFLOW_ROOT%\adr\ADR-0006-assertion-framework-dual-copy-authority.md`（及 adr 目录全量枚举 ADR-0004~0011）
+  - 指令载体：`%F2K_ROOT%\docs\audit\INDEPENDENT_PASS_20261223_TASK.md`
+- 实际执行过的命令清单（只读、UTF-8、`PYTHONDONTWRITEBYTECODE=1`，均为仓根 `%F2K_ROOT%` 下执行，未使用任何 `--write` 或写盘重定向）：
+  1. `python scripts\dc_validator.py` → 退出码 0；stdout 前 9 行为 `[skip]`（无 front-matter 的 8 份 + `spec\templates\CHECKLIST_TEMPLATE.md` 的 §10.1 非整数 skip），末行 `DC 契约校验通过：32 文件，9 结果，0 违规`。
+  2. `python scripts\m7_stats.py`（未加 `--write`）→ 退出码 0；`M7 统计校验通过：0 结果，0 违规`。
+  3. `python scripts\repo_stats.py` → 退出码 0；`repo_stats 视图层对账通过：0 违规（P3 提示 0）`。
+  4. `rg -n '\[(源项目|外部|本地工具)·' -g '*.md' .` → 退出码 0；档位前缀链接 7 条（`RESEARCH.md:252–255` 4 条、`IMPLEMENTATION.md:183/184/200` 3 条），另 2 条为说明文字（`RESEARCH.md:246`、`spec/templates/ADR_TEMPLATE.md:28`）。
+  5. `rg -n -g 'ADR-000[1-5]*.md' '^## .*record_decision|^\| ?(category|scenario|reasoning|outcome|confidence|entities|decision_maker|metadata|valid_from|valid_until) ?\|' adr` → 退出码 0；5 份 ADR 各含 1 个决策记录节 + 十字段。
+  6. `Get-ChildItem -Force`（仓根 / `docs` / `docs\audit` / `spec\templates` / `scripts` / `_backup`）→ 退出码 0；实际枚举 32 个 `.md`、24 个带 front-matter 文档。
+  7. 只读 Python 内联脚本（全仓 `.md` front-matter（id/type/version/status/depends/upstream）枚举、相对链接解析、`【A】`/`"id": "B#"`/`[H#]`/`[单源-待二核]` 重数、行号读取）→ 退出码 0。
+  8. `rg -n '^## |^### ' SPEC_PROCESS.md` → 退出码 0；确认 `SPEC_PROCESS.md:174` 为 `## 9. 边界与诚实声明`。
+  9. 辅助命令中有 2 条因 PowerShell 中文 here-string 转义 / Windows 路径 glob 报错（退出码 1），改正写法重跑后取上式读数；不影响任何结论。
+- T9 已知偏离核对：C-1（四件套文件名形态，上游模板与 feature 实际同名形态属实）、C-2（未复制上游 AEF/契约全文，适配层 + `upstream` 指针属实）、C-3（`%F2K_ROOT%` 非 git 仓属实）、C-4（DC6 触发条件 P≥187 不成立，本仓最高 P-015 属实）均准确，按 §5 不重复登记。T9 §0 上游版本读数与上游 front-matter 一致：SPEC-PROCESS v1.8.1、doc-contract PLAN v2.1、FWK-ASSERTION v1.4.2、FWK-DECISION-RECORD v1.2。
+
+### 4.2 逐项结论表
+
+| 审查项 | 结论 | 一句话理由 |
+|---|---|---|
+| A1 三校验器独立复跑 | 符合 | 三校验器只读复跑退出码均为 0：dc_validator `32 文件，9 结果，0 违规`（32 = 全仓 `.md` 扫描面，9 = skip 结果数）、m7_stats `0 结果，0 违规`、repo_stats `0 违规（P3 提示 0）`。 |
+| A2 DC1 front-matter | 符合 | T1–T5、T10–T12、T14 前 12 行核对：开围栏 L3、闭围栏 L12（ADR 为 L13）、七字段在全（L5–L11，位于前 10 行内）；T15 无 front-matter，按 DC1 适用范围注（`PLAN.md:62`）不适用、不判违规。 |
+| A3 DC2 / DC2.1 词表 | 符合 | 24 个带 front-matter 文档的 type/status 均在 DC2 词表内（CHECKLIST id 含 `CHECKLIST` 段走实例档 accepted）；PROGRESS 15 行状态仅 `done`/`pending`/`blocked`，均在 DC2.1 四值内。 |
+| A4 DC3 引用 / DC4 命名空间 | 违规 | 仓内 front-matter id 内部唯一（24 个无重复）、7 条档 2 链接均带 `源项目·` 前缀且可解析；但本仓 ADR-0004/0005 与上游 ADR 撞号（F-01、F-02），`SPEC_PROCESS §5` 登记表自相矛盾（F-03、F-04），且 `SPEC_PROCESS.md:15` 跨仓引用未按 DC3 档 2 标注（F-05）。 |
+| A5 DC5 版本引用一致性 | 符合 | 5 条带版本的头部声明行（DESIGN:18、IMPLEMENTATION:18/19、CHECKLIST:18/19）均与目标 front-matter `version` 一致；6 条无版本写法（含 `CHECKLIST.md:20` 被验收物、5 条模板行）落入 DC5-4 不判定面（`PLAN.md:136`）。 |
+| A6 DC6 实施复用证据结构 | 不适用 | DC6-1 作用域只前向（feature 关联 P≥187，`PLAN.md:148`），本仓 PROGRESS 最高 P-015 → 整体不适用；事实陈述：`IMPLEMENTATION.md:162–224` §11 五节齐全、`IMPLEMENTATION.md:194` 为 `决策: Adapter`（自愿合规，不作判定）。 |
+| A7 断言分级与 R7 | 违规 | 计数 21/10/16 与机械重数逐项一致，抽样 A-01/A-09/A-14/A-16 有 URL+原文引文；但 A-17~A-21 五条 `【A】` 无 URL 与引文（F-14），且 T10 双源规则处为「共若干」占位、RESEARCH 实际 0 处（F-07）。 |
+| A8 决策记录十字段 | 符合 | 5 份 ADR 均含 `## 决策记录（record_decision 字段映射）` 节且十字段齐全（ADR-0001 L60–69、0002 L52–61、0003 L51–60、0004 L51–60、0005 L50–59）；T14 `F2K-DEC-001~005` 与 ADR-0001~0005 一一对应（另有 006/007 分别挂 PROGRESS P-010 与 COMPLIANCE_TABLE C-1~C-4）。 |
+| A9 M7 账本对账 | 符合 | §1 8 行「发现」列格式合规且 N=各级和（25=11+14、1=1、1=1、4=4）；§2 三行和均等于合计行（合计=1）；hits：samples 8=表行数、form2_total 1=0+1、findings 12+15+4=31=ΣN。 |
+| A10 派生视图与真值源对账 | 违规 | §6 全部 11 项计数（1/6/1/3/6/3/15/8/1/0/0%）、§9 版本、§10 `declared`/`facade_baseline` 与实际枚举一致；但 §2.1 目录树漏列实际存在的多项文件/目录（F-11）。 |
+
+**A1 读数明细**
+
+- `dc_validator.py`：9 行 `[skip]`（`README.md`、`adr\README.md`、`docs\dev-log\DEV-LOG-001-spec-compliance-rebuild.md`、`docs\discoveries\README.md`、`spec\templates\CHECKLIST_TEMPLATE.md`、4 个根目录中文名 `.md`）＋末行 `DC 契约校验通过：32 文件，9 结果，0 违规`；「32 文件」= `gather_md_files()` 全仓 `.md` 扫描面（含 skip 文件），非「受管」文档数。
+- `m7_stats.py`：`M7 统计校验通过：0 结果，0 违规`；`repo_stats.py`：`repo_stats 视图层对账通过：0 违规（P3 提示 0）`。
+
+**A2 逐文件三栏（前 12 行核对）**
+
+| 文件（T 编号） | 围栏闭合 | 七字段齐全 | 字段取值 |
+|---|---|---|---|
+| T1 `spec\finance2kg-knowledge-engineering\RESEARCH.md` | 闭合（开 L3 / 闭 L12） | 齐全（L5–L11） | id finance2kg-knowledge-engineering-RESEARCH；type design；version 1.0；status verified；date 2026-12-23；depends []；upstream null |
+| T2 `…\DESIGN.md` | 闭合（L3/L12） | 齐全（L5–L11） | id finance2kg-knowledge-engineering-DESIGN；design；1.3；verified；depends [finance2kg-knowledge-engineering-RESEARCH]；upstream null |
+| T3 `…\IMPLEMENTATION.md` | 闭合（L3/L12） | 齐全（L5–L11） | id finance2kg-knowledge-engineering-IMPLEMENTATION；design；1.0；verified；depends [DESIGN, RESEARCH]；upstream null |
+| T4 `…\CHECKLIST.md` | 闭合（L3/L12） | 齐全（L5–L11） | id finance2kg-knowledge-engineering-CHECKLIST；design；1.0；accepted（id 含 `CHECKLIST` 段 → 实例档）；depends [IMPLEMENTATION, DESIGN]；upstream null |
+| T5 `SPEC_PROCESS.md` | 闭合（L3/L12） | 齐全（L5–L11） | id F2K-SPEC-PROCESS；process-spec；1.0；active；depends [F2K-ASSERTION, F2K-DECISION-RECORD]；upstream `%SPEC_WORKFLOW_ROOT%\SPEC_PROCESS.md` |
+| T10 `docs\ASSERTION_EVIDENCE_FRAMEWORK.md` | 闭合（L3/L12） | 齐全（L5–L11） | id F2K-ASSERTION；framework；1.0；active；depends [F2K-SPEC-PROCESS, F2K-M7]；upstream `%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md` |
+| T11 `docs\DECISION_RECORD_CONTRACT.md` | 闭合（L3/L12） | 齐全（L5–L11） | id F2K-DECISION-RECORD；framework；1.0；active；depends [F2K-SPEC-PROCESS]；upstream `%SPEC_WORKFLOW_ROOT%\docs\DECISION_RECORD_CONTRACT.md` |
+| T12 `adr\ADR-0001…md` | 闭合（L3/L13） | 齐全（L5–L11） | id ADR-0001；adr；1.0；accepted；depends []；upstream null |
+| T12 `adr\ADR-0002…md` | 闭合（L3/L13） | 齐全（L5–L11） | id ADR-0002；adr；1.0；accepted；depends [ADR-0001]；upstream null |
+| T12 `adr\ADR-0003…md` | 闭合（L3/L13） | 齐全（L5–L11） | id ADR-0003；adr；1.0；accepted；depends [ADR-0001]；upstream null |
+| T12 `adr\ADR-0004…md` | 闭合（L3/L13） | 齐全（L5–L11） | id ADR-0004；adr；1.0；accepted；depends [ADR-0002]；upstream null（撞号见 F-01） |
+| T12 `adr\ADR-0005…md` | 闭合（L3/L13） | 齐全（L5–L11） | id ADR-0005；adr；1.0；accepted；depends [ADR-0001]；upstream null（撞号见 F-02） |
+| T14 `docs\decisions\DECISION_REGISTRY.md` | 闭合（L3/L12） | 齐全（L5–L11） | id F2K-DECISION-REGISTRY；framework；1.0；active；depends [F2K-DECISION-RECORD]；upstream null |
+| T15 `docs\discoveries\README.md` | 无围栏 | 不适用 | 不适用：无 front-matter；`PLAN.md:62` 适用范围注（存量 `docs/**` 不追溯、dc_validator skip）；T13 `adr\README.md` 同理（不在 A2 指定清单，附注） |
+
+**A5 逐条核对**
+
+| # | 声明行（文件:行） | 声明版本 | 目标实际版本 | 是否一致 | 定位行号 |
+|---|---|---|---|---|---|
+| 1 | `DESIGN.md` `**基于调研**` | v1.0 | RESEARCH front-matter `version: 1.0`（L7） | 一致 | `%F2K_ROOT%\spec\finance2kg-knowledge-engineering\DESIGN.md:18` |
+| 2 | `IMPLEMENTATION.md` `**基于设计**` | v1.3 | DESIGN `version: 1.3`（L7） | 一致 | `…\IMPLEMENTATION.md:18` |
+| 3 | `IMPLEMENTATION.md` `**基于调研**` | v1.0 | RESEARCH `version: 1.0`（L7） | 一致 | `…\IMPLEMENTATION.md:19` |
+| 4 | `CHECKLIST.md` `**基于实施**` | v1.0 | IMPLEMENTATION `version: 1.0`（L7） | 一致 | `…\CHECKLIST.md:18` |
+| 5 | `CHECKLIST.md` `**基于设计**` | v1.3 | DESIGN `version: 1.3`（L7） | 一致 | `…\CHECKLIST.md:19` |
+| 6 | `CHECKLIST.md` `**被验收物**` | 无版本写法 | — | 不判定（DC5-4，`PLAN.md:136`） | `…\CHECKLIST.md:20` |
+| 7–11 | `spec\templates\IMPLEMENTATION_TEMPLATE.md:17–18`、`CHECKLIST_TEMPLATE.md:17–18`、`DESIGN_TEMPLATE.md:17` | 无版本写法且目标不存在 | — | 不判定（DC5-4） | 同左 |
+
+**A7 计数口径、抽查与 T10 四要点**
+
+- 计数口径：A 类按 §2.1–2.3 表行 `| A-NN | 【A】 |` 重数 = **21**（全文 `【A】` 字面出现 23 次，`RESEARCH.md:25`、`:68` 两处为说明/规则句，非条目）；B 类按附录 B JSON 块 `"id": "B#` 重数 = **10**；假设区按附录 C `[H#]` 条目 = **16**；C 类 §3.4 登记 6 条，按 `RESEARCH.md:33` 不入统计表、不参与对账。与 `RESEARCH.md:29–31` 声明 21/10/16 **逐项一致**。
+- 抽查 6 条（≥3）：A-01（NVIDIA auto-ontology，URL+引文 ✓）、A-09（ACL Anthology，URL+引文 ✓）、A-14（OpenMetadata，T2，URL+引文 ✓）、A-16（FIBO 术语表，T2，URL+引文 ✓）、A-17、A-21（均无 URL、无引文，仅有本机路径与读数 ✗）。全量：A-01~A-16 有 URL+引文（16 条）；A-17~A-21 为 §2.3「本机可复算事实（E1）」，0 条带 URL/引文。
+- T10 四要点：① 双源规则 `[单源-待二核]` 有专节（L30–39），但 L39 为「共若干」占位、RESEARCH 实际 0 处 → 见 F-07；② T4 转述须回溯 T1/T2（L48）→ 覆盖；③ A 类须 URL+原文引文（L23）→ 覆盖（制品 5 条不符，见 F-14）；④ E5 禁止入结论（L60）→ 覆盖。
+
+**A10 实际枚举（不照抄 §6）**
+
+| 计数项 | CODE_WIKI 声明 | 实际文件系统枚举 | 一致 |
+|---|---|---|---|
+| spec feature 目录 | 1（L100） | `spec/finance2kg-knowledge-engineering` 1 个（`templates` 非 feature） | 一致 |
+| ADR 文件 | 6（L100） | `adr/*.md` = 6（5 份 ADR-0001~0005 + README.md）；按「ADR 文件」严格计为 5 | 口径歧义（观察） |
+| 开发日志 | 1（L100） | `docs/dev-log/DEV-LOG-001-spec-compliance-rebuild.md` 1 篇 | 一致 |
+| 校验脚本 | 3（L100） | `scripts/*.py` = 3（另有 `__pycache__/*.pyc`） | 一致 |
+| 模板 | 6（L100） | `spec/templates/*.md` = 6 | 一致 |
+| 门禁 hook | 3（L100） | `.pre-commit-config.yaml` 3 个（dc-validator / m7-stats / repo-stats） | 一致 |
+| 待办条目 | 15（L100） | `docs/PROGRESS.md` §1 表行 P-001~P-015 = 15 | 一致 |
+| M7 样本 | 8（L100） | M7 §1 数据行 = 8 | 一致 |
+| 形态 II 合计 | 1（L100） | M7 §5 `form2_total` 1（§2 行和 = 1） | 一致 |
+| 视图层合计 / 占比 | 0 / 0%（L101） | §2 视图层两行（CODE_WIKI 视图层 + README 视图层）= 0；0/1 = 0% | 一致 |
+| §9 索引版本 | L122–129 | RESEARCH 1.0、DESIGN 1.3、IMPLEMENTATION 1.0、CHECKLIST 1.0、SPEC_PROCESS 1.0、M7 1.0、PROGRESS 1.0、COMPLIANCE_TABLE 1.0 = 各自 front-matter `version` | 一致 |
+| §10 `declared`（L154–162） | 1/6/1/3/6/3/15 | 同上枚举 | 一致 |
+| §10 `facade_baseline`（L170–172） | as_of 2026-12-23，samples 8、form2_total 1 | `docs/evidence.svg:5`=8、`:7`=1、`:9`=0、`:11`=as_of 2026-12-23 | 一致 |
+| §2.1 目录树（L39–75） | — | 漏列 4 个根目录中文名 `.md`、`docs/audit/`（TASK.md、BASELINE.sha256）、`spec/templates/` 6 文件、`scripts/__pycache__/`、`_backup/DESIGN.v1.2-pre-compliance.bak` | 不一致（F-11） |
+
+### 4.3 发现清单
+
+### F-01 | P1 | %F2K_ROOT%\adr\ADR-0004-namespace-registration.md
+
+- 定位：L5（front-matter `id`）；L27（决策 1）
+- 判据：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114–119`（DC4 表 `| ADR-0004/0005 | 本仓库 |`，即 ADR-0004/0005 属上游仓命名空间）＋ `PLAN.md:46`（「文件跨目录/跨仓库引用时保持全局唯一可 grep」）；本仓 `%F2K_ROOT%\SPEC_PROCESS.md:114` 亦声明 `ADR-0004~0011` 为「外部·上游」
+- 问题：本仓 ADR-0004 的 id 取 `ADR-0004`，与上游 `%SPEC_WORKFLOW_ROOT%\adr\ADR-0004-adopt-external-benchmark-heterogeneity-quarantine.md:4` 的 `id: ADR-0004` 撞号，且与该 ADR 自身「稳定 ID 带 `F2K-` 前缀…与上游 `ADR-` 不重号」的决策相矛盾。
+- 原文引文：
+  > id: ADR-0004
+  > 1. 本仓稳定 ID 一律带 **`F2K-` 前缀**：`F2K-SPEC-PROCESS`、`F2K-ASSERTION`、`F2K-DECISION-RECORD`、`F2K-M7`、`F2K-CODE-WIKI`、`F2K-PROGRESS`、`F2K-RULE-1~6`、`F2K-P-001~`、`F2K-DEC-001~`。与上游 `FWK-` / `ADR-` / `DIS-` / `RULE-` **不重号**。
+  > （上游 `%SPEC_WORKFLOW_ROOT%\adr\ADR-0004-adopt-external-benchmark-heterogeneity-quarantine.md:4`）id: ADR-0004
+- 建议：将该 ADR 的 id 改为 `F2K-` 前缀形态（或改用不与上游重号的新号），并同步 `SPEC_PROCESS §5`、`DECISION_REGISTRY` 与全仓引用。
+
+### F-02 | P1 | %F2K_ROOT%\adr\ADR-0005-adopt-spec-workflow-validators.md
+
+- 定位：L5（front-matter `id`）
+- 判据：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114–119`（DC4 表 `ADR-0004/0005 | 本仓库`）＋ `PLAN.md:46`；本仓 `SPEC_PROCESS.md:114`
+- 问题：本仓 ADR-0005 的 id 取 `ADR-0005`，与上游 `%SPEC_WORKFLOW_ROOT%\adr\ADR-0005-audit-evidence-binding-spec-workflow.md:4` 的 `id: ADR-0005` 撞号。
+- 原文引文：
+  > id: ADR-0005
+  > （上游 `%SPEC_WORKFLOW_ROOT%\adr\ADR-0005-audit-evidence-binding-spec-workflow.md:4`）id: ADR-0005
+- 建议：同 F-01，改号并同步登记与引用。
+
+### F-03 | P2 | %F2K_ROOT%\SPEC_PROCESS.md
+
+- 定位：§5 L110、L111 与 L114
+- 判据：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114–125`（DC4 命名空间登记）＋ `PLAN.md:46`
+- 问题：同一登记表把 `ADR-0004~0005` 与 `RULE-1~6` 同时登记为「本仓库」与「外部·上游」，且「本仓库」行的 ADR-0004/0005 与上游实际 id 撞号（F-01、F-02），登记表自相矛盾且与实际 id 集不一致。
+- 原文引文：
+  > | ADR-0001~0005 | 本仓库 | 本仓架构决策记录 |
+  > | RULE-1~6 / F2K-RULE-1~6 | 本仓库 | Review 独立性规则——机器块内用固定字面量 `RULE-N`，散文中称 `F2K-RULE-N`，两者同指一组规则（见 §6 与 §6.1） |
+  > | ADR-0004~0011 / DIS-007~010 / RULE-1~6 / FWK-ASSERTION / FWK-DECISION-RECORD | 外部·上游 | `%SPEC_WORKFLOW_ROOT%`，本仓引用时按 DC3 档 2 标注 |
+- 建议：将 ADR-0004/0005 从「本仓库」行移除或改号，RULE 行明确「上游为源、本仓 `F2K-RULE-N` 为派生」，使登记表与全仓 id 集一一对应。
+
+### F-04 | P2 | %F2K_ROOT%\adr\README.md
+
+- 定位：L17（与同页 L12–L13 索引行）
+- 判据：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114–121`（DC4）
+- 问题：索引页 L12–L13 把本仓 ADR-0004/ADR-0005 列为 `accepted` 本仓决策，L17 却称 `ADR-0004~0011` 属外部·上游命名空间，同一页内声明与实际制品冲突。
+- 原文引文：
+  > 本仓稳定 ID 前缀为 `F2K-`；上游 `ADR-0004~0011` / `DIS-007~010` / `RULE-1~6` / `FWK-ASSERTION` / `FWK-DECISION-RECORD` 属**外部·上游**命名空间，引用时按 DC3 档 2 标注。完整登记表见 [SPEC_PROCESS §5](../SPEC_PROCESS.md)。
+- 建议：与 F-01~F-03 同步修订命名空间口径，区分本仓 ADR 编号与上游 ADR 编号。
+
+### F-05 | P2 | %F2K_ROOT%\SPEC_PROCESS.md
+
+- 定位：L15（「权威源边界」行）
+- 判据：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:103–112`（DC3 四档；L108 档 2 为 `[源项目·<path>]`；L112 P-173 注要求本地/上游引用必须按档标注）
+- 问题：对上游 ADR-0006 的跨仓引用写成 Google 搜索链接，未按 DC3 档 2 前缀标注；上游文件 `%SPEC_WORKFLOW_ROOT%\adr\ADR-0006-assertion-framework-dual-copy-authority.md` 实际存在可解析。
+- 原文引文：
+  > **权威源边界**：上游是**词表与判据的来源**；本文件是**符合性判定的落地**。两者不构成"自动继承"关系（承 [ADR-0006](https://www.google.com/search?q=ADR-0006) 决策 5 精神）——本仓的符合性取决于本仓自身的维护过程，由 `docs/COMPLIANCE_TABLE.md` 逐项记录。
+- 建议：改为 `[源项目·ADR-0006](%SPEC_WORKFLOW_ROOT%/adr/ADR-0006-assertion-framework-dual-copy-authority.md)`（或行内代码），并同步修订 T9 DC3 判定行（F-15）。
+
+### F-06 | P2 | %F2K_ROOT%\spec\finance2kg-knowledge-engineering\CHECKLIST.md
+
+- 定位：§10.1 L154（对照 §8 L115–L123 与 L157）
+- 判据：`%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md:245–246`（R7：统计表每个计数必须由机械枚举生成、禁止手填）＋ `%F2K_ROOT%\SPEC_PROCESS.md:163`（不得手改统计声明，声明 = 机械重数）
+- 问题：§10.1「ADD 审计」行记 6 项、总计 52，但 §8 实际列出 9 个审计项 `A-1`~`A-9`；L157 声称该表由 M4 分支②对账，而该分支只核 8 类行齐备、单元格纯整数与算术自洽，不核 §8 项数，故「6」是未经对账的手填计数且与 §8 不符。
+- 原文引文：
+  > | ADD 审计 | 6 | 6 | 0 | 0 |
+  > **本表由 `dc_validator` M4 分支②对账**：8 类行齐备 + 单元格为纯整数 + 算术自洽（每行 总数 = 通过 + 失败 + 待办；总计 = 类行求和）。**禁止手改**。
+- 建议：将「ADD 审计」项数改为 9 并重算总计（55/49/0/6），或说明 6 的口径与 §8 九项的映射，并纳入对账。
+
+### F-07 | P2 | %F2K_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md
+
+- 定位：§2 双源规则 L39
+- 判据：`%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md:30`（双源规则：阻断性断言须 ≥2 独立来源，否则标 `[单源-待二核]`）＋ `:245–246`（R7 机械重数）；本仓适配层 `docs\ASSERTION_EVIDENCE_FRAMEWORK.md:32`
+- 问题：适配层写「共若干」占位未量化，而 RESEARCH 全文 `[单源-待二核]` 实际 0 处，「均在附录 C 有对应查证路径」无从对应。
+- 原文引文：
+  > 4. 本仓 RESEARCH 中标注 `[单源-待二核]` 的条目共若干，均在附录 C 有对应查证路径。
+- 建议：改写为实际重数（0 条）并附核数命令或说明，避免未填占位成为永久声明。
+
+### F-08 | P2 | %F2K_ROOT%\docs\DECISION_RECORD_CONTRACT.md
+
+- 定位：§1 L23（对照 §4 L61）
+- 判据：`%SPEC_WORKFLOW_ROOT%\docs\DECISION_RECORD_CONTRACT.md:39`（category 为记录类型枚举）＋ 本文件 L61（本仓特有 category）＋ `%F2K_ROOT%\docs\decisions\DECISION_REGISTRY.md:33–40`（四类词表，L29 实际使用 `compliance_deviation`）
+- 问题：「本仓枚举」只列三类，遗漏 L61 宣布且 T14 已实际使用的第四类 `compliance_deviation`，同文件前后矛盾。
+- 原文引文：
+  > | category | str ≤100 | 决策类型（本仓枚举：`adr` / `progress_ruling` / `m7_sample`） | 是 |
+  > 4. **本仓特有 category**：除上游三类外，本仓使用 `compliance_deviation`（符合性偏离登记，对应 [COMPLIANCE_TABLE](./COMPLIANCE_TABLE.md)）。
+- 建议：将 L23 枚举补齐为 `adr` / `progress_ruling` / `m7_sample` / `compliance_deviation`。
+
+### F-09 | P2 | %F2K_ROOT%\docs\DECISION_RECORD_CONTRACT.md
+
+- 定位：§5 L67（与 T9 登记冲突，与 T9 登记不符）
+- 判据：`%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:92`（C-3 = 无 git 版本控制）＋ `%F2K_ROOT%\docs\audit\INDEPENDENT_PASS_20261223_TASK.md:186`（核对不符另开条目并注明「与 T9 登记不符」）
+- 问题：T11 §5 把「未复制上游契约全文，改用适配层 + 指针」登记为 C-3，与 T9 的 C-3（本仓无 git 版本控制）编号/语义冲突（该偏离在 T9 是 C-2）。与 T9 登记不符。
+- 原文引文：
+  > | C-3 | 本仓未复制上游契约全文，改用适配层 + 指针 | 同 C-2，避免副本漂移 |
+  > （T9 `%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:92`）| C-3 | 本仓**无 git 版本控制**，J-2（提交已推送）判据无对应面 | J-2 | `%F2K_ROOT%` 目录非 git 仓 | **登记 + 待裁决**——若需回流通道与版本历史，须初始化 git；这是用户的决策，不是技术阻塞 |
+- 建议：将该行编号改为 C-2（或合并到 C-2），保持 C-1~C-4 全仓唯一且与 T9 一致。
+
+### F-10 | P2 | %F2K_ROOT%\spec\finance2kg-knowledge-engineering\CHECKLIST.md
+
+- 定位：L163「已知偏差」摘要行（与 T9 登记不符）
+- 判据：`%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:90–93`（C-1~C-4 登记）＋ `%F2K_ROOT%\docs\audit\INDEPENDENT_PASS_20261223_TASK.md:186`
+- 问题：四项摘要与 T9 的 C-1~C-4 不对应：缺 C-3「本仓无 git 版本控制」，第四项写作「上游仓库目录约定」。与 T9 登记不符。
+- 原文引文：
+  > - **已知偏差**：4 项上游符合性偏离（DC1 文件命名、DC6 触发条件、上游 AEF 契约全文未复制、上游仓库目录约定）登记于 [COMPLIANCE_TABLE](../../docs/COMPLIANCE_TABLE.md)。
+- 建议：按 T9 原文改写四项摘要（含「本仓无 git 版本控制（C-3）」）。
+
+### F-11 | P2 | %F2K_ROOT%\CODE_WIKI.md
+
+- 定位：§2.1 目录树 L39–L75
+- 判据：`%F2K_ROOT%\docs\audit\INDEPENDENT_PASS_20261223_TASK.md:133`（§2.1 树须与实际结构一致，有漏列或多列都要报）＋ `%F2K_ROOT%\SPEC_PROCESS.md:150`（CODE_WIKI 真值源 = 文件系统 + front-matter）＋ `%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:140`（§2.1 树属 Layer-0 手工纪律，仍须按真值源对账）
+- 问题：树漏列实际存在的 4 个根目录中文名 `.md`（`设计评审报告_盲区扫描与外部锚点.md`、`金融投研知识工程体系_架构设计方案.md`、`金融投研知识工程体系_架构设计方案_v1.0.md`、`金融投研知识工程体系_架构设计方案_v1.1.md`）、`docs/audit/`（`INDEPENDENT_PASS_20261223_TASK.md`、`INDEPENDENT_PASS_20261223_BASELINE.sha256`）、`spec/templates/` 下 6 份模板文件（树仅列空目录）、`scripts/__pycache__/` 与 `_backup/DESIGN.v1.2-pre-compliance.bak`。
+- 原文引文：
+  > finance2kg/
+  > ├── SPEC_PROCESS.md
+  > ├── CODE_WIKI.md
+  > ├── README.md
+  > ├── VERSION
+  > ├── .pre-commit-config.yaml
+  > ├── _backup/            （回退件：DESIGN v1.2 改造前快照）
+  > └── spec/
+  >     ├── templates/
+  >     └── finance2kg-knowledge-engineering/
+- 建议：补列实际存在的根文档、`docs/audit/` 与模板文件名，或在树前显式声明省略规则（如只列受管制品）。
+
+### F-12 | P2 | %F2K_ROOT%\spec\finance2kg-knowledge-engineering\IMPLEMENTATION.md
+
+- 定位：§11.4 L214（「升级路径」行）
+- 判据：`%F2K_ROOT%\SPEC_PROCESS.md:174`（§9 实际标题为 `## 9. 边界与诚实声明`，无回流通道条款）；回流通道实际登记于 `%F2K_ROOT%\docs\PROGRESS.md:38`（P-015「上游版本漂移季度复核（回流通道）」）
+- 问题：链接指向 `SPEC_PROCESS §9 的回流通道`，但该节为「边界与诚实声明」，不含回流通道内容；且 `COMPLIANCE_TABLE` 的「C-2 列」并非差异登记位点（C-2 是未复制上游全文的偏离）。
+- 原文引文：
+  > **升级路径**：上游版本变更时，按 [SPEC_PROCESS §9](../../SPEC_PROCESS.md) 的回流通道执行——① 重跑三校验器读数；② 比对上游版本行与本仓 `upstream` 钉住值（DC5 / J-3）；③ 差异登记进 [COMPLIANCE_TABLE](../../docs/COMPLIANCE_TABLE.md) 的 C-2 列；④ 留 M7 样本行。
+- 建议：改指 `docs/PROGRESS.md` P-015（及 T9 §J-4），并核正「C-2 列」表述。
+
+### F-13 | P2 | %F2K_ROOT%\adr\ADR-0005-adopt-spec-workflow-validators.md
+
+- 定位：L40
+- 判据：`%F2K_ROOT%\SPEC_PROCESS.md:174`（§9 为「边界与诚实声明」）；`%F2K_ROOT%\docs\PROGRESS.md:38`（P-015 回流通道）
+- 问题：同样把「回流通道」挂到 `SPEC_PROCESS §9`，链接目标章节无此内容。
+- 原文引文：
+  > - 上游版本升级时按 [SPEC_PROCESS §9](../SPEC_PROCESS.md) 的回流通道处理：复跑三校验器 → 比对版本行 → 差异登记 → 留 M7 样本行。
+- 建议：改指 P-015 或 SPEC_PROCESS 中对应条款。
+
+### F-14 | P2 | %F2K_ROOT%\spec\finance2kg-knowledge-engineering\RESEARCH.md
+
+- 定位：§2.3 L102–L108（A-17~A-21）
+- 判据：`%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md:25`（A 事实类证据形式 = `URL + 原文引文 (≤3 行, 可 grep)`，缺证据移入假设区）＋ 本仓适配层 `%F2K_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md:23`（「须 URL + 原文引文（≤3 行，可 grep）」）
+- 问题：5 条标 `【A】` 的条目仅有本机路径与读数，无 URL、无原文引文，不符合 A 类证据形态，也未在 COMPLIANCE_TABLE 登记为该形态的偏离；T9 L60 仍判「通过」。
+- 原文引文：
+  > | 编号 | 等级 | 断言 | 位置 | 读数 | 分层 | 取证 |
+  > | A-17 | 【A】 | `%PAPER_ROOT%\paper_cli\` 是**可运行的完整实现**（含子包与测试），非仅规范文档 | `%PAPER_ROOT%\paper_cli` | 递归文件 **84** 个、直接子目录 **4** 个 | T1 | E1 |
+  > | A-21 | 【A】 | `%SEMANTICA_ROOT%` **不含** FIBO / `ontology_models` 目录，本机无可离线对齐的 FIBO 快照 | `%SEMANTICA_ROOT%\ontology_models` | `Test-Path` = **False** | T1 | E1 |
+- 建议：在 COMPLIANCE_TABLE 登记「本机可复算事实（E1）作为 A 类变体」的偏离并同步 T9 判读，或将这 5 条改为符合 AEF L25 的证据形态。
+
+### F-15 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L51（DC3 判定行）
+- 判据：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:103–112`（DC3 四档）
+- 问题：判「通过（M5）」，但档 2 前缀链接实际 7 条（`RESEARCH.md:252–255` 4 条 + `IMPLEMENTATION.md:183/184/200` 3 条），并非「4 处 + 本仓内上游指针」；且存在 `SPEC_PROCESS.md:15` 的 Google 搜索链接未按档标注（F-05）；M5 只检相对链接可解析，不核档位分类。
+- 原文引文：
+  > | DC3 引用四档 | 档 1 全部可解析；档 2 标注上游 4 处（RESEARCH 附录 A）+ 本仓内上游指针；档 3 **零**；档 4 本机外部仓一律行内代码承载 | **通过**（M5） |
+- 建议：据实改写档 2 计数为 7 处，将 `SPEC_PROCESS.md:15` 修复后重新判定 DC3 行。
+
+### F-16 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L52（DC4 判定行）
+- 判据：`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:114–119`（DC4 表 `ADR-0004/0005 | 本仓库`）
+- 问题：声称「本仓前缀 `F2K-` 与上游 `FWK-`/`ADR-`/`DIS-`/`RULE-` 不重号」并判「通过（M3 + 人工核对）」，但本仓 ADR-0004/ADR-0005 与上游同名 id 撞号（F-01、F-02），§5 登记表亦自相矛盾（F-03）。
+- 原文引文：
+  > | DC4 命名空间登记 | 登记表落 [SPEC_PROCESS §5](../SPEC_PROCESS.md)；仅稳定 ID 入册，实例级（A/B/C、E1–E5、H#、样本号）不入册；本仓前缀 `F2K-` 与上游 `FWK-`/`ADR-`/`DIS-`/`RULE-` 不重号 | **通过**（M3 + 人工核对） |
+- 建议：撞号修复后重判，并说明 M3 只核仓内唯一、跨仓撞号依赖人工核对。
+
+### F-17 | P2 | %F2K_ROOT%\docs\COMPLIANCE_TABLE.md
+
+- 定位：L60（「A 事实类须 URL + 原文引文」判定行）
+- 判据：`%SPEC_WORKFLOW_ROOT%\docs\ASSERTION_EVIDENCE_FRAMEWORK.md:25`
+- 问题：行内自述 21 条中「本机可复算 5 条」，却判「引文均 ≤3 行且可 grep | 通过」，而 A-17~A-21 五条无 URL 与原文引文（F-14），判定与实际不符。
+- 原文引文：
+  > | A 事实类须 URL + 原文引文 | RESEARCH §2 登记 21 条，其中外部一手权威 15 条、外部二手权威 1 条、本机可复算 5 条；引文均 ≤3 行且可 grep | **通过** |
+- 建议：区分「16 条外部 A 类通过」与「5 条本机 E1 变体（登记偏离/待补）」，分别给出判定。
+
+### 4.4 无法判定项
+
+| 编号 | 事项 | 无法判定的原因 |
+|---|---|---|
+| U-01 | T15 `%F2K_ROOT%\docs\discoveries\README.md` 的 DC1 front-matter | 文件无 front-matter；DC1 适用范围注（`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:62`）规定存量 `docs/**` 不追溯回填、`dc_validator` M2 skip，不判违规、也不判通过 |
+| U-02 | `%F2K_ROOT%\adr\README.md`、`%F2K_ROOT%\README.md`、`%F2K_ROOT%\docs\dev-log\DEV-LOG-001-spec-compliance-rebuild.md`、4 个根目录中文名 `.md` 的 DC1 | 同上（无 front-matter，`PLAN.md:62`；本轮 `dc_validator` 9 条 skip 中的 8 条） |
+| U-03 | T4 `%F2K_ROOT%\spec\finance2kg-knowledge-engineering\CHECKLIST.md:20` `**被验收物**` 行的 DC5 版本比对 | 属 DC5-1 判据面但无版本写法，落入 DC5-4 不判定面（`%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md:136`） |
+| U-04 | `spec\templates\IMPLEMENTATION_TEMPLATE.md:17–18`、`CHECKLIST_TEMPLATE.md:17–18`、`DESIGN_TEMPLATE.md:17` 五条声明行 | 无版本写法且目标文件在模板目录不存在 → DC5-4 不判定面（`PLAN.md:136`） |
+| U-05 | A6 DC6 实施复用证据结构的机械判定 | DC6-1 作用域只前向（`spec/<feature>/IMPLEMENTATION.md` 且 feature 关联 P≥187，`PLAN.md:148`）；本仓 PROGRESS 最高 P-015，整体不适用；§11 五节仅作事实陈述，不作合规判定 |
+
+### 4.5 观察（非违规）
+
+- 建议在 `SPEC_PROCESS §5` 登记表补列或统一声明 `F2K-` 前缀下的文档 id（`F2K-CODE-WIKI`、`F2K-PROGRESS`、`F2K-COMPLIANCE-TABLE`、`F2K-DECISION-REGISTRY`、`F2K-AUDIT-TASK-20261223` 及 feature 四文档 id），消除「仅跨文档复用入册」的解释空间（载体：`%F2K_ROOT%\SPEC_PROCESS.md:104–115`）。
+- `CODE_WIKI.md:100`「ADR 文件 6 份」与 `:156` `"adr_files": 6` 实为 `adr/*.md` 计数（5 份 ADR + 1 份 `README.md`）；建议改称「adr/ 文档 6 份」或拆为「ADR 5 + 索引 1」，消除与「ADR 文件」字面的歧义（载体：`%F2K_ROOT%\CODE_WIKI.md:100`、`:156`）。
+- `CHECKLIST.md:115` 扫描面写「全仓 31 个 .md」在落盘时点（20:07）属实，本轮新增 `docs/audit/INDEPENDENT_PASS_20261223_TASK.md`（20:22）后为 32 个；属时点差异而非计数错误，建议改为引用校验器实时读数（载体：`%F2K_ROOT%\spec\finance2kg-knowledge-engineering\CHECKLIST.md:115`）。
+- `spec\templates\CHECKLIST_TEMPLATE.md` 被 `dc_validator` 以「§10.1 单元格非纯整数」skip 属预期（模板占位）；建议在 `CODE_WIKI` §6 或 `SPEC_PROCESS §7` 注明模板 skip 属正常口径，便于读者解释「32 文件 / 9 结果」（载体：`%F2K_ROOT%\CODE_WIKI.md:100`、`%F2K_ROOT%\SPEC_PROCESS.md:155–161`）。
+- `T9` §0 上游版本读数（SPEC-PROCESS v1.8.1 / PLAN v2.1 / FWK-ASSERTION v1.4.2 / FWK-DECISION-RECORD v1.2）与上游 front-matter 一致，建议后续把该读数的取数命令（front-matter 行号）一并登记，便于季度回流复算（载体：`%F2K_ROOT%\docs\COMPLIANCE_TABLE.md:30–36`）。
+
+### 4.6 总体结论
+
+被评制品集在「可机读契约面」基本成立：三校验器只读复跑均退出码 0，DC1 front-matter（A2）、DC2/DC2.1 词表（A3）、DC5 版本引用（A5）、决策记录十字段（A8）、M7 账本对账（A9）均符合，DC6 整体不适用（A6，`PLAN.md:148`），T9 已登记的 C-1~C-4 经核对均准确、未重复登记；但制品集**未满足**全部上游 DC 判据与「声明 = 实际」纪律——共登记 **P1 2 条、P2 15 条、P3 建议 5 条**（P3 仅列于 4.5）：P1 为本仓 `ADR-0004`/`ADR-0005` 的 front-matter id 与上游 ADR 撞号（违反 DC4 登记与全局唯一，且与本仓 ADR-0004 自定的「F2K- 前缀、不重号」决策相反）；P2 集中在五个问题簇：① 命名空间登记自相矛盾与 T9 判定行失真（F-03、F-04、F-15~F-17）；② 跨仓引用未按 DC3 档 2 标注（F-05，Google 搜索链接冒充上游 ADR-0006）；③ 适配层与统计声明失真（F-06 CHECKLIST「ADD 审计 6」≠§8 九项、F-07 T10「共若干」占位实为 0 处、F-08 T11 category 枚举漏 `compliance_deviation`、F-09 T11 C-3 误标、F-10 CHECKLIST 已知偏差摘要错配）；④ 派生视图漏列（F-11）；⑤ 证据形态与章节引用偏差（F-14 A-17~A-21 无 URL/引文、F-12/F-13 指向 `SPEC_PROCESS §9` 的「回流通道」不存在）。建议作者侧先处置 F-01/F-02 的撞号，再按簇修复 P2 并回写 T9、`CODE_WIKI §2.1/§6` 与 M7 样本行。
