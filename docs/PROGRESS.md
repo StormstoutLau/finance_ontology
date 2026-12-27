@@ -4,7 +4,7 @@
 
 id: F2K-PROGRESS
 type: framework
-version: 1.19
+version: 1.20
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS]
@@ -57,7 +57,7 @@ upstream: null
 | P-034 | **低优先级调研合并轮**（BS-13 / BS-14 / BS-16：CI 测试策略 / 知识再分发 IP 边界 / API 消费者契约的外部锚点取证） | [RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §3.2 BS-13 / BS-14 / BS-16 / [发现日志](./discoveries/README.md) F2K-DIS-023 | 外部锚点原文级直取（CI 门禁与 tests/ 布局工程实践对标；知识再分发 IP 条款先例——License / publish_rights 维度；API 消费者契约与弃用政策先例——版本解耦 / deprecation policy）；现状盘点（DESIGN V1.1-14 / V1.1-15 / V1.1-17 落点 vs 外部实践）；按需产出提案并走评审链（先例：样本 16 / 17 调研轮）；三校验器全绿 | done（2026-12-25 合并调研轮，M7 样本 34：A-46 GitHub Actions CI 官方文档 / A-47 Creative Commons BY-SA 4.0 ShareAlike 条款 / A-48 SemVer 2.0.0 规范 / A-49 Kubernetes 弃用政策四条原文级直取 + 引文 grep -F 机械复验；现状盘点 = V1.1-14 CI 门禁、V1.1-15 publish_rights 派生继承约束、V1.1-17 API 解耦与破坏性变更控制三面均有外部对标、无缺口 ⇒ 无需提案） |
 | P-035 | **D9 Point-in-Time 纪律专项调研**（金融域 PIT 权威锚点取证，DA-9 支撑强度「弱」→ 升级或显式降级） | [RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §3.3 DA-9 / [发现日志](./discoveries/README.md) F2K-DIS-024 | 金融域 PIT 权威锚点原文级直取（候选：金融数据 as-of / vintage 语义的权威方法论文献、评级机构 PIT 数据方法论、回测前视偏差权威文献——A-30 RelBench leakage 论述仅为邻近锚点）；DA-9 支撑强度按取证结果升级或降级并同步 RESEARCH §3.3；现状盘点（DESIGN §3.8 Point-in-Time 纪律章 + G1-PIT 门禁 vs 外部实践）；按需产出提案并走评审链；三校验器全绿 | done（2026-12-26 调研轮，M7 样本 37：A-50 Kalkbrener & Packham PIT / TTC 评级哲学正式化 + A-51 WFA purge gaps 信息泄漏协议 + A-52 回测不可决情形处理三条原文级直取——curl + grep -F 机械逐字复验 6/6；DA-9 支撑强度「弱」→「中」并同步 RESEARCH §3.3；现状盘点 = §3.8 + G1-PIT 与外部实践一致且有余（学术协议升级为数据门禁）、无缺口 ⇒ 无需提案；金融数据基础设施 PIT 方法论（Moody's / CRSP / IMF）官方载体不可公开直取，登记为未直取项） |
 | P-036 | **D10 证据综合层专项调研**（元分析 / publication bias 外部规范取证，DA-10 支撑强度「弱」→ 升级或显式降级） | [RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §3.3 DA-10 / [发现日志](./discoveries/README.md) F2K-DIS-025 | 元分析与 publication bias 外部规范原文级直取（候选：医学元分析报告标准 PRISMA 2020 声明、Cochrane 手册、发表偏倚检测方法文献（漏斗图 / Egger 检验）、null result 的证据学锚点）；DA-10 支撑强度按取证结果升级或降级并同步 RESEARCH §3.3；现状盘点（DESIGN §2.7 claim family / null result / 族级证据等级 vs 外部实践）；按需产出提案并走评审链；三校验器全绿 | done（2026-12-26 调研轮，M7 样本 38：A-53 PRISMA 2020 报告规范 + A-54 Cochrane 13 章非发表偏倚定义与 funnel plot 检验边界 + A-55 Cochrane 15 章 GRADE 证据确信度分级三条原文级直取——curl + grep -F 机械逐字复验 6/6；DA-10 支撑强度「弱」→「中」并同步 RESEARCH §3.3；现状盘点 = DESIGN §2.7 claim family / null result / 族级证据等级与外部方法学一致且有余（人工方法学机制化为数据模型一等公民 + 校验门禁）、无缺口 ⇒ 无需提案；PROSPERO 预注册平台（React SPA 壳）与 GRADE 工作组官网不可静态直取，登记为未直取项） |
-| P-037 | **假设区清剿 + DA-11 自证合并轮**（调研留白收敛：H2 / H3 / H13 / H14 四条假设查证 + D11 查询三分类外部对标或自拟自证） | [RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §3.3 DA-11 / 附录 C H2 / H3 / H13 / H14 条目 | 假设区四条逐一查证：H2（BIRD-Interact arXiv 2510.05318 / BEAVER arXiv 2409.02038 论文结果表逐名次摘录，名次须带官方 verified 标志注记）；H3（KGsEval 检索复查 ACL Anthology / Semantic Scholar，或确认系历史转述失真并移出断言面）；H13（ODCS spec schema 段与 OpenMetadata 数据模型字段清单原文级直取 + canonical 六类记录逐字段映射，取证与映射同步）；H14（九维标签外部金融标签标准检索：DAML 库 / IEEE 标准目录 / LSEG 等供应商公开分类学文档，或确认无外部标准、维持自拟自证）；DA-11（Q1 纯数据 / Q2 口径 / Q3 证据结论三分类）外部对标（KGQA 查询分类学 / RAG 检索分层先例）或自拟自证完备性论证；按查证结果逐条升级 A 级（H → A）或转「不可判定 / 已证伪」（状态三态词表）；现状盘点 + 按需提案走评审链；三校验器全绿 | pending |
+| P-037 | **假设区清剿 + DA-11 自证合并轮**（调研留白收敛：H2 / H3 / H13 / H14 四条假设查证 + D11 查询三分类外部对标或自拟自证） | [RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §3.3 DA-11 / 附录 C H2 / H3 / H13 / H14 条目 | 假设区四条逐一查证：H2（BIRD-Interact arXiv 2510.05318 / BEAVER arXiv 2409.02038 论文结果表逐名次摘录，名次须带官方 verified 标志注记）；H3（KGsEval 检索复查 ACL Anthology / Semantic Scholar，或确认系历史转述失真并移出断言面）；H13（ODCS spec schema 段与 OpenMetadata 数据模型字段清单原文级直取 + canonical 六类记录逐字段映射，取证与映射同步）；H14（九维标签外部金融标签标准检索：DAML 库 / IEEE 标准目录 / LSEG 等供应商公开分类学文档，或确认无外部标准、维持自拟自证）；DA-11（Q1 纯数据 / Q2 口径 / Q3 证据结论三分类）外部对标（KGQA 查询分类学 / RAG 检索分层先例）或自拟自证完备性论证；按查证结果逐条升级 A 级（H → A）或转「不可判定 / 已证伪」（状态三态词表）；现状盘点 + 按需提案走评审链；三校验器全绿 | done（2026-12-27 调研轮，M7 样本 41：A-56 Bird-Interact UNA 成绩 + A-57 BEAVER SOTA 成绩 + A-58 ODCS 契约字段级示例 + A-59 OpenMetadata 实体面 + A-60 KQA Pro 查询类型学与 qualifier knowledge + A-61 W3C SKOS 六条原文级直取——curl + grep -F 机械逐字复验 11/11；H2 / H13 / H14 升级闭合退出假设区（收缩 5 → 2，余 H3 待查证 + H7 实施期）；DA-11 支撑强度「无」→「中」（Q2 口径 ↔ KQA Pro qualifier knowledge 同构、Q3 证据综合为治理扩展自证）；C-3 / C-4 判断 rationale 补查证结论；GICS / ISO 3166 / ISO 639 / Semantic Scholar API 不可静态直取，登记为未直取项） |
 
 ## 2. 三域视图
 
@@ -77,7 +77,7 @@ upstream: null
 | 调研空洞收敛 | P-032、P-033、P-034 | done |
 | 设计决策支撑收敛（D9 PIT） | P-035 | done |
 | 设计决策支撑收敛（D10 证据综合层） | P-036 | done |
-| 调研留白收敛 | P-037 | pending |
+| 调研留白收敛 | P-037 | done |
 | 实现 | P-014 | blocked |
 | 持续维护 | P-015 | pending |
 
@@ -108,7 +108,7 @@ P-033 已完成（2026-12-25 调研轮，M7 样本 33：A-44 / A-45 直取 + DA-
 P-034 已完成（2026-12-25 合并调研轮，M7 样本 34：A-46 ~ A-49 四条直取 + 三面现状盘点无缺口——F2K-DIS-023 转 resolved，残余边界 5 → 4 条；调研空洞收敛域全部闭合）
 P-035 已完成（2026-12-26 调研轮，M7 样本 37：A-50 ~ A-52 三条直取 + DA-9 支撑强度弱 → 中 + 现状盘点无缺口——F2K-DIS-024 转 resolved，残余边界 6 → 5 条）
 P-036 已完成（2026-12-26 调研轮，M7 样本 38：A-53 ~ A-55 三条直取 + DA-10 支撑强度弱 → 中 + 现状盘点无缺口——F2K-DIS-025 转 resolved，残余边界 5 → 4 条；设计决策支撑缺口收敛域（D9 / D10）全闭合）
-P-037 待办（假设区清剿 + DA-11 自证合并轮——调研留白收敛：H2 / H3 / H13 / H14 四条假设查证 + D11 三分类对标或自证；用户裁决 2026-12-27，源自总纲调研覆盖分析轮的显式留白清单；全部闭合后总纲调研覆盖即 100%，仅余 H7 实施期与 BQL 外部依赖两条结构性留白）
+P-037 待办（假设区清剿 + DA-11 自证合并轮——调研留白收敛：H2 / H3 / H13 / H14 四条假设查证 + D11 三分类对标或自证；用户裁决 2026-12-27，源自总纲调研覆盖分析轮的显式留白清单；全部闭合后总纲调研覆盖即 100%，仅余 H7 实施期与 BQL 外部依赖两条结构性留白——**P-037 已完成（2026-12-27 调研轮，M7 样本 41：六条直取 + 假设区收缩 5 → 2 + DA-11 升中，总纲调研覆盖的可推进留白全部闭合）**）
 ```
 
 ## 4. 诚实边界

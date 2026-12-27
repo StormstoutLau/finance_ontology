@@ -4,7 +4,7 @@
 
 id: F2K-M7
 type: framework
-version: 1.23
+version: 1.24
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION]
@@ -62,17 +62,19 @@ upstream: null
 | 38 | 2026-12-26 | spec/finance2kg-knowledge-engineering/RESEARCH.md §2.1 / §2.5 / §0 / §3.3 DA-10 / §4.1 + DESIGN.md + IMPLEMENTATION.md + CHECKLIST.md（引用同步级联）+ docs/COMPLIANCE_TABLE.md §3 / §5 / §6.1 + docs/PROGRESS.md + docs/discoveries/README.md + docs/M7_EVIDENCE_LOG.md §4 + CODE_WIKI.md + 全仓（受管 .md 全量） | E1 D10 证据综合层专项调研轮（P-036 执行，用户指令 2026-12-26）：证据综合层外部规范原文级直取 3 条——A-53（PRISMA 2020 声明官方页：系统综述 / meta 分析报告规范——statement paper + checklist + abstract checklist + 模板流程图，证据综合过程清单化可核查的标准化先例）/ A-54（Cochrane 手册 13 章：非发表偏倚权威定义——报告决策受 P 值 / 效应量 / 方向影响 ⇒ 证据系统性缺席 + funnel plot 检验的适用边界与制度替代）/ A-55（Cochrane 手册 15 章：GRADE 证据确信度分级——结论措辞由效应估计 × 确信度共同决定、多域共定不确定性）——curl 静态直取官方页 + 引文反提取 grep -F 机械逐字复验 6/6 段；PROSPERO 预注册平台（约克大学 CRD，React SPA 壳 1350 字节骨架页）/ GRADE 工作组官网（连接失败）/ PRISMA 2020 论文全文页（biomedcentral 503 / BMJ 403）不可静态直取——探测留痕，按 NIST 先例登记为未直取项；现状盘点（DESIGN §2.7 claim family 族级汇总（成员数 / 方向一致率 / 异质性 / 发表偏差警示）vs A-53 结构化报告规范；null result 一等公民「已检验 ≠ 未报告」vs A-54 非发表偏倚定义与制度替代；族级证据等级多因子定级 + Q3 措辞分级 vs A-55 GRADE 确信度分级与多域共定——设计把人工方法学机制化为数据模型一等公民 + 校验门禁（V1.1 校验 7 族级重算 / §2.7 三条硬规则），外部一致且有余）⇒ 无缺口、无需提案；DA-10 支撑强度 弱 → 中 | 0（0P1：A 计数扩量的三个跨节读数面（CHECKLIST §1.2 / 判定表 §3 / RESEARCH §4.1）本轮同批级联，收尾终验零残留；三校验器 0 违规） | 0 | P-036 调研轮读数（A-53 ~ A-55 直取 + 引文机械复验 6/6；DA-10 支撑强度弱 → 中；F2K-DIS-025 转 resolved、残余边界 5 → 4；设计决策支撑缺口收敛域全闭合；三校验器 0 违规；关联当前最大任务号 P-036，P2-14 gap 归零）|
 | 39 | 2026-12-27 | docs/COMPLIANCE_TABLE.md §1 J-1 / J-2 行 + §2 DC1 行 + §4 十字段行 + §6 C-3 / 新增 C-9 + CODE_WIKI.md §2.1 树 / §5 / §6 / §9 / §10 + docs/PROGRESS.md P-023 前置 / 执行顺序 + CHECKLIST §已知偏差清单 + docs/discoveries/README.md F2K-DIS-013 注记 + docs/decisions/DECISION_REGISTRY.md DEC-029 + adr/README.md 索引 + 新增 adr/ADR-0006 + docs/PUBLISHING.md + scripts/sanitizer.py + .gitattributes / .gitignore + 全仓（受管 .md 全量） | E1 git 初始化与双仓脱敏发布落地轮（用户裁决 2026-12-26「按方案执行」）：真值仓 git init（main 分支，初始快照 commit e679eba、不伪造逐轮历史）+ .gitattributes（`* -text` 字节精确，覆盖任何全局 autocrlf——SHA-256 基线与 A-E1 内容锚不受行尾转换影响）+ .gitignore（解释器瞬时产物与下划线临时区兜底）+ pre-commit 三校验器 hook 配置已预置（install 为用户侧动作，期间提交纪律 = commit 前人工跑三校验器）；敏感面机械扫描（F: 2288 处 / 36 文件、D: 353 处 / 13 文件，重灾区 = 审计基线与 RAW 输出 82%；用户名 / 邮箱 / ID 全仓零命中）⇒ 脱敏面收敛为本机盘符路径两类，不可原地脱敏（审计复算命令 / A-E1 锚 / 基线行格式为复算性组成部分）；scripts/sanitizer.py 脱敏投影生成器（9 条路径映射 × 2 分隔符形态、发布面排除清单 5 件、敏感扫描白名单 4 条、投影后门禁自检零残留——迭代收敛 17 → 2 → 0（映射与白名单层：%CPP_HUB_ROOT% / %FIN_AGENT_ROOT% 为首轮检出的映射表外真实路径形态、`F:/` 跨仓链接泛指与 D:\Art\wp\ 夹具为白名单条目）→ 3 → 0（门禁自指层：ADR-0006 / PUBLISHING 的模式字面量改抽象描述，真值仓 commit f6dd7e1 留痕））；发布仓首推 github.com/StormstoutLau/finance_ontology；C-3 转「已裁决并执行」、J-1 入库面成立、J-2 双仓口径、C-9 自愿登记（真值源单点在真值仓——与 C-2 反副本漂移同哲学）；P-023 非-git 前置消失 | 1（1P2：CODE_WIKI §9 CHECKLIST 行版本 v1.13 未随本轮 CHECKLIST front-matter bump v1.14 同批级联——repo_stats §9 版本行对账本轮拦截（M7 样本 39 同轮检出），同批修正并补级联注记；自引入、同轮检出，修正不抹除发现；新增面（sanitizer / PUBLISHING / ADR-0006 / DEC-029）与回写面同批落盘；三校验器复跑 0 违规） | 1（版本号 ×1：CODE_WIKI §9 CHECKLIST 行版本号滞后于 CHECKLIST front-matter——R-C 派生视图版本级联缺位（repo_stats pattern 覆盖面），本轮自引入、同轮拦截并修正） | git 初始化与脱敏发布落地轮读数（真值仓 e679eba + 发布仓首推；C-3 结案、C-9 登记；每治理轮收尾追加「真值仓 commit → 投影 → 发布仓 push」固定步骤；三校验器 0 违规；关联当前最大任务号 P-036，P2-14 gap 归零）|
 | 40 | 2026-12-27 | docs/PROGRESS.md + docs/COMPLIANCE_TABLE.md §5 + spec/finance2kg-knowledge-engineering/RESEARCH.md §3.3 DA-11 / 附录 C + DESIGN.md + IMPLEMENTATION.md + CHECKLIST.md（引用同步级联）+ CODE_WIKI.md + 全仓（受管 .md 全量） | E1 调研留白收敛待办登记轮（用户裁决 2026-12-27，源自总纲调研覆盖分析轮的显式留白清单）：登记 P-037（假设区清剿 + DA-11 自证合并轮——H2 BIRD-Interact / BEAVER 榜单名次摘录 / H3 KGsEval 检索复查 / H13 canonical 六类记录与 ODCS / OpenMetadata 字段级对齐 / H14 九维标签外部标准检索四条假设查证 + DA-11 查询三分类的外部对标或自拟自证；H7 阈值校准维持挂 P-014 实施期）pending 待办；RESEARCH DA-11 行「须自证」表述更新为已登记 + §0 轮句 + 附录 C 增 P-037 登记注记（RESEARCH v1.12 + 引用同步级联）；全部闭合后总纲调研覆盖即 100%，仅余 H7 实施期与 BQL 外部依赖两条结构性留白 | 1（1P2：判定表 §5 视图行散文读数「ADR 6 / scripts 3」滞后于实读（ADR 7 份 / 校验脚本 4 个）——git 化与脱敏发布落地轮（M7 样本 39）新增 ADR-0006 与 sanitizer 后该散文面未级联，repo_stats pattern 只覆盖 CODE_WIKI §6、不覆盖判定表散文面（样本 21 / 29 / 37 同源），本轮登记收尾终验检出并同批修正为 7 / 4（progress 36 → 37 随本轮待办新增同步级联）；修正不抹除发现——登记轮派生视图其余面同批级联、零残留；三校验器 0 违规） | 1（计数 ×1：判定表 §5 视图行 ADR / scripts / progress 计数滞后——R-C 派生视图散文读数欠账跨轮同形（样本 21 / 29 / 37 同源），样本 39 引入、本轮检出并修正） | 调研留白收敛待办登记轮读数（P-037 pending；判定表 §5 欠账入账 1P2；三校验器 0 违规；关联当前最大任务号 P-037，P2-14 gap 归零）|
+| 41 | 2026-12-27 | spec/finance2kg-knowledge-engineering/RESEARCH.md §2.1 / §2.5 / §0 / §3.3 DA-11 / §3.4 C-3 / C-4 / 附录 C / §4.1 + DESIGN.md + IMPLEMENTATION.md + CHECKLIST.md（引用同步级联）+ docs/COMPLIANCE_TABLE.md §3 / §5 + docs/PROGRESS.md + CODE_WIKI.md + 全仓（受管 .md 全量） | E1 假设区清剿 + DA-11 自证合并轮（P-037 执行，用户指令 2026-12-27）：六条原文级直取——A-56 Bird-Interact（UNA 基线 32.6% vs 函数驱动 87.3%–97.3%）/ A-57 BEAVER（SOTA agentic + GPT-5.2 仅 10.8%、oracle 30.1%）/ A-58 ODCS 契约字段级示例（name / domain / dataProduct / description / purpose / limitations / usage + SchemaStore / CI 机械化）/ A-59 OpenMetadata Standards（JSON Schemas + RDF/OWL + API 三合一、700+ JSON Schemas 实体面）/ A-60 KQA Pro（显式问题类型学 + KoPL 函数族 + qualifier knowledge 限定词三元组）/ A-61 W3C SKOS reference（broader / narrower 直接层级断言定义）——curl 静态直取 + 引文反提取 grep -F 机械逐字复验 11/11 段；查证结论：H2 升级（名次 / 成绩取论文结果表述而非 JS 在线榜单，退出假设区）、H13 闭合（Document / Table / EntityRecord 与 ODCS / OMD 字段级对齐、Chunk / Series / ProvenanceRecord 为本仓扩展形态，退出）、H14 闭合（T2 SKOS 获标准锚点、T4 / T7 / T8 标准存在但载体不可直取、T3 / T5 / T6 / T9 / T10 无公开标注标准维持自拟自证，退出）、H3 维持待查证（arXiv 精确短语 0 命中、S2 持续 429、ACL 搜索 JS 不可静态——三通道仅一完成）、H7 维持（挂 P-014 实施期）；DA-11 支撑强度 无 → 中（Q1 ↔ 事实获取族函数、Q2 ↔ qualifier knowledge 同构、Q3 为治理扩展增值面自证）；假设区收缩 5 → 2；GICS（MSCI JS 壳）/ ISO 3166（iso.org 403）/ ISO 639-2（loc.gov 403）/ Semantic Scholar API（429）不可静态直取，按 NIST 先例登记未直取项 | 4（4P2：CHECKLIST §9 对账表 RESEARCH §0 A 事实类行（声明 35、读数 35）自 P-011 时代滞留、跨 10+ 轮未随 A 扩量级联（应 61）——多轮累积欠账，本轮收尾终验残留扫描检出并同批修正；CHECKLIST §9 RESEARCH §0 假设区行（声明 5、读数 5）未随本轮假设区收缩 5 → 2 级联——本轮自引入、同轮检出并修正；判定表 §3「统计声明 = 机械重数」行「RESEARCH §0 声明 35 / 10 / 5」滞后（应 61 / 10 / 2）且「CHECKLIST §10.1 声明 55 / 51 / 0 / 4」与 §10.1 实值 56 / 52 / 0 / 4 失配——历史引入、本轮检出并修正；三处均为 repo_stats 与 M4 分支②不覆盖的跨节散文对账面（样本 21 / 29 / 37 / 40 同源），修正不抹除发现；第四处：CODE_WIKI §6 视图层占比声明 25% 未随形态 II 合计 102 → 105 重算（真值 int(26/105) = 24%）——repo_stats P-VIEW-PCT 同轮拦截，同批修正，R-B「声明 = 机械重数」同型（样本 35 同源）；其余读数面本轮已同批级联、零残留；三校验器复跑 0 违规） | 4（计数 ×4：CHECKLIST §9 对账表 A 事实类行 / 假设区行 + 判定表 §3 统计声明行 + CODE_WIKI 视图层占比声明——跨节计数对账面欠账（A 行为 P-011 起多轮累积、假设区行为本轮自引入、判定表统计行为历史引入、占比声明为本轮扩量的派生值漏改），R-C / R-B 派生视图读数欠账跨轮同形（样本 21 / 29 / 35 / 37 / 40 同源），本轮检出并修正） | P-037 调研轮读数（A-56 ~ A-61 直取 + 引文机械复验 11/11；H2 / H13 / H14 升级闭合、假设区 5 → 2；DA-11 支撑强度无 → 中；收尾终验欠账 4P2 同轮检出同批修正；三校验器复跑 0 违规；关联当前最大任务号 P-037，P2-14 gap 归零）|
+
 
 ## 2. 形态 II 复发分桶（载体 × 字段类型）
 
 | 载体 \ 字段类型 | 版本号 | 章节号 | 数值常量 | 行号 | 计数 | 转述引文 | 映射闭合 | 小计 |
 |---|---|---|---|---|---|---|---|---|
-| CODE_WIKI 视图层 | 1 | 0 | 0 | 0 | 12 | 0 | 3 | 16 |
+| CODE_WIKI 视图层 | 1 | 0 | 0 | 0 | 13 | 0 | 3 | 17 |
 | README 视图层 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | adr/README | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | SPEC_PROCESS | 0 | 0 | 0 | 0 | 0 | 1 | 6 | 7 |
-| CHECKLIST | 0 | 0 | 0 | 0 | 3 | 0 | 1 | 4 |
-| COMPLIANCE_TABLE | 0 | 0 | 0 | 0 | 20 | 4 | 2 | 26 |
+| CHECKLIST | 0 | 0 | 0 | 0 | 5 | 0 | 1 | 6 |
+| COMPLIANCE_TABLE | 0 | 0 | 0 | 0 | 21 | 4 | 2 | 27 |
 | IMPLEMENTATION | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | RESEARCH | 0 | 0 | 0 | 0 | 3 | 2 | 3 | 8 |
 | DESIGN | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
@@ -90,9 +92,9 @@ upstream: null
 | SOURCE_QUALITY_CROSSVALIDATION | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | P018 裁决包 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 | P018 预审报告 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
-| 合计 | 4 | 2 | 1 | 0 | 51 | 11 | 33 | 102 |
+| 合计 | 4 | 2 | 1 | 0 | 55 | 11 | 33 | 106 |
 
-> **本轮计数口径（样本 18 起）**：形态 II 复发按**站点**计——每一处「元断言失配站点」计 1 处；同一载体同一字段类型内的不同站点逐条计。跨仓链接档位前缀缺失一类按**载体**归并为每载体 1 处（11 处链接 ⇒ 5 个载体，其中判定表 1 处并入该表 §2 DC3 行的计数项）。合计 102 = 基线 0 + 样本列和 102（样本 1–17 合计 51 + 样本 18 的 23 + 样本 19 的 0 + 样本 20 的 1 + 样本 21 的 2 + 样本 22 的 0 + 样本 23 的 0 + 样本 24 的 1 + 样本 25 的 2 + 样本 26 的 4 + 样本 27 的 0 + 样本 28 的 0 + 样本 29 的 5 + 样本 30 的 0 + 样本 31 的 1 + 样本 32 的 5 + 样本 33 的 0 + 样本 34 的 1 + 样本 35 的 3 + 样本 36 的 0 + 样本 37 的 1 + 样本 38 的 0 + 样本 39 的 1 + 样本 40 的 1）。
+> **本轮计数口径（样本 18 起）**：形态 II 复发按**站点**计——每一处「元断言失配站点」计 1 处；同一载体同一字段类型内的不同站点逐条计。跨仓链接档位前缀缺失一类按**载体**归并为每载体 1 处（11 处链接 ⇒ 5 个载体，其中判定表 1 处并入该表 §2 DC3 行的计数项）。合计 106 = 基线 0 + 样本列和 106（样本 1–17 合计 51 + 样本 18 的 23 + 样本 19 的 0 + 样本 20 的 1 + 样本 21 的 2 + 样本 22 的 0 + 样本 23 的 0 + 样本 24 的 1 + 样本 25 的 2 + 样本 26 的 4 + 样本 27 的 0 + 样本 28 的 0 + 样本 29 的 5 + 样本 30 的 0 + 样本 31 的 1 + 样本 32 的 5 + 样本 33 的 0 + 样本 34 的 1 + 样本 35 的 3 + 样本 36 的 0 + 样本 37 的 1 + 样本 38 的 0 + 样本 39 的 1 + 样本 40 的 1 + 样本 41 的 4）。
 
 ## 3. 复发规律锚点
 
@@ -118,22 +120,22 @@ upstream: null
 
 ```hits
 {
-  "samples": 40,
+  "samples": 41,
   "form2_by_field": {
     "version": 4,
     "section": 2,
     "constant": 1,
     "line": 0,
-    "count": 51,
+    "count": 55,
     "quote": 11,
     "mapping": 33
   },
-  "form2_total": 102,
+  "form2_total": 106,
   "form2_pre_ledger": 0,
-  "form2_from_samples": 102,
+  "form2_from_samples": 106,
   "findings": {
     "p1": 17,
-    "p2": 120,
+    "p2": 124,
     "p3": 37,
     "unlabeled": 0,
     "cells_nonstandard": 0
