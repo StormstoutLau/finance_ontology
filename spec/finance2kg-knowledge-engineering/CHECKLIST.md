@@ -4,7 +4,7 @@
 
 id: finance2kg-knowledge-engineering-CHECKLIST
 type: design
-version: 1.16
+version: 1.17
 status: accepted
 date: 2026-12-25
 depends: [finance2kg-knowledge-engineering-IMPLEMENTATION, finance2kg-knowledge-engineering-DESIGN]
@@ -15,8 +15,8 @@ upstream: null
 > **创建日期**：2026-12-23
 > **状态**：accepted（验收已完成）
 > **Spec 步骤**：Step 7–8、10
-> **基于实施**: [IMPLEMENTATION.md](./IMPLEMENTATION.md) v1.15
-> **基于设计**: [DESIGN.md](./DESIGN.md) v1.18
+> **基于实施**: [IMPLEMENTATION.md](./IMPLEMENTATION.md) v1.16
+> **基于设计**: [DESIGN.md](./DESIGN.md) v1.19
 > **被验收物**：**设计制品集**（非可运行实现——交付形态见 [ADR-0003](../../adr/ADR-0003-design-only-delivery-boundary.md)）。本清单的"功能/性能"类验收因此按**设计层完备性**裁剪，实现层验收项一律计入"待办"并挂在 [PROGRESS](../../docs/PROGRESS.md) 的 P-013 / P-014。
 
 ---
@@ -26,7 +26,7 @@ upstream: null
 | # | 检查项 | 判定依据 | 状态 | 证据 |
 |---|--------|---------|------|------|
 | 1.1 | RESEARCH ↔ DESIGN 对齐：DESIGN §0.2 的 D1–D11 全部在 RESEARCH §3.3 / §4.2 有对应锚点或映射 | 逐条比对 11 项 | ✅ | E1 grep 命中 |
-| 1.2 | RESEARCH §0 断言统计表声明 = 机械重数（A 61 / B 10 / H 5） | `dc_validator` M4 R7 对账 | ✅ | E1 校验器读数 |
+| 1.2 | RESEARCH §0 断言统计表声明 = 机械重数（A 62 / B 10 / H 5） | `dc_validator` M4 R7 对账 | ✅ | E1 校验器读数 |
 | 1.3 | RESEARCH 附录 B 每条 B 类均含显式推理链 + 依赖源 A 级证据编号 | 逐条检查 10 条 | ✅ | E1 |
 | 1.4 | RESEARCH 附录 C 每条假设均含查证路径；正文无假设条目被当作结论引用 | 逐条检查 5 条（P-011 取证轮后；11 条已升级为 A-22 ~ A-35） | ✅ | E1 全覆盖终验 grep |
 | 1.5 | 四件套 front-matter 七字段齐备且 id 全仓唯一 | `dc_validator` M2 + M3 | ✅ | E1 校验器读数 |
@@ -127,7 +127,7 @@ upstream: null
 
 | 声明位点 | 声明值 | 机械读数 | 对账 |
 |---------|-------|---------|------|
-| RESEARCH §0 A 事实类 | 61 | 61 | ✅ |
+| RESEARCH §0 A 事实类 | 62 | 62 | ✅ |
 | RESEARCH §0 B 推断类 | 10 | 10 | ✅ |
 | RESEARCH §0 假设区 | 2 | 2 | ✅ |
 | CHECKLIST §10.1 总数 | 56 | 56 | ✅ |

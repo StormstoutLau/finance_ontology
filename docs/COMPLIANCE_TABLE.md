@@ -4,7 +4,7 @@
 
 id: F2K-COMPLIANCE-TABLE
 type: framework
-version: 1.19
+version: 1.20
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION, F2K-DECISION-RECORD]
@@ -55,14 +55,14 @@ upstream: null
 | DC2.1 任务态四取值 | `docs/PROGRESS.md` 状态列取值 ∈ {done, in-progress, blocked, pending}；位点单来源（人工列） | **通过**（人工位点） |
 | DC3 引用四档 | 档 1 全部可解析；档 2 **20 处**（全仓跨仓 markdown 链接逐条枚举：RESEARCH 附录 A 4 + IMPLEMENTATION §11.2 3 + SPEC_PROCESS 头部 1 + 断言框架适配层 2 + 判定表 4 + P018 裁决包 2 + P018 预审报告 2 + RESEARCH §2.4 1 + 第一轮审查报告处置引文 1），**20 处全部带 `源项目·` 前缀**且目标可解析；档 3 **零**；档 4 本机外部仓一律行内代码承载 | **通过**（M5 检档 1 相对链接可解析；档 2 计数为人工实读，口径 = 档位前缀**链接**数，非命中行数；本轮复算：全仓 `](F:/` 跨仓链接 20 处，带前缀 20 / 无前缀 0） |
 | DC4 命名空间登记 | 登记表落 [SPEC_PROCESS §5](../SPEC_PROCESS.md)；仅稳定 ID 入册，实例级（A/B/C、E1–E5、H#、样本号）不入册；本仓 ADR 的 front-matter `id` 为 `F2K-ADR-000N`（文件名与标题沿用 `ADR-000N`，见 C-1），与上游 `FWK-`/`ADR-`/`DIS-`/`RULE-` **不重号** | **通过（2026-12-24 第二轮复判）**（M3 核仓内唯一 + 人工核跨仓；M3 不覆盖跨仓撞号——2026-12-23 首轮发现 ADR id 撞号已改号；**2026-12-24 第二轮发现发现日志占用上游 `DIS-` 序列，本仓发现编号已全序列迁至 `F2K-DIS-` 前缀**，处置留痕见 C-6） |
-| DC5 版本引用一致性 | DESIGN「基于调研 v1.13」= RESEARCH front-matter 1.13；IMPLEMENTATION「基于设计 v1.18」= DESIGN 1.18、「基于调研 v1.13」= RESEARCH 1.13 | **通过**（M6） |
+| DC5 版本引用一致性 | DESIGN「基于调研 v1.14」= RESEARCH front-matter 1.14；IMPLEMENTATION「基于设计 v1.19」= DESIGN 1.19、「基于调研 v1.14」= RESEARCH 1.14 | **通过**（M6） |
 | DC6 实施复用证据五节 | 上游触发条件为「feature 关联 P≥187」，本仓 PROGRESS 编号自 P-001 起，**机械不触发**；本仓**自愿**按五节落地（外部方案扫描 / 源码级锚点 / 复用决策 / 集成与回退 / 验证锚点） | **自愿合规**——差异登记 C-4 |
 
 ## 3. 断言与证据层
 
 | 判据 | 读数 | 结论 |
 |------|------|------|
-| A 事实类须 URL + 原文引文 | RESEARCH §2 登记 61 条 = 外部一手权威 55 + 外部二手权威 1 + **本机可复算（A-E1 变体）5**。外部 56 条：URL + 可 grep 引文齐备（P-011 / P-012 / P-032 ~ P-037 取证轮后并经 curl + `grep -F` 机械逐字复验）→ **通过**；本机 5 条（A-17~A-21）：以可重放命令 + 读数承载，**无 URL / 引文**——上游 ADR-0012 v1.1 已裁定该形态为 **A-E1 本机可复算变体**并**以三要素为界**，本仓已逐条补齐复算协议 / 固定环境 / 内容锚（[RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §2.4）⇒ **不再作为偏离登记**（C-5 转处置记录），**残余诚实边界**保留（本地路径资产的内容锚保证同一性、不保证外部可得性）→ 已登记为 [发现](./discoveries/README.md) **F2K-DIS-014** / 待办 P-024；**源质量与交叉验证面尚未落地**（分析与提案见 [SOURCE_QUALITY_CROSSVALIDATION](./SOURCE_QUALITY_CROSSVALIDATION.md)，登记 **F2K-DIS-017 / F2K-DIS-018** / 待办 P-026） | **外部 30 条通过；本机 5 条按上游裁定与三要素登记（见 C-5 与 §6.1）**；**低密度高噪音源的材料处理轴尚未落地**（分析与提案见 [NOISY_SOURCE_EXTRACTION](./NOISY_SOURCE_EXTRACTION.md) §5–§8，登记 **F2K-DIS-019** / 待办 P-027） |
+| A 事实类须 URL + 原文引文 | RESEARCH §2 登记 62 条 = 外部一手权威 56 + 外部二手权威 1 + **本机可复算（A-E1 变体）5**。外部 57 条：URL + 可 grep 引文齐备（P-011 / P-012 / P-032 ~ P-037 及续轮取证后并经 curl + `grep -F` 机械逐字复验）→ **通过**；本机 5 条（A-17~A-21）：以可重放命令 + 读数承载，**无 URL / 引文**——上游 ADR-0012 v1.1 已裁定该形态为 **A-E1 本机可复算变体**并**以三要素为界**，本仓已逐条补齐复算协议 / 固定环境 / 内容锚（[RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §2.4）⇒ **不再作为偏离登记**（C-5 转处置记录），**残余诚实边界**保留（本地路径资产的内容锚保证同一性、不保证外部可得性）→ 已登记为 [发现](./discoveries/README.md) **F2K-DIS-014** / 待办 P-024；**源质量与交叉验证面尚未落地**（分析与提案见 [SOURCE_QUALITY_CROSSVALIDATION](./SOURCE_QUALITY_CROSSVALIDATION.md)，登记 **F2K-DIS-017 / F2K-DIS-018** / 待办 P-026） | **外部 30 条通过；本机 5 条按上游裁定与三要素登记（见 C-5 与 §6.1）**；**低密度高噪音源的材料处理轴尚未落地**（分析与提案见 [NOISY_SOURCE_EXTRACTION](./NOISY_SOURCE_EXTRACTION.md) §5–§8，登记 **F2K-DIS-019** / 待办 P-027） |
 | B 推断类须推理链 + 依赖源 A 级证据 | RESEARCH 附录 B 登记 10 条，每条含 `chain` 与 `deps`（A 级证据编号） | **通过** |
 | C 判断类须 rationale + 假设声明 | RESEARCH §3.4 登记 6 条，每条含 rationale 与假设声明 | **通过**（C 类不对账，承上游 DR-2） |
 | 假设区严格隔离 | 附录 C 登记 2 条假设（H3 / H7——P-011 取证轮原 16 条中 11 条升级为 A-22 ~ A-35；P-037 调研轮 H2 / H13 / H14 升级或闭合退出，H3 三通道仅一通道完成维持待查证、H7 挂实施期）；正文无假设条目被当作结论引用 | **通过**（全覆盖终验 grep，不抽样） |
@@ -83,7 +83,7 @@ upstream: null
 |------|------|------|
 | 视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 7 / dev-log 4 / scripts 4 / templates 6 / hooks 3 / progress 37） | **通过**（repo_stats） |
 | 树与索引无缺登无幻影 | §2.1 树登记的 spec 子目录与 `spec/` 实际枚举一致；§9 索引行双向对齐；树前已**声明省略规则**（历史快照链 / 解释器瞬时产物 / 上游模板清单以目录列示） | **通过**（rs-list） |
-| M7 账本表算术 | 样本表 41 行、分桶表行列算术自洽（形态 II 合计 106 = 基线 0 + 样本列和 106）、hits 块与机械重数一致 | **通过**（m7_stats） |
+| M7 账本表算术 | 样本表 42 行、分桶表行列算术自洽（形态 II 合计 106 = 基线 0 + 样本列和 106）、hits 块与机械重数一致 | **通过**（m7_stats） |
 | 证据账本是唯一活载体 | M7 §1 为核验轮次唯一登记处；CODE_WIKI §6 与 CHECKLIST §9 仅为派生视图 | **通过** |
 
 ## 6. 登记偏离（C-1 ~ C-6）

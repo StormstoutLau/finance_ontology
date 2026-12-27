@@ -4,7 +4,7 @@
 
 id: finance2kg-knowledge-engineering-DESIGN
 type: design
-version: 1.18
+version: 1.19
 status: verified
 date: 2026-12-25
 depends: [finance2kg-knowledge-engineering-RESEARCH]
@@ -15,9 +15,9 @@ upstream: null
 > **创建日期**：2026-12-23
 > **状态**：verified（设计已定稿；**文档状态不等于实现存在**——本仓交付形态为仅设计文档，见 [ADR-0003](../../adr/ADR-0003-design-only-delivery-boundary.md)）
 > **Spec 步骤**：Step 3–4（设计 → 设计 Review）
-> **基于调研**: [RESEARCH.md](./RESEARCH.md) v1.13
-> 版本: v1.18 | 上一版本: v1.17（2026-12-26）| 变更依据: v1.1~v1.2 落实评审 V1.1-01~21；v1.3 增 DC1 front-matter、§9.8 归位与 §10.6 合规说明；v1.4 为引用同步版（「基于调研」→ RESEARCH v1.1）；v1.5 为引用同步版 2（→ RESEARCH v1.2）；v1.6 = P-012 对齐映射表落地；v1.7 = P-013 基准向量集落地（§2.8 GV-01~GV-12 + 机械核验协议 + 三处求值语义裁决）；v1.8 为引用同步版 3（「基于调研」→ RESEARCH v1.4）；**v1.9 = P-026 / P-027 总纲回写**——新增 §3.9 三轴设计节（源质量 Q 轴 / 交叉验证 X 轴 / 材料处理轴）+ §8.7.1 CI 门禁表增 M10 / M11 两行；**v1.10 为引用同步版 4**（「基于调研」→ RESEARCH v1.5；P-032 威胁模型专项调研的 A-38 ~ A-43 断言登记全部落 RESEARCH §2，DESIGN 设计内容不变）；**v1.11 为引用同步版 5**（「基于调研」→ RESEARCH v1.6；P-033 口径契约调研的 A-44 / A-45 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.12 为引用同步版 6**（「基于调研」→ RESEARCH v1.7；P-034 合并调研轮的 A-46 ~ A-49 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.13 为引用同步版 7**（「基于调研」→ RESEARCH v1.8；支撑审计轮的 §3.3 DA 表 D9–D11 补行与 §4.2 映射表补行全部落 RESEARCH，DESIGN 设计内容不变）；**v1.14 为引用同步版 8**（「基于调研」→ RESEARCH v1.9；P-035 / P-036 待办登记轮的 DA-9 / DA-10 表述更新落 RESEARCH，DESIGN 设计内容不变）；**v1.15 为引用同步版 9**（「基于调研」→ RESEARCH v1.10；P-035 调研轮的 A-50 ~ A-52 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.16 为引用同步版 10**（「基于调研」→ RESEARCH v1.11；P-036 调研轮的 A-53 ~ A-55 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.17 为引用同步版 11**（「基于调研」→ RESEARCH v1.12；P-037 待办登记轮的 DA-11 表述更新与附录 C 轮注记落 RESEARCH，DESIGN 设计内容不变）；**v1.18 为引用同步版 12**（「基于调研」→ RESEARCH v1.13；P-037 调研轮的 A-56 ~ A-61 断言登记与假设区收缩落 RESEARCH，DESIGN 设计内容不变）
-> 版本链: v1.0 → v1.1 → v1.2 → v1.3 → v1.4 → v1.5 → v1.6 → v1.7 → v1.8 → v1.9 → v1.10 → v1.11 → v1.12 → v1.13 → v1.14 → v1.15 → v1.16 → v1.17 → v1.18（留存状态见 §10.4）
+> **基于调研**: [RESEARCH.md](./RESEARCH.md) v1.14
+> 版本: v1.19 | 上一版本: v1.18（2026-12-27）| 变更依据: v1.1~v1.2 落实评审 V1.1-01~21；v1.3 增 DC1 front-matter、§9.8 归位与 §10.6 合规说明；v1.4 为引用同步版（「基于调研」→ RESEARCH v1.1）；v1.5 为引用同步版 2（→ RESEARCH v1.2）；v1.6 = P-012 对齐映射表落地；v1.7 = P-013 基准向量集落地（§2.8 GV-01~GV-12 + 机械核验协议 + 三处求值语义裁决）；v1.8 为引用同步版 3（「基于调研」→ RESEARCH v1.4）；**v1.9 = P-026 / P-027 总纲回写**——新增 §3.9 三轴设计节（源质量 Q 轴 / 交叉验证 X 轴 / 材料处理轴）+ §8.7.1 CI 门禁表增 M10 / M11 两行；**v1.10 为引用同步版 4**（「基于调研」→ RESEARCH v1.5；P-032 威胁模型专项调研的 A-38 ~ A-43 断言登记全部落 RESEARCH §2，DESIGN 设计内容不变）；**v1.11 为引用同步版 5**（「基于调研」→ RESEARCH v1.6；P-033 口径契约调研的 A-44 / A-45 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.12 为引用同步版 6**（「基于调研」→ RESEARCH v1.7；P-034 合并调研轮的 A-46 ~ A-49 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.13 为引用同步版 7**（「基于调研」→ RESEARCH v1.8；支撑审计轮的 §3.3 DA 表 D9–D11 补行与 §4.2 映射表补行全部落 RESEARCH，DESIGN 设计内容不变）；**v1.14 为引用同步版 8**（「基于调研」→ RESEARCH v1.9；P-035 / P-036 待办登记轮的 DA-9 / DA-10 表述更新落 RESEARCH，DESIGN 设计内容不变）；**v1.15 为引用同步版 9**（「基于调研」→ RESEARCH v1.10；P-035 调研轮的 A-50 ~ A-52 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.16 为引用同步版 10**（「基于调研」→ RESEARCH v1.11；P-036 调研轮的 A-53 ~ A-55 断言登记落 RESEARCH §2，DESIGN 设计内容不变）；**v1.17 为引用同步版 11**（「基于调研」→ RESEARCH v1.12；P-037 待办登记轮的 DA-11 表述更新与附录 C 轮注记落 RESEARCH，DESIGN 设计内容不变）；**v1.18 为引用同步版 12**（「基于调研」→ RESEARCH v1.13；P-037 调研轮的 A-56 ~ A-61 断言登记与假设区收缩落 RESEARCH，DESIGN 设计内容不变）；**v1.19 为引用同步版 13**（「基于调研」→ RESEARCH v1.14；P-037 续轮的 A-62 断言登记与 H3 转态落 RESEARCH，DESIGN 设计内容不变）
+> 版本链: v1.0 → v1.1 → v1.2 → v1.3 → v1.4 → v1.5 → v1.6 → v1.7 → v1.8 → v1.9 → v1.10 → v1.11 → v1.12 → v1.13 → v1.14 → v1.15 → v1.16 → v1.17 → v1.18 → v1.19（留存状态见 §10.4）
 > 交付形态: 仅设计文档（按需求确认，不产出可运行文件）
 > 数据源接入: 本地已有资产 + 公开网络数据为主；专业金融数据源（Wind/iFinD 等）只定义接口规范，不实跑
 > 本体覆盖: 投研全域三线合一（学术概念线 / 市场实体线 / 数据口径线）
@@ -2321,6 +2321,7 @@ finance2kg/
 | v1.15 | `spec/finance2kg-knowledge-engineering/DESIGN.md` | 此前版本（**引用同步版 9**：「基于调研」→ RESEARCH v1.10）——未单独留存副本：v1.16 与之同文件，差异为头部引用行与版本链（引用同步版 10） |
 | v1.16 | `spec/finance2kg-knowledge-engineering/DESIGN.md` | 此前版本（**引用同步版 10**：「基于调研」→ RESEARCH v1.11）——未单独留存副本：v1.17 与之同文件，差异为头部引用行与版本链（引用同步版 11） |
 | v1.17 | `spec/finance2kg-knowledge-engineering/DESIGN.md` | 此前版本（**引用同步版 11**：「基于调研」→ RESEARCH v1.12）——未单独留存副本：v1.18 与之同文件，差异为头部引用行与版本链（引用同步版 12） |
+| v1.18 | `spec/finance2kg-knowledge-engineering/DESIGN.md` | 此前版本（**引用同步版 12**：「基于调研」→ RESEARCH v1.13）——未单独留存副本：v1.19 与之同文件，差异为头部引用行与版本链（引用同步版 13） |
 | v1.9 | `spec/finance2kg-knowledge-engineering/DESIGN.md` | 当前文件（**P-026 / P-027 总纲回写**：新增 §3.9 三轴设计节 + §8.7.1 CI 门禁表增 M10 / M11 两行） |
 
 **v1.1 → v1.2 附带修复**：v1.1 §5.3 中"与族层异质性的区分"与"管线顺序"两段因编辑操作被重复写入两次（当时未被检出），v1.2 已去重并随章节重构同步为 §5.5。该缺陷说明**发布前的自动核验必须包含重复段落检测**，已纳入本版核验套件。

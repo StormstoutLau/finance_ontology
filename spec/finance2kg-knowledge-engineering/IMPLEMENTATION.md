@@ -4,7 +4,7 @@
 
 id: finance2kg-knowledge-engineering-IMPLEMENTATION
 type: design
-version: 1.15
+version: 1.16
 status: verified
 date: 2026-12-25
 depends: [finance2kg-knowledge-engineering-DESIGN, finance2kg-knowledge-engineering-RESEARCH]
@@ -15,8 +15,8 @@ upstream: null
 > **创建日期**：2026-12-23
 > **状态**：verified（实施规格已定稿）
 > **Spec 步骤**：Step 5–6（实施 → 实施 Review）
-> **基于设计**: [DESIGN.md](./DESIGN.md) v1.18
-> **基于调研**: [RESEARCH.md](./RESEARCH.md) v1.13
+> **基于设计**: [DESIGN.md](./DESIGN.md) v1.19
+> **基于调研**: [RESEARCH.md](./RESEARCH.md) v1.14
 > **交付形态**：**仅设计文档**——本文件是**实施规格与契约**，不是实施实录；文中一切"实现"均指"实现已设计定稿"，**本仓不含任何可运行代码**（边界见 [ADR-0003](../../adr/ADR-0003-design-only-delivery-boundary.md)）。
 
 ---
