@@ -4,7 +4,7 @@
 
 id: F2K-CODE-WIKI
 type: framework
-version: 1.7
+version: 1.8
 status: active
 date: 2026-12-24
 depends: [F2K-SPEC-PROCESS]
@@ -132,7 +132,7 @@ finance2kg/
 
 ## 6. 门禁声明
 
-当前态：spec feature 目录 1 个；ADR 文件 7 份（6 份 ADR + 1 份索引 README）；开发日志 4 篇；校验脚本 4 个；模板 6 份；门禁 hook 3 道；待办条目 36 项；M7 样本 39 行；形态 II 合计 101 处。
+当前态：spec feature 目录 1 个；ADR 文件 7 份（6 份 ADR + 1 份索引 README）；开发日志 4 篇；校验脚本 4 个；模板 6 份；门禁 hook 3 道；待办条目 37 项；M7 样本 40 行；形态 II 合计 102 处。
 视图层合计 26 处（含 discoveries 索引与 evidence.svg 节点——上游命名规则 CODE_WIKI|README|evidence.svg 命中），占形态 II 总量 25%。
 
 ## 7. 声明载体说明
@@ -154,14 +154,14 @@ finance2kg/
 
 | 文件 | 版本 | 定位 |
 |------|------|------|
-| [RESEARCH.md](./spec/finance2kg-knowledge-engineering/RESEARCH.md) | v1.11 | 调研与外部取证（Step 1–2；……v1.7 = P-034 合并调研轮：增 A-46 ~ A-49；v1.8 = 支撑审计轮：§3.3 DA 表补 D9–D11、§4.2 补 BS-10/13/14/15/16；v1.9 = P-035/P-036 待办登记轮：DA-9/DA-10 表述更新；v1.10 = P-035 调研轮：增 A-50 ~ A-52、DA-9 支撑强度升「中」；v1.11 = P-036 调研轮：增 A-53 ~ A-55、DA-10 支撑强度升「中」） |
-| [DESIGN.md](./spec/finance2kg-knowledge-engineering/DESIGN.md) | v1.16 | 总体架构设计（Step 3–4；……v1.13 = 引用同步版 7：→ RESEARCH v1.8；v1.14 = 引用同步版 8：→ RESEARCH v1.9；v1.15 = 引用同步版 9：→ RESEARCH v1.10；v1.16 = 引用同步版 10：→ RESEARCH v1.11） |
-| [IMPLEMENTATION.md](./spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md) | v1.13 | 实施规格与复用证据（Step 5–6；v1.10 = 引用同步：基于设计 v1.13 / 基于调研 v1.8；v1.11 = 引用同步：基于设计 v1.14 / 基于调研 v1.9；v1.12 = 引用同步：基于设计 v1.15 / 基于调研 v1.10；v1.13 = 引用同步：基于设计 v1.16 / 基于调研 v1.11） |
-| [CHECKLIST.md](./spec/finance2kg-knowledge-engineering/CHECKLIST.md) | v1.14 | 审查验收清单（Step 7–8、10；v1.10 = 引用同步：基于实施 v1.10 / 基于设计 v1.13；v1.11 = 引用同步：基于实施 v1.11 / 基于设计 v1.14；v1.12 = 引用同步：基于实施 v1.12 / 基于设计 v1.15；v1.13 = 引用同步：基于实施 v1.13 / 基于设计 v1.16；v1.14 = git 化轮：已知偏差清单 C-3 / C-9 表述更新） |
+| [RESEARCH.md](./spec/finance2kg-knowledge-engineering/RESEARCH.md) | v1.12 | 调研与外部取证（Step 1–2；……v1.7 = P-034 合并调研轮：增 A-46 ~ A-49；v1.8 = 支撑审计轮：§3.3 DA 表补 D9–D11、§4.2 补 BS-10/13/14/15/16；v1.9 = P-035/P-036 待办登记轮：DA-9/DA-10 表述更新；v1.10 = P-035 调研轮：增 A-50 ~ A-52、DA-9 支撑强度升「中」；v1.11 = P-036 调研轮：增 A-53 ~ A-55、DA-10 支撑强度升「中」；v1.12 = P-037 待办登记轮：DA-11 表述更新 + 附录 C 轮注记） |
+| [DESIGN.md](./spec/finance2kg-knowledge-engineering/DESIGN.md) | v1.17 | 总体架构设计（Step 3–4；……v1.13 = 引用同步版 7：→ RESEARCH v1.8；v1.14 = 引用同步版 8：→ RESEARCH v1.9；v1.15 = 引用同步版 9：→ RESEARCH v1.10；v1.16 = 引用同步版 10：→ RESEARCH v1.11；v1.17 = 引用同步版 11：→ RESEARCH v1.12） |
+| [IMPLEMENTATION.md](./spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md) | v1.14 | 实施规格与复用证据（Step 5–6；v1.10 = 引用同步：基于设计 v1.13 / 基于调研 v1.8；v1.11 = 引用同步：基于设计 v1.14 / 基于调研 v1.9；v1.12 = 引用同步：基于设计 v1.15 / 基于调研 v1.10；v1.13 = 引用同步：基于设计 v1.16 / 基于调研 v1.11；v1.14 = 引用同步：基于设计 v1.17 / 基于调研 v1.12） |
+| [CHECKLIST.md](./spec/finance2kg-knowledge-engineering/CHECKLIST.md) | v1.15 | 审查验收清单（Step 7–8、10；v1.10 = 引用同步：基于实施 v1.10 / 基于设计 v1.13；v1.11 = 引用同步：基于实施 v1.11 / 基于设计 v1.14；v1.12 = 引用同步：基于实施 v1.12 / 基于设计 v1.15；v1.13 = 引用同步：基于实施 v1.13 / 基于设计 v1.16；v1.14 = git 化轮：已知偏差清单 C-3 / C-9 表述更新；v1.15 = 引用同步：基于实施 v1.14 / 基于设计 v1.17） |
 | [SPEC_PROCESS.md](./SPEC_PROCESS.md) | v1.4 | 本仓流程宪法（v1.3 钉住上游 v1.8.2 / v1.5.0 / v1.13；v1.4 = Step 9 条件性裁剪语义精确化：对当前总纲调研批次任务不适用、总纲定版后按路线图执行细化实施时适用） |
-| [docs/M7_EVIDENCE_LOG.md](./docs/M7_EVIDENCE_LOG.md) | v1.22 | 证据账本（……v1.18 增样本 35 总纲支撑覆盖审计轮；v1.19 增样本 36 设计决策支撑待办登记轮；v1.20 增样本 37 D9 PIT 专项调研轮；v1.21 增样本 38 D10 证据综合层专项调研轮；v1.22 增样本 39 git 初始化与脱敏发布落地轮） |
-| [docs/PROGRESS.md](./docs/PROGRESS.md) | v1.18 | 待办与任务状态（……v1.14 = P-034 合并调研轮结案：P-034 done，残余边界 5 → 4 条；v1.15 = 设计决策支撑待办登记轮：新增 P-035 / P-036，残余边界 4 → 6 条；v1.16 = P-035 调研轮结案：P-035 done、F2K-DIS-024 转 resolved，残余边界 6 → 5 条；v1.17 = P-036 调研轮结案：P-036 done、F2K-DIS-025 转 resolved，残余边界 5 → 4 条；v1.18 = git 化与脱敏发布轮：P-023 前置更新 + 发布纪律注记（ADR-0006） |
-| [docs/COMPLIANCE_TABLE.md](./docs/COMPLIANCE_TABLE.md) | v1.17 | 上游符合性判定表（……v1.13 = 支撑审计轮：DC5 / §5 同步；v1.14 = P-035/P-036 待办登记轮：§6.1 增 F2K-DIS-024/025，残余边界 6 条；v1.15 = P-035 调研轮级联：§3 A 类行 52 条、§6.1 移出 F2K-DIS-024，残余边界 5 条；v1.16 = P-036 调研轮级联：§3 A 类行 55 条、§6.1 移出 F2K-DIS-025，残余边界 4 条；v1.17 = git 化与脱敏发布轮：J-1 / J-2 口径更新、C-3 结案、新增 C-9、DC1 受管面 26 |
+| [docs/M7_EVIDENCE_LOG.md](./docs/M7_EVIDENCE_LOG.md) | v1.23 | 证据账本（……v1.18 增样本 35 总纲支撑覆盖审计轮；v1.19 增样本 36 设计决策支撑待办登记轮；v1.20 增样本 37 D9 PIT 专项调研轮；v1.21 增样本 38 D10 证据综合层专项调研轮；v1.22 增样本 39 git 初始化与脱敏发布落地轮；v1.23 增样本 40 调研留白收敛待办登记轮） |
+| [docs/PROGRESS.md](./docs/PROGRESS.md) | v1.19 | 待办与任务状态（……v1.14 = P-034 合并调研轮结案：P-034 done，残余边界 5 → 4 条；v1.15 = 设计决策支撑待办登记轮：新增 P-035 / P-036，残余边界 4 → 6 条；v1.16 = P-035 调研轮结案：P-035 done、F2K-DIS-024 转 resolved，残余边界 6 → 5 条；v1.17 = P-036 调研轮结案：P-036 done、F2K-DIS-025 转 resolved，残余边界 5 → 4 条；v1.18 = git 化与脱敏发布轮：P-023 前置更新 + 发布纪律注记（ADR-0006）；v1.19 = P-037 待办登记轮：新增 P-037、三域表增调研留白收敛行） |
+| [docs/COMPLIANCE_TABLE.md](./docs/COMPLIANCE_TABLE.md) | v1.18 | 上游符合性判定表（……v1.13 = 支撑审计轮：DC5 / §5 同步；v1.14 = P-035/P-036 待办登记轮：§6.1 增 F2K-DIS-024/025，残余边界 6 条；v1.15 = P-035 调研轮级联：§3 A 类行 52 条、§6.1 移出 F2K-DIS-024，残余边界 5 条；v1.16 = P-036 调研轮级联：§3 A 类行 55 条、§6.1 移出 F2K-DIS-025，残余边界 4 条；v1.17 = git 化与脱敏发布轮：J-1 / J-2 口径更新、C-3 结案、新增 C-9、DC1 受管面 26；v1.18 = P-037 登记轮级联：DC5 / §5（含 ADR / scripts / progress 计数修正） |
 | [docs/ASSERTION_EVIDENCE_FRAMEWORK.md](./docs/ASSERTION_EVIDENCE_FRAMEWORK.md) | v1.3 | 断言证据框架适配层（v1.2 增 A-E1 三要素口径；v1.3 = P-026/P-027 落地轮：§2.1–2.4 X 轴四节 + §3 Q 轴与 PROMPT 五维 + §3.1 材料处理轴） |
 | [docs/DECISION_RECORD_CONTRACT.md](./docs/DECISION_RECORD_CONTRACT.md) | v1.1 | 决策记录契约适配层 |
 | [docs/decisions/DECISION_REGISTRY.md](./docs/decisions/DECISION_REGISTRY.md) | v1.6 | 决策登记汇总（v1.6 增 F2K-DEC-028：总纲写法规范——索引式回写、控制内容膨胀） |
@@ -210,7 +210,7 @@ finance2kg/
     "scripts": 4,
     "templates": 6,
     "hooks": 3,
-    "progress_tasks": 36
+    "progress_tasks": 37
   },
   "view_layer_samples": [9, 11, 12, 13, 14, 15, 16, 17, 18, 29, 35],
   "doc_registry": [
@@ -220,7 +220,7 @@ finance2kg/
     {"label": "验收", "path": "spec/finance2kg-knowledge-engineering/CHECKLIST.md"}
   ],
   "facade_baseline": {
-    "docs/evidence.svg": {"as_of": "2026-12-26", "values": {"hits.samples": 39, "hits.form2_total": 101, "derived.view_layer_total": 26}}
+    "docs/evidence.svg": {"as_of": "2026-12-26", "values": {"hits.samples": 40, "hits.form2_total": 102, "derived.view_layer_total": 26}}
   },
   "suppress": [],
   "size_policy": {

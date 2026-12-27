@@ -4,7 +4,7 @@
 
 id: finance2kg-knowledge-engineering-CHECKLIST
 type: design
-version: 1.14
+version: 1.15
 status: accepted
 date: 2026-12-25
 depends: [finance2kg-knowledge-engineering-IMPLEMENTATION, finance2kg-knowledge-engineering-DESIGN]
@@ -15,8 +15,8 @@ upstream: null
 > **创建日期**：2026-12-23
 > **状态**：accepted（验收已完成）
 > **Spec 步骤**：Step 7–8、10
-> **基于实施**: [IMPLEMENTATION.md](./IMPLEMENTATION.md) v1.13
-> **基于设计**: [DESIGN.md](./DESIGN.md) v1.16
+> **基于实施**: [IMPLEMENTATION.md](./IMPLEMENTATION.md) v1.14
+> **基于设计**: [DESIGN.md](./DESIGN.md) v1.17
 > **被验收物**：**设计制品集**（非可运行实现——交付形态见 [ADR-0003](../../adr/ADR-0003-design-only-delivery-boundary.md)）。本清单的"功能/性能"类验收因此按**设计层完备性**裁剪，实现层验收项一律计入"待办"并挂在 [PROGRESS](../../docs/PROGRESS.md) 的 P-013 / P-014。
 
 ---
