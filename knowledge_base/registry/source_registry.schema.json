@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finance2kg.local/registry/source_registry.schema.json",
+  "title": "finance2kg source registry self-validation schema (B0)",
+  "description": "Self-validation schema for registry/source_registry.json. Field set, types and constraints per docs/B0_DETAIL_DESIGN.md §2 (authoritative for B0; where it differs from DESIGN §3.1 example fields, B0_DETAIL_DESIGN §2 seven-field set governs). B0 = zero data: sources array is legitimately empty; per-source content (incl. odcs_contract) is filled by B3 batch.",
+  "registry_version": 1,
+  "type": "object",
+  "required": ["version", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Registry structure version."
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" },
+      "uniqueItems": true,
+      "description": "Registered sources. Global uniqueness of source_id is additionally enforced by knowledge_base/tests/test_registry.py (stdlib check; JSON Schema cannot express cross-item key uniqueness)."
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "One source registry entry: seven fields per B0_DETAIL_DESIGN §2.",
+      "required": ["source_id", "tier", "odcs_contract", "sensitivity", "publish_rights", "pit_semantics", "health"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^S[1-4]-[0-9]+$",
+          "description": "Globally unique id, form S{tier}-{sequence} (B0_DETAIL_DESIGN §2)."
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["S1", "S2", "S3", "S4"],
+          "description": "Source tier: S1 academic / S2 teaching / S3 public web / S4 professional (reserved) (DESIGN §3 four-level layering)."
+        },
+        "odcs_contract": {
+          "type": ["string", "null"],
+          "description": "Path to ODCS v3.2.0 contract file (archive-1 relative path), with x-finance extensions (adjustment/calendar/vintage/license sensitivity) per DESIGN §3.2. null is explicitly legal as a B0 placeholder: per-source completion belongs to B3 batch (B0_DETAIL_DESIGN §2 placeholder-legality declaration)."
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": ["public", "internal", "restricted"],
+          "description": "Sensitivity class; input to record-level model routing (DESIGN §6.7). Enum set per B0_DETAIL_DESIGN §2."
+        },
+        "publish_rights": {
+          "type": "string",
+          "enum": ["derived-ok", "internal-only", "restricted"],
+          "description": "Publishing rights; derived knowledge inherits the strictest constraint (IMPL V1.1-15 three-tier derived inheritance)."
+        },
+        "pit_semantics": {
+          "type": "object",
+          "description": "Point-in-Time semantics of the source (DESIGN §3.8).",
+          "required": ["as_of_supported", "vintage_field", "restated_field"],
+          "additionalProperties": false,
+          "properties": {
+            "as_of_supported": { "type": "boolean" },
+            "vintage_field": { "type": ["string", "null"] },
+            "restated_field": { "type": ["string", "null"] }
+          }
+        },
+        "health": {
+          "type": "object",
+          "description": "Health probe and degradation state (DESIGN §3.1 health check and degradation).",
+          "required": ["probe", "last_status", "last_check"],
+          "additionalProperties": false,
+          "properties": {
+            "probe": { "type": "string", "description": "Probe command/endpoint used to check source availability." },
+            "last_status": {
+              "type": "string",
+              "enum": ["ok", "degraded", "down"],
+              "description": "Latest probe outcome. B0 skeleton value set (healthy/degraded/down per DESIGN §3.1 health-check-and-degradation semantics); may be refined with per-source SLAs in B3."
+            },
+            "last_check": { "type": ["string", "null"], "format": "date-time", "description": "Timestamp of last probe; null = never checked." }
+          }
+        }
+      }
+    }
+  }
+}

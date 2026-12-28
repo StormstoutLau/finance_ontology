@@ -651,7 +651,9 @@ def check_reuse(files, root=ROOT, enforced=None):
 # P-049 单点化修复：原排除**只作用于 os.walk**，pre-commit 显式传参（staged 列表）绕过它，
 # 致 tools/arc/data/.arc/decisions/*.md 被当 DC 契约对象校验（47 处误判）。
 # 现将判定抽为 EXCLUDE_DIRS + is_excluded()，**遍历与显式传参共用同一份判定**（I-10 语义同源）。
-EXCLUDE_DIRS = (".git", "__pycache__", ".arc")
+# `agent-cards` / `agent-out` = 子代理派发接口区（2026-12-28，B0-T01 首派）：其 .md 带 RPC agent-cli
+# 的 D7 任务契约 front-matter（accept / evidence_budget 列表），非 DC1 七字段受管制品 ⇒ 同模板先例排除。
+EXCLUDE_DIRS = (".git", "__pycache__", ".arc", "agent-cards", "agent-out")
 
 
 def is_excluded(rel):

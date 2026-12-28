@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finance2kg.local/ontology/schema/records.json",
+  "title": "finance2kg canonical records skeleton schema (B0)",
+  "description": "Six canonical record types skeleton schema. Categories and key fields per DESIGN §3.3; three time fields and invariants per B0_DETAIL_DESIGN §7. B0 scope = skeleton fields + time fields only; business field refinement is filled by B1/B3 batches (B0_DETAIL_DESIGN §0).",
+  "ontology_version": "0.1.0",
+  "references": {
+    "record_categories": "spec/finance2kg-knowledge-engineering/DESIGN.md §3.3",
+    "time_fields_and_invariants": "docs/B0_DETAIL_DESIGN.md §7",
+    "pit_discipline": "spec/finance2kg-knowledge-engineering/DESIGN.md §3.8"
+  },
+  "record_types": ["Document", "Chunk", "Table", "EntityRecord", "Series", "ProvenanceRecord"],
+  "oneOf": [
+    { "$ref": "#/$defs/Document" },
+    { "$ref": "#/$defs/Chunk" },
+    { "$ref": "#/$defs/Table" },
+    { "$ref": "#/$defs/EntityRecord" },
+    { "$ref": "#/$defs/Series" },
+    { "$ref": "#/$defs/ProvenanceRecord" }
+  ],
+  "$defs": {
+    "Document": {
+      "type": "object",
+      "description": "Canonical record: Document (source mapping per DESIGN §3.3: PDF/MD/announcements/research reports).",
+      "properties": {
+        "id": { "type": "string", "description": "Global record identifier. Dedup key priority per DESIGN §3.3: DOI -> arXiv ID -> SSRN ID -> fuzzy title (rapidfuzz >= 0.85) + first author initial + year -> content hash." },
+        "type": { "const": "Document", "description": "Record type discriminator." },
+        "doc_id": { "type": "string", "description": "Document-scoped identifier (DESIGN §3.3 key field)." },
+        "source_id": { "type": "string", "description": "Owning source registry entry id (registry/source_registry.json)." },
+        "title": { "type": "string" },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "year": { "type": ["integer", "null"] },
+        "venue": { "type": ["string", "null"] },
+        "identifiers": {
+          "type": "object",
+          "description": "External identifiers (DESIGN §3.3).",
+          "properties": {
+            "doi": { "type": ["string", "null"] },
+            "arxiv": { "type": ["string", "null"] },
+            "ssrn": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "lang": { "type": ["string", "null"] },
+        "pages": { "type": "array", "items": { "type": "string" } },
+        "content_hash": { "type": "string", "description": "sha256 content address (DESIGN §3.7 raw layer discipline)." },
+        "license": { "type": ["string", "null"] },
+        "sensitivity": { "type": "string", "enum": ["public", "internal", "restricted"], "description": "Record-level sensitivity; enum per B0_DETAIL_DESIGN §2 (authoritative for B0), input to record-level model routing (DESIGN §6.7)." },
+        "valid_from": { "type": "string", "format": "date-time", "description": "Business time start: assertion/observation begins to hold (B0_DETAIL_DESIGN §7)." },
+        "valid_to": { "type": ["string", "null"], "format": "date-time", "description": "Business time end; null = currently valid (B0_DETAIL_DESIGN §7)." },
+        "known_at": { "type": "string", "format": "date-time", "description": "Knowledge availability time (publication/announcement date; mapped via source registry pit_semantics) (B0_DETAIL_DESIGN §7)." }
+      },
+      "required": ["id", "type", "doc_id", "source_id", "valid_from", "valid_to", "known_at"],
+      "additionalProperties": true
+    },
+    "Chunk": {
+      "type": "object",
+      "description": "Canonical record: Chunk (derived from Document; DESIGN §3.3).",
+      "properties": {
+        "id": { "type": "string", "description": "Global record identifier." },
+        "type": { "const": "Chunk", "description": "Record type discriminator." },
+        "chunk_id": { "type": "string", "description": "Chunk-scoped identifier (DESIGN §3.3 key field)." },
+        "doc_id": { "type": "string", "description": "Parent Document doc_id." },
+        "chunk_type": { "type": "string", "enum": ["section", "table", "formula", "paragraph"], "description": "Corresponds to DESIGN §3.3 Chunk 'type' field; renamed to avoid collision with the record type discriminator (B0 schema micro-adjustment, logged in lines.json ontology_version history)." },
+        "locator": {
+          "type": "object",
+          "description": "Precise locator (page/section/table_id); claim evidence must resolve to this granularity (DESIGN §3.5).",
+          "properties": {
+            "page": { "type": ["integer", "string", "null"] },
+            "section": { "type": ["string", "null"] },
+            "table_id": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "text": { "type": "string" },
+        "tokens": { "type": ["integer", "null"] },
+        "headings_path": { "type": "array", "items": { "type": "string" } },
+        "valid_from": { "type": "string", "format": "date-time", "description": "Business time start (B0_DETAIL_DESIGN §7)." },
+        "valid_to": { "type": ["string", "null"], "format": "date-time", "description": "Business time end; null = currently valid (B0_DETAIL_DESIGN §7)." },
+        "known_at": { "type": "string", "format": "date-time", "description": "Knowledge availability time (B0_DETAIL_DESIGN §7)." }
+      },
+      "required": ["id", "type", "chunk_id", "doc_id", "valid_from", "valid_to", "known_at"],
+      "additionalProperties": true
+    },
+    "Table": {
+      "type": "object",
+      "description": "Canonical record: Table (PDF table extraction; DESIGN §3.3).",
+      "properties": {
+        "id": { "type": "string", "description": "Global record identifier." },
+        "type": { "const": "Table", "description": "Record type discriminator." },
+        "table_id": { "type": "string", "description": "Table-scoped identifier (DESIGN §3.3 key field)." },
+        "doc_id": { "type": "string", "description": "Parent Document doc_id." },
+        "caption": { "type": ["string", "null"] },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "rows": { "type": "array", "items": { "type": "array" }, "description": "Raw values preserved without unit conversion; normalization happens at L1 (DESIGN §3.3 note)." },
+        "unit": { "type": ["string", "null"] },
+        "period": { "type": ["string", "null"] },
+        "source_note": { "type": ["string", "null"] },
+        "valid_from": { "type": "string", "format": "date-time", "description": "Business time start (B0_DETAIL_DESIGN §7)." },
+        "valid_to": { "type": ["string", "null"], "format": "date-time", "description": "Business time end; null = currently valid (B0_DETAIL_DESIGN §7)." },
+        "known_at": { "type": "string", "format": "date-time", "description": "Knowledge availability time (B0_DETAIL_DESIGN §7)." }
+      },
+      "required": ["id", "type", "table_id", "doc_id", "valid_from", "valid_to", "known_at"],
+      "additionalProperties": true
+    },
+    "EntityRecord": {
+      "type": "object",
+      "description": "Canonical record: EntityRecord (instrument/factor/company profile; DESIGN §3.3).",
+      "properties": {
+        "id": { "type": "string", "description": "Global record identifier. Dedup key priority per DESIGN §3.3: exchange code + market -> ISIN -> (name, exchange) -> manual." },
+        "type": { "const": "EntityRecord", "description": "Record type discriminator." },
+        "entity_id": { "type": "string", "description": "Entity-scoped identifier (DESIGN §3.3 key field)." },
+        "entity_type": { "type": "string", "description": "Corresponds to DESIGN §3.3 EntityRecord 'type' field (entity category, e.g. instrument/factor/company); renamed to avoid collision with the record type discriminator (B0 schema micro-adjustment). Business value set refined in B1/B3." },
+        "canonical_id": { "type": ["string", "null"], "description": "Post-disambiguation canonical id (B4 batch fills disambiguation rules)." },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "attributes": { "type": "object", "description": "Open attribute bag; business attributes filled by B1/B3.", "additionalProperties": true },
+        "valid_from": { "type": "string", "format": "date-time", "description": "Business time start (also DESIGN §3.3 native field; unified semantics per B0_DETAIL_DESIGN §7)." },
+        "valid_to": { "type": ["string", "null"], "format": "date-time", "description": "Business time end; null = currently valid (also DESIGN §3.3 native field; unified semantics per B0_DETAIL_DESIGN §7)." },
+        "known_at": { "type": "string", "format": "date-time", "description": "Knowledge availability time (B0_DETAIL_DESIGN §7)." }
+      },
+      "required": ["id", "type", "entity_id", "valid_from", "valid_to", "known_at"],
+      "additionalProperties": true
+    },
+    "Series": {
+      "type": "object",
+      "description": "Canonical record: Series (market/financial/macro time series; DESIGN §3.3).",
+      "properties": {
+        "id": { "type": "string", "description": "Global record identifier." },
+        "type": { "const": "Series", "description": "Record type discriminator." },
+        "series_id": { "type": "string", "description": "Series-scoped identifier (DESIGN §3.3 key field)." },
+        "entity_id": { "type": "string", "description": "Referenced EntityRecord entity_id." },
+        "indicator_ref": { "type": "string", "description": "Metric spec reference (metric_spec/ content filled by B3 batch)." },
+        "frequency": { "type": ["string", "null"] },
+        "calendar": { "type": ["string", "null"], "description": "Trading/business calendar reference (ODCS x-finance extension: calendar, B0_DETAIL_DESIGN §2)." },
+        "value": { "type": "array", "items": { "type": ["number", "null"] }, "description": "Observation values; null = missing observation (not zero-filled)." },
+        "unit": { "type": ["string", "null"] },
+        "adjustment": { "type": "array", "items": { "type": "string" }, "description": "Adjustment basis list (ODCS x-finance extension: adjustment e.g. price-reinstatement) (B0_DETAIL_DESIGN §2)." },
+        "as_of": { "type": "string", "format": "date-time", "description": "Reference date of this series snapshot; required for fact-type query binding (DESIGN §3.8 rule 1)." },
+        "snapshot_id": { "type": ["string", "null"], "description": "Snapshot id {source_id}@{as_of}#{vintage}#{batch_hash} (DESIGN §3.7/§3.8 rule 2)." },
+        "valid_from": { "type": "string", "format": "date-time", "description": "Business time start (B0_DETAIL_DESIGN §7)." },
+        "valid_to": { "type": ["string", "null"], "format": "date-time", "description": "Business time end; null = currently valid (B0_DETAIL_DESIGN §7)." },
+        "known_at": { "type": "string", "format": "date-time", "description": "Knowledge availability time (initial vs restated vintage visibility, DESIGN §3.8 rule 2) (B0_DETAIL_DESIGN §7)." }
+      },
+      "required": ["id", "type", "series_id", "entity_id", "as_of", "valid_from", "valid_to", "known_at"],
+      "additionalProperties": true
+    },
+    "ProvenanceRecord": {
+      "type": "object",
+      "description": "Canonical record: ProvenanceRecord (auto-generated lineage across the full chain; DESIGN §3.3/§3.5).",
+      "properties": {
+        "id": { "type": "string", "description": "Global record identifier." },
+        "type": { "const": "ProvenanceRecord", "description": "Record type discriminator." },
+        "prov_id": { "type": "string", "description": "Provenance-scoped identifier (DESIGN §3.3 key field)." },
+        "subject_id": { "type": "string", "description": "Id of the record the assertion is about." },
+        "predicate": { "type": "string", "description": "Relation/assertion predicate." },
+        "object_ref": { "type": "string", "description": "Reference to the object record/source." },
+        "activity": { "type": ["string", "null"], "description": "Derivation activity (extraction/normalization/aggregation step)." },
+        "agent": { "type": ["string", "null"], "description": "Performing agent (connector/pipeline/model fingerprint)." },
+        "ts": { "type": "string", "format": "date-time", "description": "Event timestamp of the recorded activity." },
+        "locator": { "type": ["string", "object", "null"], "description": "Evidence locator; claim-level evidence must resolve to page/section/theorem/table (DESIGN §3.5)." },
+        "valid_from": { "type": "string", "format": "date-time", "description": "Business time start (B0_DETAIL_DESIGN §7)." },
+        "valid_to": { "type": ["string", "null"], "format": "date-time", "description": "Business time end; null = currently valid (B0_DETAIL_DESIGN §7)." },
+        "known_at": { "type": "string", "format": "date-time", "description": "Knowledge availability time (B0_DETAIL_DESIGN §7)." }
+      },
+      "required": ["id", "type", "prov_id", "subject_id", "predicate", "object_ref", "valid_from", "valid_to", "known_at"],
+      "additionalProperties": true
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-KNOWN-BEFORE-QUERY",
+      "expr": "known_at <= as_of",
+      "message": "Known-before-query: a record may only be visible to a query whose as_of is not earlier than the record's known_at (no look-ahead). Mechanization of RESEARCH §3.3 DA-9; enforced by gatekeeper G1-PIT (B0_DETAIL_DESIGN §7)."
+    },
+    {
+      "id": "INV-VALID-INTERVAL",
+      "expr": "valid_from <= valid_to",
+      "message": "Interval self-consistency: valid_from must not be later than valid_to; valid_to = null (currently valid) satisfies the invariant vacuously (B0_DETAIL_DESIGN §7)."
+    }
+  ]
+}
