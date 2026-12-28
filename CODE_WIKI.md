@@ -4,7 +4,7 @@
 
 id: F2K-CODE-WIKI
 type: framework
-version: 1.14
+version: 1.15
 status: active
 date: 2026-12-24
 depends: [F2K-SPEC-PROCESS]
@@ -52,6 +52,7 @@ finance2kg/
 ├── SPEC_PROCESS.md
 ├── CODE_WIKI.md
 ├── README.md
+├── LICENSE             （Apache-2.0 模板——发布仓许可证，随投影流转；版权行占位待填）
 ├── VERSION
 ├── .pre-commit-config.yaml
 ├── .gitattributes      （字节精确：全仓禁用行尾转换，ADR-0006）
