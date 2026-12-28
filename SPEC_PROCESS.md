@@ -4,7 +4,7 @@
 
 id: F2K-SPEC-PROCESS
 type: process-spec
-version: 1.4
+version: 1.5
 status: active
 date: 2026-12-25
 depends: [F2K-ASSERTION, F2K-DECISION-RECORD]
@@ -110,17 +110,20 @@ DC1–DC6 全文见上游 `%SPEC_WORKFLOW_ROOT%\spec\doc-contract\PLAN.md` §1�
 | F2K-ASSERTION | 本仓库 | 断言框架适配层 |
 | F2K-DECISION-RECORD | 本仓库 | 决策记录契约适配层 |
 | F2K-M7 | 本仓库 | 证据账本 |
-| F2K-ADR-0001~0005 | 本仓库 | 本仓架构决策记录（文件名与标题沿用 `ADR-000N` 形态，见 C-1；front-matter `id` = `F2K-ADR-000N`） |
+| F2K-ADR-0001~0006 | 本仓库 | 本仓架构决策记录（文件名与标题沿用 `ADR-000N` 形态，见 C-1；front-matter `id` = `F2K-ADR-000N`） |
 | F2K-RULE-1~6 | 本仓库 | Review 独立性规则的本仓称谓——散文中一律称 `F2K-RULE-N`（见 §6 与 §6.1） |
 | F2K-CODE-WIKI / F2K-PROGRESS / F2K-COMPLIANCE-TABLE / F2K-DECISION-REGISTRY | 本仓库 | 派生视图与登记载体（索引 / 待办 / 判定表 / 决策登记） |
 | F2K-SOURCE-QUALITY | 本仓库 | 源质量分层与交叉验证机制的分析与提案载体（`docs/SOURCE_QUALITY_CROSSVALIDATION.md`） |
 | F2K-NOISY-SOURCE-EXTRACTION | 本仓库 | 低密度高噪音源的有效信息提取：分析与提案载体（`docs/NOISY_SOURCE_EXTRACTION.md`） |
-| F2K-DIS-001~020 | 本仓库 | 发现日志登记号（`docs/discoveries/README.md`）——2026-12-24 由上游 `DIS-` 序列迁入本仓 `F2K-` 前缀命名空间（处置见判定表 C-6） |
+| F2K-PUBLISHING | 本仓库 | 发布仓机制说明（`docs/PUBLISHING.md`，ADR-0006 双仓脱敏投影） |
+| F2K-BATCH-PLAN | 本仓库 | 总体任务批次规划（`docs/IMPLEMENTATION_BATCH_PLAN.md`，P-038） |
+| F2K-DIS-001~025 | 本仓库 | 发现日志登记号（`docs/discoveries/README.md`）——2026-12-24 由上游 `DIS-` 序列迁入本仓 `F2K-` 前缀命名空间（处置见判定表 C-6） |
 | F2K-AUDIT-TASK-20261223 / F2K-AUDIT-REPORT-20261223 | 本仓库 | 异基座独立审查轮的任务书与报告（`docs/audit/`） |
 | F2K-AUDIT-TASK-20261224-R2 / F2K-AUDIT-REPORT-20261224-R2 | 本仓库 | 异基座独立审查**第二轮（双基座交叉）**的任务书与报告（`docs/audit/`） |
+| F2K-AUDIT-TASK-20261228 / F2K-AUDIT-REPORT-20261228 | 本仓库 | 异基座独立审查**第三轮**的任务书与报告（`docs/audit/`） |
 | F2K-AUDIT-P018-PACKAGE / F2K-AUDIT-P018-PREREVIEW | 本仓库 | P-018 上游裁决包与其只读预审报告（`docs/audit/`） |
 | finance2kg-knowledge-engineering-RESEARCH / -DESIGN / -IMPLEMENTATION / -CHECKLIST | 本仓库 | 本仓 feature 四文档的稳定 id（文件名沿用上游形态，见 C-1） |
-| F2K-P-001~ | 本仓库 | PROGRESS 任务编号 |
+| P-001~ | 本仓库 | PROGRESS 任务编号（实例级任务号，无 `F2K-` 前缀——沿用建仓形态，与 ADR 文件名沿用上游形态同理，见 C-1） |
 | F2K-DEC-001~ | 本仓库 | 决策记录登记号 |
 | ADR-0004~0012 / DIS-007~010 / FWK-ASSERTION / FWK-DECISION-RECORD | 外部·上游 | `%SPEC_WORKFLOW_ROOT%`，本仓引用时按 DC3 档 2 标注；上游 `DIS-` 序列自 007 起（001–006 留源项目）⇒ 本仓发现日志已于 2026-12-24 迁至 `F2K-DIS-` 前缀、不再占用该序列（见判定表 C-6） |
 | RULE-1~6 | 外部·上游 | 上游规则编号；本仓 §6.1 机器块按上游 `m7_stats` 契约**固定序列化为** `RULE-N` 字面量——该字面量是契约要求的序列化形式，**不是本仓命名空间占用**，散文一律称 `F2K-RULE-N` |

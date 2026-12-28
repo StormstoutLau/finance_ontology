@@ -4,7 +4,7 @@
 
 id: finance2kg-knowledge-engineering-IMPLEMENTATION
 type: design
-version: 1.16
+version: 1.17
 status: verified
 date: 2026-12-25
 depends: [finance2kg-knowledge-engineering-DESIGN, finance2kg-knowledge-engineering-RESEARCH]
@@ -27,8 +27,8 @@ upstream: null
 |------|------|
 | 无可运行实现 | 本仓零代码、零数据样本、零模型产物。Phase 0–7 的"产出"均为**设计交付物**（schema、契约、规则、门禁定义）。 |
 | 专业数据源未实跑 | Wind / iFinD / Choice 等只定义接口契约（DESIGN §3.2），**未实跑、未取得授权**。 |
-| 阈值未校准 | DESIGN §8.1 全部阈值为**设计建议值**，须由 gold set 校准（RESEARCH 假设区 H-07）。 |
-| 外部锚点取证等级偏低 | 原文级取证覆盖 15 条 T1 条目；其余在 RESEARCH 附录 C 降级为假设。 |
+| 阈值未校准 | DESIGN §8.1 全部阈值为**设计建议值**，须由 gold set 校准（RESEARCH 附录 C [H7]——gold set v1 校准挂实施期 M-2 里程碑）。 |
+| 外部锚点取证等级偏低 | 外部 A 级 57 条（T1 56 + T2 1）已原文级取证并经 curl + grep 机械逐字复验；假设区仅余 2 条结构性留白（H3 不可判定 / H7 实施期校准）。 |
 
 ## 1. 实施概述
 
@@ -46,15 +46,15 @@ upstream: null
 | 日志 | structlog | — | 设计建议值，未部署 |
 | 属性测试 | Hypothesis | — | 设计建议值，未部署 |
 | 形式化 | Lean4 | 承 `%TEXTBOOK_ROOT%` 工具链 | 本机工具链存在 |
-| 嵌入模型 | BGE-M3 | 维度 1024（**待复核**，RESEARCH 假设区 H-08） | 未下载 |
+| 嵌入模型 | BGE-M3 | 维度 1024（**已复核**（RESEARCH A-34 模型卡：维度 1024）） | 未下载 |
 | 抽取模型 | 本地 qwen2.5-7b 主力 + 远程大模型（仅 public 数据） | — | 未部署 |
 
 ### 2.2 依赖版本验证状态
 
 | 依赖 | 声明版本 | 当前可核验状态 | 验证方式 |
 |------|---------|--------------|---------|
-| Marker / PaddleOCR | 沿用本地选型 | **待复核**（RESEARCH 假设区 H-05） | 官方 release 页 |
-| arXiv / CrossRef / OpenAlex 限流 | 沿用本地历史约定 | **待复核**（RESEARCH 假设区 H-06） | 各源官方 etiquette 页 |
+| Marker / PaddleOCR | 沿用本地选型 | **已复核**（RESEARCH A-32：marker 2.1.5 / paddleocr 3.8.0 现行版本） | 官方 release 页 |
+| arXiv / CrossRef / OpenAlex 限流 | 沿用本地历史约定 | **已复核**（RESEARCH A-33：四源现行限流已取证） | 各源官方 etiquette 页 |
 | ODCS 契约版本 | v3.2.0 | **已核实原文**（RESEARCH A-04） | bitol.io 一手页面 |
 | OpenMetadata 契约面 | 1.8 引入 MCP server | **已核实原文**（RESEARCH A-14/A-15） | 官方发布页 |
 
@@ -62,7 +62,7 @@ upstream: null
 
 Q / X / 材料处理轴的**登记面与门禁定义已落地**（设计承载见 [DESIGN §3.9](./DESIGN.md)；生效词表见 [适配层](../../docs/ASSERTION_EVIDENCE_FRAMEWORK.md)，逐条登记见 [RESEARCH §2.5](./RESEARCH.md)，聚合面与 M10 / M11 定义见 [M7 §6 / §7](../../docs/M7_EVIDENCE_LOG.md)）；**机械执行属 Step 9 实现期**（P-014 blocked——[ADR-0003](../../adr/ADR-0003-design-only-delivery-boundary.md) 交付边界 + DEC-026 路线总纲定位，本仓不实现任何清洗 / 抽取 / 判别代码）。
 
-### 2.3 目标文件结构（设计）
+### 2.4 目标文件结构（设计）
 
 ```
 knowledge_base/
