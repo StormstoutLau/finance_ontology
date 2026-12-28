@@ -1,0 +1,8 @@
+{
+  "candidate_recall_threshold": null,
+  "merge_thresholds": {
+    "exact": null,
+    "nli_equivalent": null,
+    "human_review": null
+  }
+}
