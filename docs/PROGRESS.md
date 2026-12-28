@@ -4,7 +4,7 @@
 
 id: F2K-PROGRESS
 type: framework
-version: 1.22
+version: 1.23
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS]
@@ -35,7 +35,7 @@ upstream: null
 | P-011 | 外部锚点原文级取证升级（剩余 ◐ 级） | [RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) 附录 C | **done（2026-12-24 取证轮）**：11 项假设升级（产出 A-22 ~ A-35 共 14 条；H-5 / H-6 / H-15 原表述经原文证伪后按现行实值登记；H-10「2.8k 财报」未证实不升级；H-1 按登记备选路径换锚 WikiContradiction / ContraDoc），5 条留假设区并细化查证路径（H-2 / H-3 / H-7 / H-13 / H-14）；全部新引文经 curl + `grep -F` 机械逐字复验 | done |
 | P-012 | FIBO / FIRE 与本仓本体的对齐映射表落地 | [DESIGN](../spec/finance2kg-knowledge-engineering/DESIGN.md) §2.2 | 映射表可机械核验 | done（2026-12-25 取证轮：FIBO 域级 25 类目 M-01~M-25（状态词表封闭三值）+ FIRE 类型级 E-01~E-13 实体 / X-01~X-18 关系（依官方仓 `fire_types.json` 机读拼写）+ 机械核验协议四检查 4/4 PASS（Python，与本仓 dc_validator / m7_stats / repo_stats 同运行时）；§10.7 P012-01~05 已落实；三校验器 0 违规） |
 | P-013 | 口径表达式 DSL 的基准算例（golden vector）落地 | [DESIGN](../spec/finance2kg-knowledge-engineering/DESIGN.md) §2.8 | 每个口径附输入 + 期望输出 | done（2026-12-25 取证轮：DESIGN v1.7 §2.8 新增基准向量集 GV-01~GV-12——自包含输入（显式序列或 MINSTD-LCG 确定性生成协议）+ 实算期望值（三断言面：长度 / null 计数 / 末端值，小向量附逐点序列）；机械核验协议（纯标准库 Python，与本仓校验器同运行时）实测 12/12 PASS；三处求值语义补全性裁决（std ddof=1 / winsorize 分位阈值随口径版本发布 / 零方差输出 null）；§10.8 P013-01~05 已落实） |
-| P-014 | Step 9 实现阶段 | [SPEC_PROCESS §0](../SPEC_PROCESS.md) / [DEC-026](./decisions/DECISION_REGISTRY.md) | 需用户解除「仅设计文档」交付边界；**且 spec 四文档定位 = 路线总纲、不可直接实施**（用户裁决 2026-12-25，DEC-026）⇒ 实施须先产出实施级细化设计，不得按 DESIGN 正文直接施工 | blocked |
+| P-014 | Step 9 实现阶段（B0 实施启动） | [SPEC_PROCESS §0](../SPEC_PROCESS.md) / [DEC-026](./decisions/DECISION_REGISTRY.md) / [ADR-0007](../adr/ADR-0007-unlock-implementation-and-b0-start.md) | 用户已解除「仅设计文档」交付边界（2026-12-28，ADR-0007）；施工依据 = 实施级细化设计（[B0_DETAIL_DESIGN](./B0_DETAIL_DESIGN.md)——DEC-026 前置），不得按 DESIGN 正文直接施工；B0 退出门禁 = 批次规划 B0 行（空图谱可发布 / G0–G2 与 G1-PIT 可运行 / manifest + checksum 校验 / as_of 与 vintage 贯通）；未达标延期不降阈 | in-progress（2026-12-28 解除轮：B0 实施启动批开工，细化设计已产出；B0 门禁验收待施工完成） |
 | P-015 | 上游版本漂移季度复核（回流通道） | [COMPLIANCE_TABLE](./COMPLIANCE_TABLE.md) | 每次复核留 M7 样本行 | pending |
 | P-016 | 异基座独立审查轮（补 RULE-4 / RULE-5 证据缺口） | [SPEC_PROCESS](../SPEC_PROCESS.md) §6 RULE-4 / RULE-5 | 独立会话只读执行 A1–A10；审查前后全仓 SHA-256 比对 diff = 0；发现逐条进 M7 样本 9 | done |
 | P-017 | 异基座审查发现的处置（2P1 + 15P2 + 5P3） | [审查报告](./audit/INDEPENDENT_PASS_20261223_REPORT.md) | 17 条发现逐条复核处置；命中声明项同步回写（M7 hits / CODE_WIKI §6+§10 / CHECKLIST §10.1 / 判定表） | done |
@@ -83,7 +83,7 @@ upstream: null
 | 设计决策支撑收敛（D10 证据综合层） | P-036 | done |
 | 调研留白收敛 | P-037 | done |
 | 实施批次规划 | P-038 | done |
-| 实现 | P-014 | blocked |
+| 实现 | P-014 | in-progress |
 | 持续维护 | P-015 | pending |
 
 ## 3. 执行顺序
@@ -92,7 +92,7 @@ upstream: null
 P-011 已完成（2026-12-24 取证轮：11 项假设升级为 A-22 ~ A-35，5 项留假设区并细化查证路径）
 P-012 已完成（2026-12-25 取证轮：FIBO 域级 25 类目 + FIRE 类型级 13 实体/18 关系全量映射，机械核验协议 4/4 PASS；映射表可机械核验）
 P-013 已完成（2026-12-25 取证轮：基准向量集 GV-01~GV-12 落地（DESIGN v1.7 §2.8），机械核验协议 12/12 PASS；每个口径附输入 + 期望输出）
-P-014 保持 blocked（P-012 / P-013 两项前置均已闭合；解除「仅设计文档」交付边界为用户决策）
+P-014 已解除（2026-12-28 用户裁决「解除 P-014 进入 B0 实施启动」，ADR-0007 / DEC-030）：转 in-progress——B0 实施启动批开工；DEC-026 前置生效：施工依据 = docs/B0_DETAIL_DESIGN.md（实施级细化设计，已产出），不得按 DESIGN 正文直接施工；B0 退出门禁 = 批次规划 B0 行四项
 
 P-015 独立周期（季度回流）
 P-016、P-017 已完成（异基座独立审查轮及其处置）

@@ -4,7 +4,7 @@
 
 id: F2K-M7
 type: framework
-version: 1.27
+version: 1.28
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION]
@@ -66,6 +66,7 @@ upstream: null
 | 42 | 2026-12-27 | spec/finance2kg-knowledge-engineering/RESEARCH.md §2.1 / §2.5 / §0 / 附录 C / §4.1 + DESIGN.md + IMPLEMENTATION.md + CHECKLIST.md（引用同步级联）+ docs/COMPLIANCE_TABLE.md §3 / §5 + CODE_WIKI.md + 全仓（受管 .md 全量） | E1 P-037 续轮（用户指令 2026-12-27「H3 / H7 调研」——补充完成 P-037 交付物中通道受限的 H3 复查与 H7 值域取证）：H3 四通道复查——arXiv 精确短语（两轮）、Crossref（bibliographic 与 title 双查询）、OpenAlex 均 0 结果；DBLP 为 Anubis bot-wall、Semantic Scholar API 持续 429、ACL Anthology 结果区 Google CSE JS（六通道四成零命中、二不可静态读取）+ 历史评审报告（设计评审报告_盲区扫描与外部锚点.md）自证「检索未命中该确切项目名；改用 KGEval」⇒ H3 转「不可判定」（L0/L1 判否：无外生锚——系历史转述失真疑为 KGEval 误记，不能机械证伪全网不存在；正文断言面无以该名为论据的引用）；H7 外部实测值域取证 A-62（FActScore 论文 HTML 版：直接复制正确维基页面的 PerplexityAI 实测 FActScore 仅 71.5%——开放生成类事实性指标的 SOTA 级实测上限；引文反提取 grep -F 机械逐字复验 2/2）⇒ 证明本仓 §8.1 结构化抽取门禁与生成类指标不同任务面不可直接对照——H7 维持待查证、rationale 增强（阈值最终校准仍须 P-014 gold set 实测）；假设区计数不变（2 条：H3 不可判定 + H7 待查证） | 0（0P1：A 计数扩量三个读数面 + CHECKLIST §9 对账表 A 行（62 / 62）本轮同批级联，收尾终验零残留；三校验器 0 违规） | 0 | P-037 续轮读数（A-62 直取 + 引文机械复验 2/2；H3 转不可判定、H7 值域对照增强；三校验器 0 违规；关联当前最大任务号 P-037，P2-14 gap 归零）|
 | 43 | 2026-12-28 | docs/IMPLEMENTATION_BATCH_PLAN.md（新增受管面）+ docs/PROGRESS.md + CODE_WIKI.md + docs/COMPLIANCE_TABLE.md §2 DC1 行 / §5 + docs/M7_EVIDENCE_LOG.md + docs/evidence.svg + 全仓（受管 .md 全量） | E1 总体任务批次规划轮（P-038 执行，用户指令 2026-12-28）：产出 docs/IMPLEMENTATION_BATCH_PLAN.md——B0~B6 七批拆解（B0 实施启动批 = P0 地基，P-014 解锁为唯一前置开关；B1 / B2 = P1 学术线拆分（抽取批与综合批）；B3 口径线批 = P2；B4 消歧融合批 = P3（双前置 B2 + B3）；B5 迭代版本批 = P4；B6 质量交付批 = P5）+ 依赖图（主链 B0 → B1 → B2 → B4 → B5 → B6；B3 可与 B2 gold set 标注期并行）+ 里程碑 M-0 ~ M-6（M-2 = H7 闭合点：gold set v1 校准 §8.1 阈值）+ 准入协议（门禁全绿才准入 / 未达标延期不降阈）+ 与治理待办衔接表；索引式写法（DEC-028）；门禁数值真值源单点于 DESIGN §9.5，批表数值与 §9.5 逐项自我对账一致，双源漂移登记为跨节对账项；设计层产物，不触碰 ADR-0003 边界 | 0（0P1：新增文档批次表门禁数值与 DESIGN §9.5 逐项自我对账一致（抽取 precision ≥ 0.90 / locator ≥ 0.95 / 数值复现 ≥ 0.85 / family 归族率 ≥ 0.90 / null_result 标注率 ≥ 0.95 / 口径可复算率 ≥ 0.98 / 区分率 ≥ 0.95 / 血缘四跳 ≥ 0.95 / 链接精度 ≥ 0.95 / 同名异义误并 ≤ 0.5% / 冲突未标注 ≤ 0.5% / 族级可计算 ≥ 0.85 / 回归 ≥ 0.95 / 回滚 ≤ 30min / 拒答 ≥ 0.95 / P95 ≤ 3s）；派生视图同批级联（PROGRESS P-038 行 + 三域表 + 执行顺序、CODE_WIKI 树 / §6 / §9 / §10、判定表 DC1 受管面 26 → 27 与 §5 视图行 progress 38 / M7 行样本表 43 行、evidence.svg samples 43）；收尾终验零残留；三校验器 0 违规） | 0 | P-038 批次规划轮读数（B0~B6 七批拆解 + 里程碑 M-0 ~ M-6 + 依赖图与准入协议；三校验器 0 违规；关联当前最大任务号 P-038，P2-14 gap 归零）|
 | 44 | 2026-12-28 | docs/audit/INDEPENDENT_PASS_20261228_TASK.md / _RAW.txt / _REPORT.md（新增三件套）+ docs/COMPLIANCE_TABLE.md（12 处）+ SPEC_PROCESS.md §5 + docs/PUBLISHING.md §3 + spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md §0 / §2 + CHECKLIST.md §1 / §8 / §11 + docs/IMPLEMENTATION_BATCH_PLAN.md + docs/PROGRESS.md + CODE_WIKI.md + docs/M7_EVIDENCE_LOG.md + docs/evidence.svg + docs/audit/INDEPENDENT_PASS_20261228_BASELINE.sha256 + 全仓（受管 .md 全量） | E1 第三轮异基座独立审查执行与处置轮（P-039，用户指令 2026-12-28「启用 opencode cli 对本仓库进行详细的异构基座审查」）：审查会话 = opencode CLI 独立会话（opencode/deepseek-v4.1-flash-free，与第一轮 / 第二轮会话 A 同基座 ⇒ 跨轮可比），按任务书 A1–A14 逐项执行（四校验器只读复跑、受管面机械枚举、DC 契约逐项、批次规划门禁数值 vs DESIGN §9.5 逐字对账、git 化脱敏面 MAPPING / EXCLUDE / WHITELIST 逐条对账 + 投影内存模拟、跨节计数对账）；产出 22 条发现（1P1 + 21P2）+ 3 观察 + 2 无法判定；审查期间零写入（git 工作树对账 + 审查者自述 + 基线复算三面证明） | 23（1P1 + 22P2：审查会话 22 条发现全部作者侧逐条复核属实——其中 P1 一条 = 任务书 A12.3 自指（未白名单化模式字面量致投影模拟残留 1 行将阻断发布，样本 39 同型复发，同批抽象化修正）；P2 二十一条 = 判定表 11（DC1 受管面 28 vs 实 29 且溯源为样本 39 起少计 1 跨五轮传播 / DC2.1 附注形态未登记 / DC4 登记表滞后 / A 类行结论列滞留外部 30 vs 57 且 C-7 / C-8「尚未落地」旧文 / 假设区行 H3 状态滞后 / 统计行 61 vs 62 / 决策登记 24 vs 29 / §6 标题区间 C-6 vs C-9 / C-4 最高任务号滞后 / C-9 白名单登记表述失实 / J-2「发布仓 push 满足」失实 + §7.4 无 git 旧口径）+ CHECKLIST 2（§1.2 / §1.4 / A-8 三处假设区旧读数、A-9 与 §11 登记偏离 5 项 vs 9 项）+ CODE_WIKI 2（§9 DECISION_REGISTRY 行 v1.6 vs 实 v1.7、COMPLIANCE_TABLE 行注记受管面 28）+ IMPLEMENTATION 2（§0 诚实边界 15 条旧数、H-05 / H-06 / H-08 悬空引用与 H-07 写法）+ SPEC_PROCESS 1（§5 登记表四处缺口）+ PUBLISHING 1（§3 白名单缺第 4 串）+ PROGRESS 1（状态列附注形态与 L14 自述不符——R2 轮曾查该面未检出、本轮抓到）+ 批次规划 1（B3 前置「见 §4」交叉引用错位）；另有作者侧自检一条 P2 = 审查前基线生成时序缺陷（基线初版录得任务书级联前中间态哈希，与「审查前」时点声明不符——以审查时刻态重生成，零改写证明改由 git 工作树对账承载）；全部同批修正 + 3 观察处置（观察 1 采纳：IMPL 重复小节号 2.3 改 2.4；观察 3 采纳：判定表 §7 固定刷新清单九读数位点位；观察 2 暂不整改：RESEARCH C-4 措辞统一涉及四文档版本级联成本 vs 措辞增益，现文已含「未证实不引」语义）；2 无法判定如实登记（外部 URL 当前在线状态未重抓 / GitHub 远端实态未核对）；三校验器复跑 0 违规 | 23（版本号 ×1：CODE_WIKI §9 DECISION_REGISTRY 行——R-C 版本级联缺位跨轮同形（样本 39 同型：git 化轮 DEC-029 登记 v1.7 未级联索引行）；章节号 ×1：批次规划 B3 前置交叉引用错位；计数 ×13：判定表 DC1（R-B 少计跨轮传播）/ DC2.1 / A 类行结论列 / 统计行 / 决策登记 / §6 标题（R-A 样本 13 同型）/ C-4 / J-2 / CHECKLIST 三处与已知偏差 / CODE_WIKI 注记 / IMPL 诚实边界 / PROGRESS 附注形态——R-C 跨节计数对账欠账重灾区（样本 21 / 29 / 37 / 40 / 41 同源，判定表读数滞后簇连续三轮被独立审查检出）；映射闭合 ×8：任务书自指（样本 39 同型）/ DC4 登记表 / 假设区状态 / C-9 白名单 / J-2 旧口径 / PUBLISHING 白名单 / IMPL 悬空引用 / 基线时序——R-C 登记面滞后 + R-E 判据口径形态） | P-039 审查处置轮读数（22 条发现 + 基线时序 1 = 23 处形态 II 全部同批处置；第三轮与前两轮同基座跨轮可比——判定表读数滞后簇连续三轮复发 ⇒ 观察 3 固定刷新清单采纳为机制化应对；三校验器复跑 0 违规；关联当前最大任务号 P-039，P2-14 gap 归零）|
+| 45 | 2026-12-28 | adr/ADR-0007-unlock-implementation-and-b0-start.md（新增）+ docs/B0_DETAIL_DESIGN.md（新增）+ docs/PROGRESS.md + adr/ADR-0003-design-only-delivery-boundary.md + docs/decisions/DECISION_REGISTRY.md + docs/IMPLEMENTATION_BATCH_PLAN.md + docs/COMPLIANCE_TABLE.md + CODE_WIKI.md + docs/M7_EVIDENCE_LOG.md + docs/evidence.svg + 全仓（受管 .md 全量） | E1 P-014 解除登记轮（用户裁决 2026-12-28「解除 P-014 进入 B0 实施启动」）：ADR-0007 解除决策（十字段齐备：取代范围 = ADR-0003 交付形态条款、验收裁剪逻辑对未完成项延续、DEC-026 细化设计前置生效、门禁不降级）；ADR-0003 转 superseded（v1.2 + 修订注记）；DEC-030 决策登记（登记 29 → 30 条）；P-014 blocked → in-progress（任务行重写 + 三域表 + 执行顺序同批）；批次规划 §0 前置链闭合注记 + §5 衔接行更新；B0 实施级细化设计产出（docs/B0_DETAIL_DESIGN.md——DEC-026 施工依据：目录与文件清单 / 源注册表字段级 schema / 规则集结构 / 四版本线骨架 / manifest schema / 门禁骨架与 gatekeeper 三子命令 / 三时间字段与 G1-PIT 四检查实现位 / tests 与 CI / B0 门禁对账表四项逐项映射） | 2（2P2：判定表 §5 视图行 progress 38 滞后于 P-039 轮登记后的 39——P-039 轮引入、本轮解除登记自查检出并同批修正（ADR 7 为本轮 ADR-0007 新增同批改 8——repo_stats pattern 只覆盖 CODE_WIKI §6、不覆盖判定表散文面，样本 21 / 29 / 37 / 40 / 41 同源）；判定表 §5 M7 行「样本表 43 行 / 合计 106」连续两轮未随样本 44 / 45 与形态 II 129 / 131 级联——P-039 置轮与解除轮双漏账，本轮自查检出并同批修正为 45 行 / 131；修正不抹除发现——解除链其余登记面（ADR 十字段 / 受管面 30 → 32 / 决策登记 30 / CODE_WIKI 树与 §9 与 §10 / CHECKLIST 待办维持不追溯）自查全对；三校验器复跑 0 违规） | 2（计数 ×2：判定表 §5 视图行与 M7 行散文读数滞后——R-C 跨节计数欠账重灾区连续复发（样本 21 / 29 / 37 / 40 / 41 / 45），固定刷新清单（第三轮观察 3 采纳）已含 §5 视图行位，M7 行读数位本轮补入清单） | P-014 解除登记轮读数（B0 实施启动：细化设计先行产出（DEC-026）；受管面 30 → 32；三校验器 0 违规；关联当前最大任务号 P-039，P2-14 gap 归零）|
 
 
 ## 2. 形态 II 复发分桶（载体 × 字段类型）
@@ -77,7 +78,7 @@ upstream: null
 | adr/README | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | SPEC_PROCESS | 0 | 0 | 0 | 0 | 0 | 1 | 7 | 8 |
 | CHECKLIST | 0 | 0 | 0 | 0 | 7 | 0 | 1 | 8 |
-| COMPLIANCE_TABLE | 0 | 0 | 0 | 0 | 28 | 4 | 6 | 38 |
+| COMPLIANCE_TABLE | 0 | 0 | 0 | 0 | 30 | 4 | 6 | 40 |
 | IMPLEMENTATION | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 3 |
 | RESEARCH | 0 | 0 | 0 | 0 | 3 | 2 | 3 | 8 |
 | DESIGN | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
@@ -99,9 +100,9 @@ upstream: null
 | 批次规划 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | 第三轮任务书 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | 第三轮基线 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| 合计 | 5 | 3 | 1 | 0 | 68 | 11 | 41 | 129 |
+| 合计 | 5 | 3 | 1 | 0 | 70 | 11 | 41 | 131 |
 
-> **本轮计数口径（样本 18 起）**：形态 II 复发按**站点**计——每一处「元断言失配站点」计 1 处；同一载体同一字段类型内的不同站点逐条计。跨仓链接档位前缀缺失一类按**载体**归并为每载体 1 处（11 处链接 ⇒ 5 个载体，其中判定表 1 处并入该表 §2 DC3 行的计数项）。合计 106 = 基线 0 + 样本列和 106（样本 1–17 合计 51 + 样本 18 的 23 + 样本 19 的 0 + 样本 20 的 1 + 样本 21 的 2 + 样本 22 的 0 + 样本 23 的 0 + 样本 24 的 1 + 样本 25 的 2 + 样本 26 的 4 + 样本 27 的 0 + 样本 28 的 0 + 样本 29 的 5 + 样本 30 的 0 + 样本 31 的 1 + 样本 32 的 5 + 样本 33 的 0 + 样本 34 的 1 + 样本 35 的 3 + 样本 36 的 0 + 样本 37 的 1 + 样本 38 的 0 + 样本 39 的 1 + 样本 40 的 1 + 样本 41 的 4 + 样本 42 的 0 + 样本 43 的 0 + 样本 44 的 23）。
+> **本轮计数口径（样本 18 起）**：形态 II 复发按**站点**计——每一处「元断言失配站点」计 1 处；同一载体同一字段类型内的不同站点逐条计。跨仓链接档位前缀缺失一类按**载体**归并为每载体 1 处（11 处链接 ⇒ 5 个载体，其中判定表 1 处并入该表 §2 DC3 行的计数项）。合计 106 = 基线 0 + 样本列和 106（样本 1–17 合计 51 + 样本 18 的 23 + 样本 19 的 0 + 样本 20 的 1 + 样本 21 的 2 + 样本 22 的 0 + 样本 23 的 0 + 样本 24 的 1 + 样本 25 的 2 + 样本 26 的 4 + 样本 27 的 0 + 样本 28 的 0 + 样本 29 的 5 + 样本 30 的 0 + 样本 31 的 1 + 样本 32 的 5 + 样本 33 的 0 + 样本 34 的 1 + 样本 35 的 3 + 样本 36 的 0 + 样本 37 的 1 + 样本 38 的 0 + 样本 39 的 1 + 样本 40 的 1 + 样本 41 的 4 + 样本 42 的 0 + 样本 43 的 0 + 样本 44 的 23 + 样本 45 的 2）。
 
 ## 3. 复发规律锚点
 
@@ -127,22 +128,22 @@ upstream: null
 
 ```hits
 {
-  "samples": 44,
+  "samples": 45,
   "form2_by_field": {
     "version": 5,
     "section": 3,
     "constant": 1,
     "line": 0,
-    "count": 68,
+    "count": 70,
     "quote": 11,
     "mapping": 41
   },
-  "form2_total": 129,
+  "form2_total": 131,
   "form2_pre_ledger": 0,
-  "form2_from_samples": 129,
+  "form2_from_samples": 131,
   "findings": {
     "p1": 18,
-    "p2": 146,
+    "p2": 148,
     "p3": 37,
     "unlabeled": 0,
     "cells_nonstandard": 0

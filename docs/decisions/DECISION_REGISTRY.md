@@ -4,7 +4,7 @@
 
 id: F2K-DECISION-REGISTRY
 type: framework
-version: 1.7
+version: 1.8
 status: active
 date: 2026-12-25
 depends: [F2K-DECISION-RECORD]
@@ -49,6 +49,7 @@ upstream: null
 | F2K-DEC-027 | progress_ruling | [M7 证据账本](../M7_EVIDENCE_LOG.md) 样本 26 / [PROGRESS](../PROGRESS.md) P-026 / P-027 | P-026 / P-027 落地完成（2026-12-25 落地轮）：Q 轴 + X 轴 + 材料处理轴全部落成登记面与门禁定义（适配层 v1.3 + RESEARCH §2.5 逐条登记 32 条回填 + 附录 C 三态分列 + M7 §6 / §7 + M10 / M11 门禁定义 + 判定表 C-7 / C-8；F2K-DIS-017 / 018 / 019 转 resolved）；门禁机械执行属 P-014 实现期；**取代 DEC-024 / DEC-025 中「落地仍 pending」的附属状态陈述**（二者裁决本体不变、正文不改——承本表登记纪律「状态变更走新条目」） | 0.9 | 用户授权 + Mavis | 2026-12-25 | null |
 | F2K-DEC-028 | progress_ruling | spec 四文档（总纲写法规范） | 总纲（spec 四文档）是一份**详细的索引**：对落地成果的回写须**简洁概括 + 链接至原始文档**，具体细节（词表、判据、逐条数据、聚合表）一律留在原始登记面文档（适配层 / RESEARCH / M7 / 提案文档），总纲**控制内容膨胀**（用户裁决 2026-12-25）——承 DEC-026「路线总纲」定位的写法细化；本轮据以将 DESIGN §3.9 与 IMPLEMENTATION §2.3 瘦身为索引式 | 0.9 | 用户裁决 | 2026-12-25 | null |
 | F2K-DEC-029 | adr | [ADR-0006](../../adr/ADR-0006-git-initialization-and-sanitized-publishing.md) 全文 | 判定表 C-3（无 git 版本控制）经用户裁决落地：真值仓 git 化（main、`.gitattributes` 字节精确 `* -text`、单一快照不伪造逐轮历史、提交门禁 = 三校验器）+ 双仓脱敏发布（真值仓含真实本机路径永不外推；发布仓 = `scripts/sanitizer.py` 机械脱敏投影，9 条路径映射 / 排除清单 5 件 / 白名单 4 条显式登记，投影后敏感残留零命中门禁），对 GitHub 唯一出口；C-3 转「已裁决并执行」、J-1 入库面成立、J-2 双仓口径、新增 C-9；P-023 非-git 前置消失 | 0.9 | 用户裁决 | 2026-12-26 | null |
+| F2K-DEC-030 | progress_ruling | [ADR-0007](../../adr/ADR-0007-unlock-implementation-and-b0-start.md) 全文 / PROGRESS P-014 / [批次规划](../IMPLEMENTATION_BATCH_PLAN.md) §0·§5 / [B0 细化设计](../B0_DETAIL_DESIGN.md) | 用户解除「仅设计文档」交付边界（2026-12-28）：P-014 转 in-progress、B0 实施启动批开工；ADR-0003 交付形态条款被 ADR-0007 取代（验收裁剪逻辑对未完成项延续）；DEC-026 前置生效——施工依据 = 实施级细化设计（docs/B0_DETAIL_DESIGN.md），不得按 DESIGN 正文直接施工；B0 门禁不降级（未达标延期） | 0.9 | 用户裁决 | 2026-12-28 | null |
 
 ## 2. 决策类型词表
 

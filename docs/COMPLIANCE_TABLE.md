@@ -4,7 +4,7 @@
 
 id: F2K-COMPLIANCE-TABLE
 type: framework
-version: 1.25
+version: 1.26
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION, F2K-DECISION-RECORD]
@@ -50,7 +50,7 @@ upstream: null
 
 | 判据 | 读数 | 结论 |
 |------|------|------|
-| DC1 七字段 front-matter | **受管面 = 全仓带 front-matter 的 .md 减去 `spec/templates/` 六份上游模板**（口径写死，便于复算），计 **30** 个（受管面计数曾自 M7 样本 39 起少计 1、跨轮传播，第三轮审查 F-02 检出——审查时点实读 29，本轮审查报告入册后 30；计数含任务书与报告），全部具备 `id / type / version / status / date / depends / upstream`；历史快照件（根目录 `*_v1.0.md` / `*_v1.1.md`）按上游 P-173 补注**不入契约面** | **通过**（`dc_validator` M2 读数） |
+| DC1 七字段 front-matter | **受管面 = 全仓带 front-matter 的 .md 减去 `spec/templates/` 六份上游模板**（口径写死，便于复算），计 **32** 个（第三轮审查处置轮 30 → P-014 解除轮新增 ADR-0007 与 B0 细化设计 = 32），全部具备 `id / type / version / status / date / depends / upstream`；历史快照件（根目录 `*_v1.0.md` / `*_v1.1.md`）按上游 P-173 补注**不入契约面** | **通过**（`dc_validator` M2 读数） |
 | DC2 状态词表 | 全部受管文件 type / status 落在 DC2 词表内；CHECKLIST 实例走 `pending / accepting / accepted` 副轴 | **通过**（M2） |
 | DC2.1 任务态四取值 | `docs/PROGRESS.md` 状态列主 token ∈ {done, in-progress, blocked, pending}；位点单来源（人工列）；11 行 done 附带时点与交付说明文本（P-012 起形态，第三轮审查 F-03 / F-04 检出后于 PROGRESS 头部显式登记为允许附注形态——主 token 判定，附注不改变任务态） | **通过（附注形态显式登记）**（人工位点 + 第三轮复判） |
 | DC3 引用四档 | 档 1 全部可解析；档 2 **20 处**（全仓跨仓 markdown 链接逐条枚举：RESEARCH 附录 A 4 + IMPLEMENTATION §11.2 3 + SPEC_PROCESS 头部 1 + 断言框架适配层 2 + 判定表 4 + P018 裁决包 2 + P018 预审报告 2 + RESEARCH §2.4 1 + 第一轮审查报告处置引文 1），**20 处全部带 `源项目·` 前缀**且目标可解析；档 3 **零**；档 4 本机外部仓一律行内代码承载 | **通过**（M5 检档 1 相对链接可解析；档 2 计数为人工实读，口径 = 档位前缀**链接**数，非命中行数；本轮复算：全仓 `](F:/` 跨仓链接 20 处，带前缀 20 / 无前缀 0） |
@@ -74,16 +74,16 @@ upstream: null
 | 判据 | 读数 | 结论 |
 |------|------|------|
 | 十字段齐备 | 6 份 ADR 均含 `## 决策记录（record_decision 字段映射）` 节，十字段（category / scenario / reasoning / outcome / confidence / entities / decision_maker / metadata / valid_from / valid_until）齐备 | **通过** |
-| 汇总登记 | [决策登记](./decisions/DECISION_REGISTRY.md) 登记 29 条决策（含 F2K-DEC-028 总纲索引式写法 / F2K-DEC-029 发布纪律——第三轮审查 F-10 检出后刷新），单一检索面 | **通过** |
+| 汇总登记 | [决策登记](./decisions/DECISION_REGISTRY.md) 登记 30 条决策（含 DEC-028 / DEC-029 / DEC-030——DEC-030 = 解除交付边界进入 B0 实施启动，2026-12-28），单一检索面 | **通过** |
 | category 词表 | 使用上游三类 + 本仓一类 `compliance_deviation` | **通过**（本仓扩展已登记） |
 
 ## 5. 派生视图层
 
 | 判据 | 读数 | 结论 |
 |------|------|------|
-| 视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 7 / dev-log 4 / scripts 4 / templates 6 / hooks 3 / progress 38） | **通过**（repo_stats） |
+| 视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 8 / dev-log 4 / scripts 4 / templates 6 / hooks 3 / progress 39） | **通过**（repo_stats） |
 | 树与索引无缺登无幻影 | §2.1 树登记的 spec 子目录与 `spec/` 实际枚举一致；§9 索引行双向对齐；树前已**声明省略规则**（历史快照链 / 解释器瞬时产物 / 上游模板清单以目录列示） | **通过**（rs-list） |
-| M7 账本表算术 | 样本表 43 行、分桶表行列算术自洽（形态 II 合计 106 = 基线 0 + 样本列和 106）、hits 块与机械重数一致 | **通过**（m7_stats） |
+| M7 账本表算术 | 样本表 45 行、分桶表行列算术自洽（形态 II 合计 131 = 基线 0 + 样本列和 131）、hits 块与机械重数一致 | **通过**（m7_stats） |
 | 证据账本是唯一活载体 | M7 §1 为核验轮次唯一登记处；CODE_WIKI §6 与 CHECKLIST §9 仅为派生视图 | **通过** |
 
 ## 6. 登记偏离（C-1 ~ C-9）

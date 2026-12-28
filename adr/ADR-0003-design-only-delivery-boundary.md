@@ -4,8 +4,8 @@
 
 id: F2K-ADR-0003
 type: adr
-version: 1.1
-status: accepted
+version: 1.2
+status: superseded
 date: 2026-12-23
 depends: [F2K-ADR-0001]
 upstream: null
@@ -38,6 +38,7 @@ upstream: null
 ## 影响
 
 - 本仓不产出代码类制品；[PROGRESS](../docs/PROGRESS.md) 的 P-014 标记为 `blocked`，阻塞原因是**用户裁定的交付边界**，不是技术资源。
+- **修订注记（2026-12-28，v1.2）**：决策 1（交付形态锁定）与决策 2（Step 9 不适用登记）已由 [ADR-0007](./ADR-0007-unlock-implementation-and-b0-start.md) 取代——用户解除交付边界，P-014 转 in-progress（B0 实施启动）；决策 3（实施规格定位）与决策 4（验收裁剪逻辑）在实现期继续适用于未完成项；本行 P-014 blocked 表述为历史时点事实，按「修正不抹除」保留。
 - 解除该边界是**用户的决策**：一旦解除，Step 9 启动，P-014 转 `pending`。
 
 ## 状态

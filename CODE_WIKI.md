@@ -4,7 +4,7 @@
 
 id: F2K-CODE-WIKI
 type: framework
-version: 1.16
+version: 1.17
 status: active
 date: 2026-12-24
 depends: [F2K-SPEC-PROCESS]
@@ -65,7 +65,8 @@ finance2kg/
 │   ├── ADR-0003-design-only-delivery-boundary.md
 │   ├── ADR-0004-namespace-registration.md
 │   ├── ADR-0005-adopt-spec-workflow-validators.md
-│   └── ADR-0006-git-initialization-and-sanitized-publishing.md
+│   ├── ADR-0006-git-initialization-and-sanitized-publishing.md
+│   └── ADR-0007-unlock-implementation-and-b0-start.md
 ├── docs/
 │   ├── ASSERTION_EVIDENCE_FRAMEWORK.md
 │   ├── DECISION_RECORD_CONTRACT.md
@@ -73,6 +74,7 @@ finance2kg/
 │   ├── PROGRESS.md
 │   ├── COMPLIANCE_TABLE.md
 │   ├── IMPLEMENTATION_BATCH_PLAN.md
+│   ├── B0_DETAIL_DESIGN.md          （B0 实施级细化设计——DEC-026 施工依据，P-014 解除轮产出）
 │   ├── evidence.svg
 │   ├── SOURCE_QUALITY_CROSSVALIDATION.md
 │   ├── NOISY_SOURCE_EXTRACTION.md
@@ -138,7 +140,7 @@ finance2kg/
 
 ## 6. 门禁声明
 
-当前态：spec feature 目录 1 个；ADR 文件 7 份（6 份 ADR + 1 份索引 README）；开发日志 4 篇；校验脚本 4 个；模板 6 份；门禁 hook 3 道；待办条目 39 项；M7 样本 44 行；形态 II 合计 129 处。
+当前态：spec feature 目录 1 个；ADR 文件 8 份（7 份 ADR + 1 份索引 README）；开发日志 4 篇；校验脚本 4 个；模板 6 份；门禁 hook 3 道；待办条目 39 项；M7 样本 45 行；形态 II 合计 131 处。
 视图层合计 29 处（含 discoveries 索引与 evidence.svg 节点——上游命名规则 CODE_WIKI|README|evidence.svg 命中），占形态 II 总量 22%。
 
 ## 7. 声明载体说明
@@ -165,13 +167,14 @@ finance2kg/
 | [IMPLEMENTATION.md](./spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md) | v1.17 | 实施规格与复用证据（Step 5–6；v1.10 = 引用同步：基于设计 v1.13 / 基于调研 v1.8；v1.11 = 引用同步：基于设计 v1.14 / 基于调研 v1.9；v1.12 = 引用同步：基于设计 v1.15 / 基于调研 v1.10；v1.13 = 引用同步：基于设计 v1.16 / 基于调研 v1.11；v1.14 = 引用同步：基于设计 v1.17 / 基于调研 v1.12；v1.15 = 引用同步：基于设计 v1.18 / 基于调研 v1.13；v1.16 = 引用同步：基于设计 v1.19 / 基于调研 v1.14；v1.17 = 第三轮审查处置：§0 诚实边界读数刷新 + 悬空假设引用改锚 A-32 / A-33 / A-34 + 小节号 2.4） |
 | [CHECKLIST.md](./spec/finance2kg-knowledge-engineering/CHECKLIST.md) | v1.18 | 审查验收清单（Step 7–8、10；v1.10 = 引用同步：基于实施 v1.10 / 基于设计 v1.13；v1.11 = 引用同步：基于实施 v1.11 / 基于设计 v1.14；v1.12 = 引用同步：基于实施 v1.12 / 基于设计 v1.15；v1.13 = 引用同步：基于实施 v1.13 / 基于设计 v1.16；v1.14 = git 化轮：已知偏差清单 C-3 / C-9 表述更新；v1.15 = 引用同步：基于实施 v1.14 / 基于设计 v1.17；v1.16 = 引用同步：基于实施 v1.15 / 基于设计 v1.18；v1.17 = 引用同步：基于实施 v1.16 / 基于设计 v1.19；v1.18 = 第三轮审查处置：§1.2 / §1.4 / A-8 / A-9 / §11 读数刷新 + 基于实施 v1.17） |
 | [SPEC_PROCESS.md](./SPEC_PROCESS.md) | v1.5 | 本仓流程宪法（v1.3 钉住上游 v1.8.2 / v1.5.0 / v1.13；v1.4 = Step 9 条件性裁剪语义精确化：对当前总纲调研批次任务不适用、总纲定版后按路线图执行细化实施时适用；v1.5 = 第三轮审查处置：§5 命名空间登记表补齐——ADR-0006 / DIS-001~025 / F2K-PUBLISHING / F2K-BATCH-PLAN / 审计三行 / 任务号口径） |
-| [docs/M7_EVIDENCE_LOG.md](./docs/M7_EVIDENCE_LOG.md) | v1.27 | 证据账本（……v1.18 增样本 35 总纲支撑覆盖审计轮；v1.19 增样本 36 设计决策支撑待办登记轮；v1.20 增样本 37 D9 PIT 专项调研轮；v1.21 增样本 38 D10 证据综合层专项调研轮；v1.22 增样本 39 git 初始化与脱敏发布落地轮；v1.23 增样本 40 调研留白收敛待办登记轮；v1.24 增样本 41 P-037 假设区清剿与 DA-11 自证调研轮；v1.25 增样本 42 P-037 续轮（H3 转不可判定 / H7 值域取证）；v1.26 增样本 43 总体任务批次规划轮；v1.27 增样本 44 第三轮异基座审查处置轮） |
-| [docs/PROGRESS.md](./docs/PROGRESS.md) | v1.22 | 待办与任务状态（……v1.14 = P-034 合并调研轮结案：P-034 done，残余边界 5 → 4 条；v1.15 = 设计决策支撑待办登记轮：新增 P-035 / P-036，残余边界 4 → 6 条；v1.16 = P-035 调研轮结案：P-035 done、F2K-DIS-024 转 resolved，残余边界 6 → 5 条；v1.17 = P-036 调研轮结案：P-036 done、F2K-DIS-025 转 resolved，残余边界 5 → 4 条；v1.18 = git 化与脱敏发布轮：P-023 前置更新 + 发布纪律注记（ADR-0006）；v1.19 = P-037 待办登记轮：新增 P-037、三域表增调研留白收敛行；v1.20 = P-037 调研轮结案：P-037 done、调研留白收敛域闭合；v1.21 = P-038 批次规划轮：新增 P-038、三域表增实施批次规划行；v1.22 = 第三轮审查轮：新增 P-039、三域表增独立审查（第三轮）行、状态附注形态显式登记） |
-| [docs/COMPLIANCE_TABLE.md](./docs/COMPLIANCE_TABLE.md) | v1.25 | 上游符合性判定表（……v1.13 = 支撑审计轮：DC5 / §5 同步；v1.14 = P-035/P-036 待办登记轮：§6.1 增 F2K-DIS-024/025，残余边界 6 条；v1.15 = P-035 调研轮级联：§3 A 类行 52 条、§6.1 移出 F2K-DIS-024，残余边界 5 条；v1.16 = P-036 调研轮级联：§3 A 类行 55 条、§6.1 移出 F2K-DIS-025，残余边界 4 条；v1.17 = git 化与脱敏发布轮：J-1 / J-2 口径更新、C-3 结案、新增 C-9、DC1 受管面 26；v1.18 = P-037 登记轮级联：DC5 / §5（含 ADR / scripts / progress 计数修正）；v1.19 = P-037 调研轮级联：DC5 / §3（A 类行 61 条 / 假设区行 2 条）；v1.20 = P-037 续轮级联：DC5 / §3（A 类行 62 条 / 外部 57 条）；v1.21 = P-038 批次规划轮级联：DC1 受管面 26 → 27、§5 样本表 43 行 / progress 38；v1.22 = 第三轮审查启动：DC1 受管面 29（任务书入册；原写 28 少计 1——M7 样本 39 起跨轮传播，第三轮审查 F-02 / F-21 检出后修正）；v1.23 = 第三轮审查处置级联：12 处读数刷新 + §7 固定刷新清单采纳；v1.24 = 第三轮收尾：C-9 排除清单 5 → 6 件（RAW 入册）；v1.25 = push 达成轮：J-2 转「按双仓口径满足」（远端重建 SHA-1 后首推 2d87ff3） |
-| [docs/IMPLEMENTATION_BATCH_PLAN.md](./docs/IMPLEMENTATION_BATCH_PLAN.md) | v1.2 | 总体任务批次规划（P-038：B0~B6 七批拆解 + 里程碑 M-0 ~ M-6 + 依赖图与准入协议；门禁数值真值源单点于 DESIGN §9.5；实施启动前置链 = 本规划 → P-014 解锁 → B0；v1.1 = 第三轮审查处置：B3 前置交叉引用 §4 → §3 修正；v1.2 = push 达成轮：§5 发布仓 push 行更新为已达成） |
+| [docs/M7_EVIDENCE_LOG.md](./docs/M7_EVIDENCE_LOG.md) | v1.28 | 证据账本（……v1.18 增样本 35 总纲支撑覆盖审计轮；v1.19 增样本 36 设计决策支撑待办登记轮；v1.20 增样本 37 D9 PIT 专项调研轮；v1.21 增样本 38 D10 证据综合层专项调研轮；v1.22 增样本 39 git 初始化与脱敏发布落地轮；v1.23 增样本 40 调研留白收敛待办登记轮；v1.24 增样本 41 P-037 假设区清剿与 DA-11 自证调研轮；v1.25 增样本 42 P-037 续轮（H3 转不可判定 / H7 值域取证）；v1.26 增样本 43 总体任务批次规划轮；v1.27 增样本 44 第三轮异基座审查处置轮；v1.28 增样本 45 P-014 解除登记轮） |
+| [docs/PROGRESS.md](./docs/PROGRESS.md) | v1.23 | 待办与任务状态（……v1.14 = P-034 合并调研轮结案：P-034 done，残余边界 5 → 4 条；v1.15 = 设计决策支撑待办登记轮：新增 P-035 / P-036，残余边界 4 → 6 条；v1.16 = P-035 调研轮结案：P-035 done、F2K-DIS-024 转 resolved，残余边界 6 → 5 条；v1.17 = P-036 调研轮结案：P-036 done、F2K-DIS-025 转 resolved，残余边界 5 → 4 条；v1.18 = git 化与脱敏发布轮：P-023 前置更新 + 发布纪律注记（ADR-0006）；v1.19 = P-037 待办登记轮：新增 P-037、三域表增调研留白收敛行；v1.20 = P-037 调研轮结案：P-037 done、调研留白收敛域闭合；v1.21 = P-038 批次规划轮：新增 P-038、三域表增实施批次规划行；v1.22 = 第三轮审查轮：新增 P-039、三域表增独立审查（第三轮）行、状态附注形态显式登记；v1.23 = P-014 解除轮：P-014 转 in-progress（B0 实施启动）） |
+| [docs/COMPLIANCE_TABLE.md](./docs/COMPLIANCE_TABLE.md) | v1.26 | 上游符合性判定表（……v1.13 = 支撑审计轮：DC5 / §5 同步；v1.14 = P-035/P-036 待办登记轮：§6.1 增 F2K-DIS-024/025，残余边界 6 条；v1.15 = P-035 调研轮级联：§3 A 类行 52 条、§6.1 移出 F2K-DIS-024，残余边界 5 条；v1.16 = P-036 调研轮级联：§3 A 类行 55 条、§6.1 移出 F2K-DIS-025，残余边界 4 条；v1.17 = git 化与脱敏发布轮：J-1 / J-2 口径更新、C-3 结案、新增 C-9、DC1 受管面 26；v1.18 = P-037 登记轮级联：DC5 / §5（含 ADR / scripts / progress 计数修正）；v1.19 = P-037 调研轮级联：DC5 / §3（A 类行 61 条 / 假设区行 2 条）；v1.20 = P-037 续轮级联：DC5 / §3（A 类行 62 条 / 外部 57 条）；v1.21 = P-038 批次规划轮级联：DC1 受管面 26 → 27、§5 样本表 43 行 / progress 38；v1.22 = 第三轮审查启动：DC1 受管面 29（任务书入册；原写 28 少计 1——M7 样本 39 起跨轮传播，第三轮审查 F-02 / F-21 检出后修正）；v1.23 = 第三轮审查处置级联：12 处读数刷新 + §7 固定刷新清单采纳；v1.24 = 第三轮收尾：C-9 排除清单 5 → 6 件（RAW 入册）；v1.25 = push 达成轮：J-2 转「按双仓口径满足」（远端重建 SHA-1 后首推 2d87ff3）；v1.26 = P-014 解除轮级联：DC1 受管面 32 / §4 决策 30 条 / §5 视图行与 M7 行读数修正 |
+| [docs/IMPLEMENTATION_BATCH_PLAN.md](./docs/IMPLEMENTATION_BATCH_PLAN.md) | v1.3 | 总体任务批次规划（P-038：B0~B6 七批拆解 + 里程碑 M-0 ~ M-6 + 依赖图与准入协议；门禁数值真值源单点于 DESIGN §9.5；实施启动前置链 = 本规划 → P-014 解锁 → B0；v1.1 = 第三轮审查处置：B3 前置交叉引用 §4 → §3 修正；v1.2 = push 达成轮：§5 发布仓 push 行更新为已达成；v1.3 = P-014 解除轮：§0 前置链闭合注记 + §5 衔接行更新） |
+| [docs/B0_DETAIL_DESIGN.md](./docs/B0_DETAIL_DESIGN.md) | v1.0 | B0 实施级细化设计（DEC-026 施工依据：目录清单 / 源注册表 schema / 规则集 / 四版本线 / manifest schema / 门禁骨架 / 三时间字段与 G1-PIT 四检查 / tests 与 CI / B0 门禁对账表——P-014 解除轮产出，ADR-0007） |
 | [docs/ASSERTION_EVIDENCE_FRAMEWORK.md](./docs/ASSERTION_EVIDENCE_FRAMEWORK.md) | v1.3 | 断言证据框架适配层（v1.2 增 A-E1 三要素口径；v1.3 = P-026/P-027 落地轮：§2.1–2.4 X 轴四节 + §3 Q 轴与 PROMPT 五维 + §3.1 材料处理轴） |
 | [docs/DECISION_RECORD_CONTRACT.md](./docs/DECISION_RECORD_CONTRACT.md) | v1.1 | 决策记录契约适配层 |
-| [docs/decisions/DECISION_REGISTRY.md](./docs/decisions/DECISION_REGISTRY.md) | v1.7 | 决策登记汇总（v1.6 增 F2K-DEC-028：总纲写法规范——索引式回写、控制内容膨胀；v1.7 增 F2K-DEC-029：git 化发布纪律） |
+| [docs/decisions/DECISION_REGISTRY.md](./docs/decisions/DECISION_REGISTRY.md) | v1.8 | 决策登记汇总（v1.6 增 F2K-DEC-028：总纲写法规范——索引式回写、控制内容膨胀；v1.7 增 F2K-DEC-029：git 化发布纪律；v1.8 增 F2K-DEC-030：解除交付边界进入 B0 实施启动） |
 | [docs/audit/INDEPENDENT_PASS_20261223_REPORT.md](./docs/audit/INDEPENDENT_PASS_20261223_REPORT.md) | v1.0 | 异基座独立审查报告（M7 样本 9） |
 | [docs/audit/INDEPENDENT_PASS_20261223_TASK.md](./docs/audit/INDEPENDENT_PASS_20261223_TASK.md) | v1.0 | 独立审查任务书 |
 | [docs/audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md](./docs/audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md) | v1.2 | P-018 上游裁决包（**已受理并裁定**；M7 样本 12 修正轮 / 样本 13 级联终验轮 / 样本 14 裁定落地轮） |
@@ -215,7 +218,7 @@ finance2kg/
   ],
   "declared": {
     "spec_feature_dirs": 1,
-    "adr_files": 7,
+    "adr_files": 8,
     "dev_logs": 4,
     "scripts": 4,
     "templates": 6,
@@ -230,7 +233,7 @@ finance2kg/
     {"label": "验收", "path": "spec/finance2kg-knowledge-engineering/CHECKLIST.md"}
   ],
   "facade_baseline": {
-    "docs/evidence.svg": {"as_of": "2026-12-28", "values": {"hits.samples": 44, "hits.form2_total": 129, "derived.view_layer_total": 29}}
+    "docs/evidence.svg": {"as_of": "2026-12-28", "values": {"hits.samples": 45, "hits.form2_total": 131, "derived.view_layer_total": 29}}
   },
   "suppress": [],
   "size_policy": {
