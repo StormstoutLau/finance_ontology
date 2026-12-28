@@ -821,6 +821,41 @@ def _reconcile_lists(spec: StatsSpec, truth: TruthSet, root: str,
                         "rs-list", CODE_WIKI_PATH, "P2",
                         f"「{label}」§9 版本 v{prose_ver} ≠ front-matter {fm.group(1)}",
                         gap=f"意图(§9 行声明) v{prose_ver} → 证据(front-matter) v{fm.group(1)} → 缺口 版本失配 {label}"))
+
+        # §9 全表行版本对账（2026-12-28，第四轮审计观察 2 采纳）：
+        # 凡链接列为 ](./path) 且版本列为纯 vX.Y 的表行，token 必须等于目标 front-matter
+        # version（"—" 与目录行自动跳过）。覆盖 doc_registry 注册面之外的全部索引行——
+        # 版本级联漏账三连发（第三轮 F-20 / F-21、样本 47）的机制治本，对该面零人工依赖。
+        for raw in s9.splitlines():
+            if not raw.startswith("|"):
+                continue
+            cells = [c.strip() for c in raw.split("|")]
+            if len(cells) < 3:
+                continue
+            vm9 = re.match(r"v(\d+(?:\.\d+)+)$", cells[2])
+            if not vm9:
+                continue
+            lm = re.search(r"\]\(\./([^)\s]+)\)", cells[1])
+            if not lm:
+                continue
+            rel9 = lm.group(1)
+            doc9 = _read(os.path.join(root, rel9))
+            if doc9 is None:
+                results.append(CheckResult(
+                    "rs-s9ver", CODE_WIKI_PATH, "P2",
+                    f"§9 行链接目标不可读：{rel9}"))
+                continue
+            fm9 = RE_FM_VERSION.search(doc9)
+            if fm9 is None:
+                results.append(CheckResult(
+                    "rs-s9ver", CODE_WIKI_PATH, "P2",
+                    f"§9 行带版本 token 但目标无 front-matter version：{rel9}"))
+                continue
+            if fm9.group(1) != vm9.group(1):
+                results.append(CheckResult(
+                    "rs-s9ver", CODE_WIKI_PATH, "P1",
+                    f"§9 索引行版本 v{vm9.group(1)} ≠ 目标 {rel9} front-matter {fm9.group(1)}",
+                    gap=f"意图(§9 行声明) v{vm9.group(1)} → 证据(front-matter) v{fm9.group(1)} → 缺口 版本失配 {rel9}"))
     return results
 
 

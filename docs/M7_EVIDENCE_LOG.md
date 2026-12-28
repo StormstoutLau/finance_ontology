@@ -4,7 +4,7 @@
 
 id: F2K-M7
 type: framework
-version: 1.30
+version: 1.31
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION]
@@ -68,13 +68,14 @@ upstream: null
 | 44 | 2026-12-28 | docs/audit/INDEPENDENT_PASS_20261228_TASK.md / _RAW.txt / _REPORT.md（新增三件套）+ docs/COMPLIANCE_TABLE.md（12 处）+ SPEC_PROCESS.md §5 + docs/PUBLISHING.md §3 + spec/finance2kg-knowledge-engineering/IMPLEMENTATION.md §0 / §2 + CHECKLIST.md §1 / §8 / §11 + docs/IMPLEMENTATION_BATCH_PLAN.md + docs/PROGRESS.md + CODE_WIKI.md + docs/M7_EVIDENCE_LOG.md + docs/evidence.svg + docs/audit/INDEPENDENT_PASS_20261228_BASELINE.sha256 + 全仓（受管 .md 全量） | E1 第三轮异基座独立审查执行与处置轮（P-039，用户指令 2026-12-28「启用 opencode cli 对本仓库进行详细的异构基座审查」）：审查会话 = opencode CLI 独立会话（opencode/deepseek-v4.1-flash-free，与第一轮 / 第二轮会话 A 同基座 ⇒ 跨轮可比），按任务书 A1–A14 逐项执行（四校验器只读复跑、受管面机械枚举、DC 契约逐项、批次规划门禁数值 vs DESIGN §9.5 逐字对账、git 化脱敏面 MAPPING / EXCLUDE / WHITELIST 逐条对账 + 投影内存模拟、跨节计数对账）；产出 22 条发现（1P1 + 21P2）+ 3 观察 + 2 无法判定；审查期间零写入（git 工作树对账 + 审查者自述 + 基线复算三面证明） | 23（1P1 + 22P2：审查会话 22 条发现全部作者侧逐条复核属实——其中 P1 一条 = 任务书 A12.3 自指（未白名单化模式字面量致投影模拟残留 1 行将阻断发布，样本 39 同型复发，同批抽象化修正）；P2 二十一条 = 判定表 11（DC1 受管面 28 vs 实 29 且溯源为样本 39 起少计 1 跨五轮传播 / DC2.1 附注形态未登记 / DC4 登记表滞后 / A 类行结论列滞留外部 30 vs 57 且 C-7 / C-8「尚未落地」旧文 / 假设区行 H3 状态滞后 / 统计行 61 vs 62 / 决策登记 24 vs 29 / §6 标题区间 C-6 vs C-9 / C-4 最高任务号滞后 / C-9 白名单登记表述失实 / J-2「发布仓 push 满足」失实 + §7.4 无 git 旧口径）+ CHECKLIST 2（§1.2 / §1.4 / A-8 三处假设区旧读数、A-9 与 §11 登记偏离 5 项 vs 9 项）+ CODE_WIKI 2（§9 DECISION_REGISTRY 行 v1.6 vs 实 v1.7、COMPLIANCE_TABLE 行注记受管面 28）+ IMPLEMENTATION 2（§0 诚实边界 15 条旧数、H-05 / H-06 / H-08 悬空引用与 H-07 写法）+ SPEC_PROCESS 1（§5 登记表四处缺口）+ PUBLISHING 1（§3 白名单缺第 4 串）+ PROGRESS 1（状态列附注形态与 L14 自述不符——R2 轮曾查该面未检出、本轮抓到）+ 批次规划 1（B3 前置「见 §4」交叉引用错位）；另有作者侧自检一条 P2 = 审查前基线生成时序缺陷（基线初版录得任务书级联前中间态哈希，与「审查前」时点声明不符——以审查时刻态重生成，零改写证明改由 git 工作树对账承载）；全部同批修正 + 3 观察处置（观察 1 采纳：IMPL 重复小节号 2.3 改 2.4；观察 3 采纳：判定表 §7 固定刷新清单九读数位点位；观察 2 暂不整改：RESEARCH C-4 措辞统一涉及四文档版本级联成本 vs 措辞增益，现文已含「未证实不引」语义）；2 无法判定如实登记（外部 URL 当前在线状态未重抓 / GitHub 远端实态未核对）；三校验器复跑 0 违规 | 23（版本号 ×1：CODE_WIKI §9 DECISION_REGISTRY 行——R-C 版本级联缺位跨轮同形（样本 39 同型：git 化轮 DEC-029 登记 v1.7 未级联索引行）；章节号 ×1：批次规划 B3 前置交叉引用错位；计数 ×13：判定表 DC1（R-B 少计跨轮传播）/ DC2.1 / A 类行结论列 / 统计行 / 决策登记 / §6 标题（R-A 样本 13 同型）/ C-4 / J-2 / CHECKLIST 三处与已知偏差 / CODE_WIKI 注记 / IMPL 诚实边界 / PROGRESS 附注形态——R-C 跨节计数对账欠账重灾区（样本 21 / 29 / 37 / 40 / 41 同源，判定表读数滞后簇连续三轮被独立审查检出）；映射闭合 ×8：任务书自指（样本 39 同型）/ DC4 登记表 / 假设区状态 / C-9 白名单 / J-2 旧口径 / PUBLISHING 白名单 / IMPL 悬空引用 / 基线时序——R-C 登记面滞后 + R-E 判据口径形态） | P-039 审查处置轮读数（22 条发现 + 基线时序 1 = 23 处形态 II 全部同批处置；第三轮与前两轮同基座跨轮可比——判定表读数滞后簇连续三轮复发 ⇒ 观察 3 固定刷新清单采纳为机制化应对；三校验器复跑 0 违规；关联当前最大任务号 P-039，P2-14 gap 归零）|
 | 45 | 2026-12-28 | adr/ADR-0007-unlock-implementation-and-b0-start.md（新增）+ docs/B0_DETAIL_DESIGN.md（新增）+ docs/PROGRESS.md + adr/ADR-0003-design-only-delivery-boundary.md + docs/decisions/DECISION_REGISTRY.md + docs/IMPLEMENTATION_BATCH_PLAN.md + docs/COMPLIANCE_TABLE.md + CODE_WIKI.md + docs/M7_EVIDENCE_LOG.md + docs/evidence.svg + 全仓（受管 .md 全量） | E1 P-014 解除登记轮（用户裁决 2026-12-28「解除 P-014 进入 B0 实施启动」）：ADR-0007 解除决策（十字段齐备：取代范围 = ADR-0003 交付形态条款、验收裁剪逻辑对未完成项延续、DEC-026 细化设计前置生效、门禁不降级）；ADR-0003 转 superseded（v1.2 + 修订注记）；DEC-030 决策登记（登记 29 → 30 条）；P-014 blocked → in-progress（任务行重写 + 三域表 + 执行顺序同批）；批次规划 §0 前置链闭合注记 + §5 衔接行更新；B0 实施级细化设计产出（docs/B0_DETAIL_DESIGN.md——DEC-026 施工依据：目录与文件清单 / 源注册表字段级 schema / 规则集结构 / 四版本线骨架 / manifest schema / 门禁骨架与 gatekeeper 三子命令 / 三时间字段与 G1-PIT 四检查实现位 / tests 与 CI / B0 门禁对账表四项逐项映射） | 2（2P2：判定表 §5 视图行 progress 38 滞后于 P-039 轮登记后的 39——P-039 轮引入、本轮解除登记自查检出并同批修正（ADR 7 为本轮 ADR-0007 新增同批改 8——repo_stats pattern 只覆盖 CODE_WIKI §6、不覆盖判定表散文面，样本 21 / 29 / 37 / 40 / 41 同源）；判定表 §5 M7 行「样本表 43 行 / 合计 106」连续两轮未随样本 44 / 45 与形态 II 129 / 131 级联——P-039 置轮与解除轮双漏账，本轮自查检出并同批修正为 45 行 / 131；修正不抹除发现——解除链其余登记面（ADR 十字段 / 受管面 30 → 32 / 决策登记 30 / CODE_WIKI 树与 §9 与 §10 / CHECKLIST 待办维持不追溯）自查全对；三校验器复跑 0 违规） | 2（计数 ×2：判定表 §5 视图行与 M7 行散文读数滞后——R-C 跨节计数欠账重灾区连续复发（样本 21 / 29 / 37 / 40 / 41 / 45），固定刷新清单（第三轮观察 3 采纳）已含 §5 视图行位，M7 行读数位本轮补入清单） | P-014 解除登记轮读数（B0 实施启动：细化设计先行产出（DEC-026）；受管面 30 → 32；三校验器 0 违规；关联当前最大任务号 P-039，P2-14 gap 归零）|
 | 46 | 2026-12-28 | knowledge_base/（新增实施产物目录：ontology/schema/records.json + registry/source_registry.schema.json + registry/source_registry.json + tests/test_schema.py）+ agent-cards/B0-T01.md（新增）+ .gitignore + CODE_WIKI.md + docs/COMPLIANCE_TABLE.md §5 + docs/M7_EVIDENCE_LOG.md + docs/evidence.svg + RPC 仓（inventory/projects.yaml 登记 + agent-runs 台账）+ 全仓 | E2 B0-T01 A 站子代理派发轮（P-014 B0 实施首件；RPC agent-cli.ps1 正式入口全链：route 预检 → workspace 建区 → task 派发——五连发逐次修正派发协议形态后通过：① Card 反斜杠路径被 bash 吞字符（改正斜杠重派）；② D7 任务契约门拒（accept 必须为 front-matter 非空列表——原写成正文节，补 accept + evidence_budget 两键）；③ 站上执行成功但 accept 自然语言判据被 bash 当命令逐条执行全拒（TASK_RC=9——修正为命令形态）；④ accept 命令含美元符键名被 bash 变量展开 + 深层路径假设与产物实际组织形态不符（KeyError）——改结构无关断言；⑤ 通过（TASK_RC=0、站上六条 accept 全过、36 秒））；产物主控侧独立终验全过（六类记录 × 三时间字段、valid_to 可空、两不变式、七字段 schema 三枚举正确、odcs_contract 显式可空、空注册表零数据）——终验断言转正为 knowledge_base/tests/test_schema.py（8 测试 PASS——B0 门禁 unittest discover 首件就位）；模型微调留痕（Chunk / EntityRecord 业务 type 改名 chunk_type / entity_type 规避判别子冲突、health.last_status 枚举 B3 复核——已在 schema description 注明） | 1（1P2：样本行初版声明「三校验器 0 违规」失实——收尾实跑 DC 报 4 处 P1（agent-cards 任务卡与 agent-out 证据卡带 RPC D7 任务契约 front-matter，被 DC1 受管面口径误吞——两契约面的形态冲突），且红态下仍发生 commit（命令链分号未阻断，提交纪律失误如实入账）；处置 = dc_validator EXCLUDE_DIRS 口径扩展（agent-cards / agent-out 同 spec/templates 先例排除——派发接口区非 DC1 受管制品）+ 复跑全绿 + 本行如实修正（修正不抹除声明失实事实）；产物本体（JSON / Python）不入 DC1 受管面；派发协议五连发的四次返工为子代理协作接口学习曲线（路径形态 / D7 契约键 / accept 命令化 / bash 变量展开），非制品缺陷，留痕本行叙述；判定表 §5 M7 行读数位与 CODE_WIKI 样本计数同批级联（固定刷新清单第三次执行）） | 1（计数 ×1：样本行自身「三校验器 0 违规」声明与实跑读数不符——R-B 声明 ≠ 机械读数（M7 载体自身，样本 6 / 20 / 41 同型），自检修正） | B0-T01 派发轮读数（A 站 opencode + 本站 halogen qwen3.8-flash-next、local-only 轨 L、不触碰 B-C pair；RPC 台账 ledger+=202612281208303820；E2 级实施期样本首件；三校验器 0 违规；关联当前最大任务号 P-039，P2-14 gap 归零）|
+| 47 | 2026-12-28 | agent-audit/report.md（新增，A 站子代理产出）+ agent-cards/AUDIT-T01.md（新增）+ CODE_WIKI.md + scripts/repo_stats.py（§9 版本对账机制新增）+ docs/COMPLIANCE_TABLE.md §5 + docs/M7_EVIDENCE_LOG.md + docs/evidence.svg + 全仓（受管 .md 全量） | E2 AUDIT-T01 第四轮独立审计轮（用户指令 2026-12-28「使用派发协议模板对本仓库执行一次全量审计」）：RPC agent-cli 正式通道派发——第四个审查基座形态（A 站站上 opencode + 本站 halogen Qwen3.8-Flash-Next，与前三轮主控 opencode / 双基座 / 主控同基座正交）；任务卡 14 项机械核验（受管面 / 五类计数 / M7 算术 / CHECKLIST 两表 / §9 版本行双向 / SVG / 判定表视图行 / DC5），一次派发通过（TASK_RC=0、432 秒——B0-T01 沉淀的派发协议模板生效，零返工）；审计产出 13 PASS / 1 FAIL + 观察 3 条 | 2（2P2：其一 = CODE_WIKI §9 判定表行版本级联漏账——B0-T01 派发轮与收尾修正轮两轮未级联且派发轮级联值本身写错（v1.26 应为 v1.27）——R-C 版本级联缺位三连发（样本 39 F-20 / 样本 44 F-20 同型 / 本轮），根因 = §9 版本列不在任何门禁监控面（repo_stats doc_registry 对账仅覆盖 spec 四文档）；主控复核属实；处置 = 失配修正（v1.28 + 两轮注记补级联）+ 观察 2 采纳机制治本——repo_stats 新增 §9 全表行版本对账（rs-s9ver：凡带 vX.Y 版本 token 的 §9 行逐行对 front-matter 机械比对，首跑即抓到本失配——真实失配样本验证机制有效性）；其二 = 处置轮自引入——本行修正为 v1.28 时判定表同批 bump v1.29 未同步 §9 行（同轮级联时序漏账，rs-s9ver 对账**同轮拦截**——R-B「声明 = 机械重数」机制自检生效（样本 20 / 32 / 41 同型先例：自引入同轮检出），当场修正为终态 v1.29 并留痕；观察 1（裸 grep 与 M4 权威正则的 A 计数口径差提示）与观察 3（视图层载体判定链记录）不整改、由审计报告留痕；三校验器复跑 0 违规） | 2（版本号 ×2：其一 = CODE_WIKI §9 索引行级联漏账（R-C 版本级联缺位三连发同型，样本 39 / 44 同源），本轮检出后机制治本（rs-s9ver 对账入 repo_stats 门禁，该面自此零人工依赖）；其二 = 处置轮自引入的同行二次失配——机制同轮拦截实证 | AUDIT-T01 审计轮读数（第四轮独立审计：A 站子代理新基座形态 13 PASS / 1 FAIL 全部处置；13 项全绿面 = 第三轮整改与固定刷新清单的成效验证；RPC 台账 ledger+=202612281309253351；三校验器 0 违规；关联当前最大任务号 P-039，P2-14 gap 归零）|
 
 
 ## 2. 形态 II 复发分桶（载体 × 字段类型）
 
 | 载体 \ 字段类型 | 版本号 | 章节号 | 数值常量 | 行号 | 计数 | 转述引文 | 映射闭合 | 小计 |
 |---|---|---|---|---|---|---|---|---|
-| CODE_WIKI 视图层 | 2 | 0 | 0 | 0 | 14 | 0 | 3 | 19 |
+| CODE_WIKI 视图层 | 4 | 0 | 0 | 0 | 14 | 0 | 3 | 21 |
 | README 视图层 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | adr/README | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | SPEC_PROCESS | 0 | 0 | 0 | 0 | 0 | 1 | 7 | 8 |
@@ -101,9 +102,9 @@ upstream: null
 | 批次规划 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | 第三轮任务书 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | 第三轮基线 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| 合计 | 5 | 3 | 1 | 0 | 71 | 11 | 41 | 132 |
+| 合计 | 7 | 3 | 1 | 0 | 71 | 11 | 41 | 134 |
 
-> **本轮计数口径（样本 18 起）**：形态 II 复发按**站点**计——每一处「元断言失配站点」计 1 处；同一载体同一字段类型内的不同站点逐条计。跨仓链接档位前缀缺失一类按**载体**归并为每载体 1 处（11 处链接 ⇒ 5 个载体，其中判定表 1 处并入该表 §2 DC3 行的计数项）。合计 106 = 基线 0 + 样本列和 106（样本 1–17 合计 51 + 样本 18 的 23 + 样本 19 的 0 + 样本 20 的 1 + 样本 21 的 2 + 样本 22 的 0 + 样本 23 的 0 + 样本 24 的 1 + 样本 25 的 2 + 样本 26 的 4 + 样本 27 的 0 + 样本 28 的 0 + 样本 29 的 5 + 样本 30 的 0 + 样本 31 的 1 + 样本 32 的 5 + 样本 33 的 0 + 样本 34 的 1 + 样本 35 的 3 + 样本 36 的 0 + 样本 37 的 1 + 样本 38 的 0 + 样本 39 的 1 + 样本 40 的 1 + 样本 41 的 4 + 样本 42 的 0 + 样本 43 的 0 + 样本 44 的 23 + 样本 45 的 2 + 样本 46 的 1）。
+> **本轮计数口径（样本 18 起）**：形态 II 复发按**站点**计——每一处「元断言失配站点」计 1 处；同一载体同一字段类型内的不同站点逐条计。跨仓链接档位前缀缺失一类按**载体**归并为每载体 1 处（11 处链接 ⇒ 5 个载体，其中判定表 1 处并入该表 §2 DC3 行的计数项）。合计 106 = 基线 0 + 样本列和 106（样本 1–17 合计 51 + 样本 18 的 23 + 样本 19 的 0 + 样本 20 的 1 + 样本 21 的 2 + 样本 22 的 0 + 样本 23 的 0 + 样本 24 的 1 + 样本 25 的 2 + 样本 26 的 4 + 样本 27 的 0 + 样本 28 的 0 + 样本 29 的 5 + 样本 30 的 0 + 样本 31 的 1 + 样本 32 的 5 + 样本 33 的 0 + 样本 34 的 1 + 样本 35 的 3 + 样本 36 的 0 + 样本 37 的 1 + 样本 38 的 0 + 样本 39 的 1 + 样本 40 的 1 + 样本 41 的 4 + 样本 42 的 0 + 样本 43 的 0 + 样本 44 的 23 + 样本 45 的 2 + 样本 46 的 1 + 样本 47 的 2）。
 
 ## 3. 复发规律锚点
 
@@ -129,9 +130,9 @@ upstream: null
 
 ```hits
 {
-  "samples": 46,
+  "samples": 47,
   "form2_by_field": {
-    "version": 5,
+    "version": 7,
     "section": 3,
     "constant": 1,
     "line": 0,
@@ -139,12 +140,12 @@ upstream: null
     "quote": 11,
     "mapping": 41
   },
-  "form2_total": 132,
+  "form2_total": 134,
   "form2_pre_ledger": 0,
-  "form2_from_samples": 132,
+  "form2_from_samples": 134,
   "findings": {
     "p1": 18,
-    "p2": 149,
+    "p2": 151,
     "p3": 37,
     "unlabeled": 0,
     "cells_nonstandard": 0
