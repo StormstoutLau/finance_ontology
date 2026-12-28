@@ -1,0 +1,56 @@
+{
+  "version": "0.1.0",
+  "gates": [
+    {
+      "gate_id": "G0",
+      "title": "注册门禁",
+      "criterion_ref": "DESIGN §8.7 G0 行",
+      "params": {},
+      "phase": "B0"
+    },
+    {
+      "gate_id": "G1",
+      "title": "数据门禁",
+      "criterion_ref": "DESIGN §8.7 G1 行",
+      "params": {},
+      "phase": "B0"
+    },
+    {
+      "gate_id": "G1-PIT",
+      "title": "时点门禁",
+      "criterion_ref": "DESIGN §8.7 G1-PIT 行",
+      "params": {
+        "pit_sample": null
+      },
+      "phase": "B0"
+    },
+    {
+      "gate_id": "G2",
+      "title": "结构门禁",
+      "criterion_ref": "DESIGN §8.7 G2 行",
+      "params": {},
+      "phase": "B0"
+    },
+    {
+      "gate_id": "G3",
+      "title": "语义门禁",
+      "criterion_ref": "DESIGN §8.7 G3 行",
+      "params": {},
+      "phase": "B2"
+    },
+    {
+      "gate_id": "G4",
+      "title": "验证门禁",
+      "criterion_ref": "DESIGN §8.7 G4 行",
+      "params": {},
+      "phase": "B4"
+    },
+    {
+      "gate_id": "G5",
+      "title": "发布门禁",
+      "criterion_ref": "DESIGN §8.7 G5 行",
+      "params": {},
+      "phase": "B6"
+    }
+  ]
+}

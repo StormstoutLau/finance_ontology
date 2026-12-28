@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "release_version": { "type": "string" },
+    "ontology_version": { "type": "string" },
+    "contents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string" }
+        },
+        "required": ["path", "sha256"]
+      }
+    },
+    "pipeline": {
+      "type": ["object", "null"],
+      "properties": {
+        "model_fingerprint": { "type": "string" },
+        "seed": {},
+        "prompt_hash": { "type": "string" },
+        "input_snapshot_id": { "type": "string" }
+      },
+      "required": ["model_fingerprint", "seed", "prompt_hash", "input_snapshot_id"]
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "passed": { "type": "boolean" },
+          "reading": {}
+        },
+        "required": ["passed", "reading"]
+      }
+    },
+    "created_at": { "type": "string" },
+    "tool_versions": { "type": "object" }
+  },
+  "required": [
+    "release_version",
+    "ontology_version",
+    "contents",
+    "pipeline",
+    "gates",
+    "created_at",
+    "tool_versions"
+  ]
+}

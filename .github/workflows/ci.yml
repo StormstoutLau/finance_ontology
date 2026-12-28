@@ -1,0 +1,49 @@
+name: CI
+
+# B0 发布仓为 CI 唯一运行面（IMPL V1.1-14 / ADR-0006）：不调用真值仓三校验器，
+# 对账锚在真值仓。四步全部纯标准库，无 pip install。
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  b0-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 1. Linter (py_compile)
+        run: |
+          python -m py_compile knowledge_base/quality/gatekeeper.py
+          for f in knowledge_base/tests/*.py; do
+            python -m py_compile "$f"
+          done
+
+      - name: 2. Schema validation (json.tool)
+        run: |
+          for f in \
+            knowledge_base/ontology/schema/records.json \
+            knowledge_base/registry/source_registry.json \
+            knowledge_base/registry/source_registry.schema.json \
+            knowledge_base/rules/vocab.json \
+            knowledge_base/rules/quotas.json \
+            knowledge_base/rules/disambiguation.json \
+            knowledge_base/versioning/lines.json \
+            knowledge_base/quality/gates.json \
+            knowledge_base/manifest.schema.json \
+            knowledge_base/versioning/releases/0.1.0-empty/manifest.json; do
+            python -m json.tool "$f" > /dev/null
+          done
+
+      - name: 3. Unit tests
+        run: python -m unittest discover knowledge_base/tests
+
+      - name: 4. Gate skeleton run + manifest verify
+        run: |
+          python knowledge_base/quality/gatekeeper.py run
+          python knowledge_base/quality/gatekeeper.py verify-manifest knowledge_base/versioning/releases/0.1.0-empty

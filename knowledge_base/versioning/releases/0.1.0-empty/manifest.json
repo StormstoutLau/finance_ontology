@@ -1,0 +1,125 @@
+{
+  "release_version": "0.1.0-empty",
+  "ontology_version": "0.1.0",
+  "contents": [
+    {
+      "path": "ontology/schema/records.json",
+      "sha256": "0e2da35f245fb441858cc5c2b273912bf9236423b551da7c3063d4a2cffd203d"
+    },
+    {
+      "path": "registry/source_registry.json",
+      "sha256": "593bd5c408ba559fbd69253c1c9ae0a9f28fb4f39d9e6c1153aefabd105fca09"
+    },
+    {
+      "path": "registry/source_registry.schema.json",
+      "sha256": "ba076ba60bc5cd95a2ff03c463954e1c831d5db0243b29d2f42a31374d20596c"
+    },
+    {
+      "path": "rules/vocab.json",
+      "sha256": "40043d5c25d081f47cbfa25cfb47e4e090e18c50577e98ac43fcb5db7b6cc0a2"
+    },
+    {
+      "path": "rules/quotas.json",
+      "sha256": "acd3a52b545d23f89b7869b76e92b742bf957cdb3f27233088d170e94e0b7bba"
+    },
+    {
+      "path": "rules/disambiguation.json",
+      "sha256": "5f953ea878c4187feafee9de1ce04444bea4d260e51c900b08a5db6956f42a8e"
+    },
+    {
+      "path": "quality/gates.json",
+      "sha256": "b361b3b263c7c48c05a5aeaaf133bc0c56db25ddfc254bdcbc6a862ed5cfcfb3"
+    },
+    {
+      "path": "versioning/lines.json",
+      "sha256": "e64cfa703aedbd7a7ad656f1870b2ae2ff3912aaa1d124c22dbe4d7633a2acdc"
+    },
+    {
+      "path": "manifest.schema.json",
+      "sha256": "4a70648a9d3d2b091ec5a1dad4d213ed9ae9cdfa7ce7515ce68ae4a9388c9024"
+    }
+  ],
+  "pipeline": null,
+  "gates": {
+    "G0": {
+      "passed": true,
+      "reading": {
+        "status": "empty-data pass",
+        "phase": "B0"
+      }
+    },
+    "G1": {
+      "passed": true,
+      "reading": {
+        "status": "empty-data pass",
+        "phase": "B0"
+      }
+    },
+    "G1-PIT": {
+      "passed": true,
+      "reading": {
+        "checks": [
+          {
+            "check": "as_of",
+            "verdict": "PASS",
+            "code": "no_query_surface",
+            "blocking": false
+          },
+          {
+            "check": "vintage",
+            "verdict": "PASS",
+            "code": "no_query_surface",
+            "blocking": false
+          },
+          {
+            "check": "implicit_latest",
+            "verdict": "PASS",
+            "code": "no_query_surface",
+            "blocking": false
+          },
+          {
+            "check": "pit_sample",
+            "verdict": "PASS",
+            "code": "pit_sample_empty",
+            "blocking": false
+          }
+        ],
+        "blocking": 0,
+        "fix": 0
+      }
+    },
+    "G2": {
+      "passed": true,
+      "reading": {
+        "status": "empty-data pass",
+        "phase": "B0"
+      }
+    },
+    "G3": {
+      "passed": true,
+      "reading": {
+        "status": "empty-data pass",
+        "phase": "B2"
+      }
+    },
+    "G4": {
+      "passed": true,
+      "reading": {
+        "status": "empty-data pass",
+        "phase": "B4"
+      }
+    },
+    "G5": {
+      "passed": true,
+      "reading": {
+        "status": "empty-data pass",
+        "phase": "B6"
+      }
+    }
+  },
+  "created_at": "2026-12-28T23:39:18+08:00",
+  "tool_versions": {
+    "python": "Python 3.12.3",
+    "gatekeeper": "0.1.0"
+  }
+}
