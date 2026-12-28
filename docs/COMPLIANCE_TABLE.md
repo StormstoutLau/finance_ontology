@@ -4,7 +4,7 @@
 
 id: F2K-COMPLIANCE-TABLE
 type: framework
-version: 1.24
+version: 1.25
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION, F2K-DECISION-RECORD]
@@ -42,7 +42,7 @@ upstream: null
 | 判据 | 读数 | 结论 |
 |------|------|------|
 | J-1 指针存在**且已入库** | 本仓**不复制**上游文档正文，只以适配层 + front-matter `upstream` 字段声明指针；2026-12-26 本仓 git 化（main，[ADR-0006](../adr/ADR-0006-git-initialization-and-sanitized-publishing.md)）后指针文件**均已入库**（初始快照 commit e679eba）——git 化前的等价读数面见 [裁决包 §5.1](./audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md)**（指针枚举 + 落盘 `Test-Path` + SHA-256 基线行） | **已满足（入库面于 2026-12-26 git 化后成立，ADR-0006）**——指针存在性由 DC1 `upstream` 字段 + RESEARCH 附录 A 的档 2 标注承载；差异登记 C-2；上游 `CONSUMERS` 登记本仓后即可与本仓等价读数逐项对照（预审发现 PR-1，**未关闭**；上游 ADR-0012 §4.3 已**受理**该登记请求并转 Layer-1 待办，本批不实施） |
-| J-2 提交**已推送** | 2026-12-26 用户裁决落地（ADR-0006）：真值仓 git 化（main，初始快照 commit e679eba）；**推送面 = 脱敏发布仓**（C-9 双仓口径：sanitizer 机械投影 → github.com/StormstoutLau/finance_ontology，真值仓自身永不外推） | **真值仓 commit 已达（main 逐轮 commit）；发布仓 push 暂缓**（远端仓库哈希格式问题待用户处理，发布仓 commit / push 为用户侧手动动作——第三轮审查 F-14 检出后如实登记）；C-3 已裁决并执行、C-9 登记发布仓为唯一 GitHub 出口（git 化前的等价读数面仍留痕裁决包 §5.1） |
+| J-2 提交**已推送** | 2026-12-26 用户裁决落地（ADR-0006）：真值仓 git 化（main，初始快照 commit e679eba）；**推送面 = 脱敏发布仓**（C-9 双仓口径：sanitizer 机械投影 → github.com/StormstoutLau/finance_ontology，真值仓自身永不外推） | **按双仓口径满足**——真值仓 commit（main 逐轮）+ 发布仓 push（2026-12-28 远端重建 SHA-1 格式后首推达成：2d87ff3，force 覆盖建仓占位；远端 SHA-256 问题经用户删仓重建解决）；C-3 已裁决并执行、C-9 登记发布仓为唯一 GitHub 出口（git 化前的等价读数面仍留痕裁决包 §5.1） |
 | J-3 版本行一致性 | 本仓钉住值 vs 上游 front-matter：SPEC-PROCESS 1.8.2 / doc-contract 2.1 / FWK-ASSERTION 1.5.0 / FWK-DECISION-RECORD 1.2 —— **四项全一致** | **一致**（2026-12-24 实读，无差异；ADR-0006 v1.13 与 ADR-0012 v1.1 同步钉住） |
 | J-4 回流频度 | 本仓回流周期 = 季度（[PROGRESS](./PROGRESS.md) P-015）；建仓以来回流 **0 次**，观测窗**未满**；本仓是**源侧**（非落地侧），J-4 无对应面——等价读数面见 [裁决包 §5.1](./audit/P018_UPSTREAM_ADJUDICATION_PACKAGE.md)，本仓**不主张满足 J-4** | **未满窗不判负**——不判定通道失效 |
 
