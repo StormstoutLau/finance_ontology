@@ -4,7 +4,7 @@
 
 id: F2K-SPEC-PROCESS
 type: process-spec
-version: 1.5
+version: 1.6
 status: active
 date: 2026-12-25
 depends: [F2K-ASSERTION, F2K-DECISION-RECORD]
@@ -31,10 +31,10 @@ upstream: %SPEC_WORKFLOW_ROOT%\SPEC_PROCESS.md
 | 6 | 实施 Review（门禁） | IMPLEMENTATION §10 + §11 外部复用证据（DC6 五节） | — |
 | 7 | 验收 | [CHECKLIST.md](./spec/finance2kg-knowledge-engineering/CHECKLIST.md) §1–§9 | — |
 | 8 | 验收 Review（门禁） | CHECKLIST §10 验收统计 | — |
-| 9 | 实现（编码） | **不适用（当前态，条件性裁剪）** | 对当前总纲相关的调研批次任务不适用——无可运行交付物（[ADR-0003](./adr/ADR-0003-design-only-delivery-boundary.md)）；总纲定版之后按总纲路线图执行细化实施时**适用**（前置见 [P-014](./docs/PROGRESS.md) / DEC-026） |
-| 10 | 实现审计 | CHECKLIST §10 ADD 审计档 | 审计对象 = 制品而非代码 |
+| 9 | 实现（编码） | **适用（2026-12-28 起实施态）**——B0 批落地：knowledge_base/ 数据面骨架 + quality/ 门禁面（gatekeeper 三子命令 + G1-PIT）+ tests/ 64 用例 + release 0.1.0-empty（M-0 达成，P-014 done） | 旧裁剪已解除（用户裁决 2026-12-28，[ADR-0007](./adr/ADR-0007-unlock-implementation-and-b0-start.md) 取代 [ADR-0003](./adr/ADR-0003-design-only-delivery-boundary.md) 交付形态条款）+ DEC-026 细化设计前置（施工依据 = [B0_DETAIL_DESIGN](./docs/B0_DETAIL_DESIGN.md)，不得按 DESIGN 正文直接施工） |
+| 10 | 实现审计 | CHECKLIST §10 ADD 审计档 + B0 实施面审计 | 审计对象自 2026-12-28 起回到**代码与制品双面**（Step 9 适用态同步）：B0 期已运行面 = 主控独立终验（sha256 逐字节对账）+ 64 unittest + verify-manifest + CI 四步（发布仓 GitHub Actions 首跑 success）；此前为「制品与门禁读数」单面 |
 
-> **裁剪纪律**：Step 9 不适用是**显式登记的条件性裁剪**，不是遗漏——不适用域 = 当前「仅设计文档」交付边界下的总纲调研批次任务；总纲定版之后按总纲路线图执行细化实施时转为**适用**（前置 = 用户解除边界 + 实施级细化设计先行，见 [P-014](./docs/PROGRESS.md) / [DEC-026](./docs/decisions/DECISION_REGISTRY.md)）。Step 10 的审计对象当前因此从"代码"改为"制品与门禁读数"；Step 9 转入适用态后同步回到代码审计。
+> **裁剪纪律**：Step 9 的「不适用」曾是**显式登记的条件性裁剪**（仅设计文档交付边界期，2026-12-24 至 2026-12-27），不是遗漏；**该裁剪已于 2026-12-28 随用户裁决（ADR-0007）解除**——前置 = 用户解除边界 + 实施级细化设计先行（[P-014](./docs/PROGRESS.md) done / [DEC-026](./docs/decisions/DECISION_REGISTRY.md)）全部满足，Step 9 转入**适用态**（B0 批四件落位、退出门禁四项全过、M-0 达成）；Step 10 的审计对象同步从「制品与门禁读数」回到**代码与制品双面**。本注记与十步表 Step 9/10 行、尾部三原则区为同批绑定面（M7 样本 52 修正——此前 P-014 解除轮与 B0 收官轮两轮未同步本面，用户合规问询检出）。
 
 ## 1. 目录结构（本仓形态）
 
@@ -192,6 +192,6 @@ python scripts\repo_stats.py
 
 - 本仓**零写入** `%SPEC_WORKFLOW_ROOT%` 与 `%SPEC_RUNNER_ROOT%`。
 - 上游 `%SPEC_RUNNER_ROOT%` 已 FREEZE（只读存档），新接入走 `%SPEC_WORKFLOW_ROOT%\tools\spec_runner\`（≥ 1.11.1，含 step-gate / verify-anchor）。
-- 本仓 `Step 9` 不适用（**当前态，条件性裁剪**——见 §0：对当前总纲调研批次任务不适用；总纲定版后按总纲路线图执行细化实施时适用，前置见 [P-014](./docs/PROGRESS.md)）。
-- 本仓已完成**一轮异基座独立审查**（2026-12-23；opencode CLI 独立会话，模型 `opencode/deepseek-v4.1-flash-free`，与生成端异基座；审查前后全仓 SHA-256 比对 diff = 0，零改写）。发现 **17 条（2P1 + 15P2）** 与 5 条 P3 观察，已逐条裁决处置，见 [M7 证据账本](./docs/M7_EVIDENCE_LOG.md) 样本 9 与 [审查报告](./docs/audit/INDEPENDENT_PASS_20261223_REPORT.md)。
+- 本仓 `Step 9` **已转入适用态**（2026-12-28 用户裁决 ADR-0007 解除旧裁剪；B0 批四件落位、退出门禁四项全过、M-0 达成、P-014 done——见 §0 十步表与裁剪纪律注；旧「条件性裁剪」文本已于 M7 样本 52 修正轮同步更新）。
+- 本仓已完成**四轮独立审查**（三形态：① 2026-12-23 opencode CLI 独立会话 `opencode/deepseek-v4.1-flash-free`，发现 17 条（2P1 + 15P2）+ 5 P3 观察（样本 9）；② 2026-12-24 双基座交叉（同基座会话 + 独立基座 `openrouter/z-ai/glm-5`，互不可见），22 条 P2 + 6 P3 观察（样本 18）；③ 2026-12-28 第三轮同基座跨轮可比审查，22 条发现全处置（样本 44）；④ 2026-12-28 A 站子代理机械审计 AUDIT-T01——RPC agent-cli 正式派发通道第四基座形态，13 PASS / 1 FAIL（样本 47））。各轮审查前后零改写（SHA-256 比对 / git 工作树对账），逐条裁决处置见 [M7 证据账本](./docs/M7_EVIDENCE_LOG.md)；多形态周期化已挂 P-029（季度回流固定动作，P-015 窗口）。
 - 本仓断言的外部证据等级**整体偏低**：多数外部锚点仅达摘要级，已按 [RESEARCH](./spec/finance2kg-knowledge-engineering/RESEARCH.md) §0 与附录 C 降级处理。

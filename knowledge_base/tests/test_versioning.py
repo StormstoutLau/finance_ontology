@@ -133,14 +133,19 @@ class TestReleaseManifest(unittest.TestCase):
         self.assertEqual(len(recorded), 64)
         self.assertEqual(recorded, recorded.lower())
 
-    def test_snapshot_files_match_source(self):
-        """九件快照与 knowledge_base/ 原位文件逐件哈希一致（防快照漂移）。"""
+    def test_snapshot_files_match_manifest(self):
+        """九件快照与 manifest contents 声明的哈希逐件一致（快照 = 发布时刻冻结态）。
+
+        快照不对照 knowledge_base/ 原位活文件：原位随后续批次演进（首发后即发生——
+        lines.json history 追加微调留痕），release 目录是不可变发布快照，其一致性锚
+        是 manifest 声明（B0-T04 用例初版误以原位为锚，M7 样本 52 修正）。
+        """
+        by_path = {c["path"]: c["sha256"] for c in self.manifest["contents"]}
+        self.assertEqual(set(by_path), set(SNAPSHOT_PATHS))
         for rel in SNAPSHOT_PATHS:
-            src = KB / rel
             snap = RELEASE / rel
-            self.assertTrue(src.is_file(), str(src))
             self.assertTrue(snap.is_file(), str(snap))
-            self.assertEqual(gk.sha256_file(src), gk.sha256_file(snap), rel)
+            self.assertEqual(gk.sha256_file(snap), by_path[rel], rel)
 
 
 if __name__ == "__main__":

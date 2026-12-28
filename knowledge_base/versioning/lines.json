@@ -2,7 +2,9 @@
   "ontology_version": {
     "current": "0.1.0",
     "history": [
-      { "value": "0.1.0", "ts": "2026-12-28", "reason": "B0 初始骨架（ontology schema 骨架即 0.x 线）" }
+      { "value": "0.1.0", "ts": "2026-12-28", "reason": "B0 初始骨架（ontology schema 骨架即 0.x 线）" },
+      { "value": "0.1.0", "ts": "2026-12-28", "reason": "B0 施工微调留痕（B0-T01）：Chunk / EntityRecord 判别子业务字段改名 chunk_type / entity_type 规避判别键冲突——records schema description 注明，版本不 bump" },
+      { "value": "0.1.0", "ts": "2026-12-28", "reason": "B0 施工微调留痕（B0-T02）：manifest schema pipeline 用同级 type 数组 + required 替代 oneOf——语义等价，交付说明留痕，版本不 bump" }
     ]
   },
   "snapshot_id": { "current": null, "history": [] },

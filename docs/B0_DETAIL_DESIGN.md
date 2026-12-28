@@ -1,7 +1,7 @@
 ---
 id: F2K-B0-DETAIL
 type: design
-version: 1.0
+version: 1.1
 status: verified
 date: 2026-12-28
 depends: [F2K-BATCH-PLAN, F2K-ADR-0007]
@@ -138,3 +138,5 @@ B0 验收：`test_time_fields.py` + `test_gates.py` 用例全部通过（**as_of
 ---
 
 > **诚实边界**：本设计覆盖 B0 批；B1+ 各批施工前须按同纪律产出各批细化设计（DEC-026 逐批适用）。schema 字段在 B0 施工中允许微调，微调须留痕于 `lines.json` 的 ontology_version history 并同步本设计版本；判据语义以总纲为唯一真值源（本文档任何与 DESIGN 冲突处以 DESIGN 为准）。%PAPER_ROOT% 等源的 `odcs_contract` 逐源补齐属 B3 批（本设计 §2 显式声明占位合法性）。
+>
+> **v1.1 修订注记（2026-12-29，M7 样本 52）**：补记 B0 施工期两次 schema 微调（B0-T01：Chunk / EntityRecord 判别子改名 chunk_type / entity_type；B0-T02：manifest pipeline 以同级 type 数组 + required 替代 oneOf——语义等价）——两处微调的事实留痕先前仅在任务卡交付说明与 M7 样本行，未按上款约定同步本设计版本与 lines.json history，本轮一并补齐（诚实边界条款的字面执行缺口，合规问询检出）。另注：十步表 Step 9 旧裁剪文本「G0–G7」系笔误，门禁登记以 DESIGN §8.7 实际七道（G0–G5 + G1-PIT）为准（B0-T03 施工时已按总纲落地，此处留痕不回改）。
