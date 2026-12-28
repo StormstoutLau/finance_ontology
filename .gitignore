@@ -8,3 +8,6 @@ _ev_*
 _v_*.txt
 _*.tmp
 agent-out/
+
+# gatekeeper 运行时报告（run 每次覆写；report 子命令的读取面，不进版本库）
+knowledge_base/quality/gate_report.json
