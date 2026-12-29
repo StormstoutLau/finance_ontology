@@ -4,7 +4,7 @@
 
 id: F2K-BATCH-PLAN
 type: framework
-version: 1.3
+version: 1.4
 status: active
 date: 2026-12-28
 depends: [F2K-ADR-0003, F2K-SPEC-PROCESS]
@@ -15,6 +15,15 @@ upstream: null
 > **定位**：总纲（[DESIGN §9.5](../spec/finance2kg-knowledge-engineering/DESIGN.md) P0~P5 实施路线）向实施批次的具体化——**设计层产物**（P-038，用户指令 2026-12-28），不触碰 [ADR-0003](../adr/ADR-0003-design-only-delivery-boundary.md)「仅设计文档」边界。
 > **索引式写法**（DEC-028）：批次任务面引用 IMPLEMENTATION 各节，量化门禁的**真值源 = DESIGN §9.5**——本文档数值如有漂移以 DESIGN 为准，属跨节对账失配（入 M7 账本）。
 > **实施启动前置链**：本规划完成（P-038）→ 用户解除交付边界（P-014 解锁——**2026-12-28 已闭合**，ADR-0007）→ SPEC_PROCESS Step 9 转适用（细化设计先行 = [B0_DETAIL_DESIGN](./B0_DETAIL_DESIGN.md)）→ B0 启动（**已开工**）。**排期以门禁达标为准，不以周数为准；未达标则延期，不降低阈值**（承 DESIGN §9.5）。
+
+---
+
+## 0. 批进度登记（追加式，逐批一行）
+
+| 批 | 状态 | 结案读数 |
+|----|------|---------|
+| B0 | **done**（2026-12-28 收官轮，M7 样本 51） | 四件任务（B0-T01 至 T04）全落位；退出门禁四项主控全过（verify-manifest 9 件零失配 / run 空数据全过 / 64 测试 / manifest 与 checksum 校验）；**M-0 达成**（release 0.1.0-empty 首发）；P-014 转 done；CI 首跑 GitHub Actions success |
+| B1 | **in-progress**（2026-12-29 启动，样本 53 起） | 细化设计 v1.1 产出（两项用户裁决入档：PostgreSQL 17 + pgvector 栈 / E3 任务卡小批量）；B1-T01 done（L1 九表 DDL + S1-001 首源登记，样本 54）；B1-T02 done（E1 转换质检层五件 + P-040 登记，样本 55/56）；B1-T03 done（E2 角色化 + E3 契约与三硬规则校验器，样本 57）；**待办**：B1-T0 环境准备（PG17 未装——零重复安装风险已扫描、待装三项）、E3 模型调用小批量实测、G1 门禁真实运行、小样本 gold set v1 + H7 首测（M-1 前半） |
 
 ---
 

@@ -1,0 +1,86 @@
+{
+  "contract_version": "paper_structured/v2",
+  "top_level_keys": [
+    "doc_id",
+    "extraction_version",
+    "methods",
+    "theorems",
+    "models",
+    "datasets",
+    "empirical_findings",
+    "claims",
+    "metric_specs",
+    "factors",
+    "assets_mentioned",
+    "tags"
+  ],
+  "sections": {
+    "methods": {
+      "required_fields": ["name", "canonical_id", "family"],
+      "nullable_fields": ["formal_definition", "assumptions"]
+    },
+    "theorems": {
+      "required_fields": ["name", "locator"],
+      "nullable_fields": ["statement_latex", "assumptions"]
+    },
+    "models": {
+      "required_fields": ["name", "relation_to", "target"],
+      "nullable_fields": []
+    },
+    "datasets": {
+      "required_fields": ["name"],
+      "nullable_fields": ["coverage", "frequency"]
+    },
+    "empirical_findings": {
+      "required_fields": ["description", "locator"],
+      "nullable_fields": ["effect_size", "significance", "sample"]
+    },
+    "claims": {
+      "required_fields": ["statement", "claim_type", "subject", "predicate", "evidence_locator"],
+      "nullable_fields": ["object", "scope", "confidence"]
+    },
+    "metric_specs": {
+      "required_fields": ["name", "formula", "locator"],
+      "nullable_fields": ["window", "frequency", "adjustment"]
+    },
+    "factors": {
+      "required_fields": ["name", "family"],
+      "nullable_fields": ["definition_ref", "universe", "rebalance_freq"]
+    },
+    "assets_mentioned": {
+      "required_fields": ["raw", "resolved_id", "confidence"],
+      "nullable_fields": []
+    },
+    "tags": {
+      "required_fields": ["topic_path", "evidence_grade"],
+      "nullable_fields": ["asset_class", "locale", "lang"]
+    }
+  },
+  "hard_rules": {
+    "source": "spec/finance2kg-knowledge-engineering/DESIGN.md \u00a74.3",
+    "note": "\u4e09\u786c\u89c4\u5219\u8bed\u4e49\u4ee5 DESIGN \u00a74.3 \u4e3a\u51c6\uff0c\u672c\u5904\u4ec5\u767b\u8bb0\u58f0\u660e\u4e0e\u673a\u68b0\u6821\u9a8c\u6620\u5c04\uff0c\u4e0d\u590d\u5236\u6b63\u6587\u3002",
+    "rules": [
+      {
+        "id": "HR1",
+        "name": "canonical_id_from_controlled_vocab",
+        "ref": "DESIGN \u00a74.3 \u786c\u89c4\u5219 1",
+        "policy": "canonical_id \u987b\u81ea\u53d7\u63a7\u8bcd\u8868\uff1b\u4e0d\u5728\u8bcd\u8868\u8005\u8fdb new_candidate \u65c1\u8def\u51c6\u5165\uff0cLLM \u4e0d\u5f97\u81ea\u9020 ID",
+        "checker": "e3_contract_check.check_canonical_ids"
+      },
+      {
+        "id": "HR2",
+        "name": "locator_required",
+        "ref": "DESIGN \u00a74.3 \u786c\u89c4\u5219 2",
+        "policy": "locator \u5fc5\u586b\uff1blocator_missing \u4e0d\u5f97\u8fdb E4",
+        "checker": "e3_contract_check.check_locator_required"
+      },
+      {
+        "id": "HR3",
+        "name": "unknown_is_unknown",
+        "ref": "DESIGN \u00a74.3 \u786c\u89c4\u5219 3",
+        "policy": "\u672a\u77e5\u5373\u672a\u77e5\uff1brequired \u4e3a null \u6216\u7f3a\u5931\u987b\u5217\u5165 unknown_fields\uff0c\u7981\u6b62\u731c\u6d4b\u586b\u7a7a",
+        "checker": "e3_contract_check.check_unknown_fields"
+      }
+    ]
+  }
+}

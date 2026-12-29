@@ -4,7 +4,7 @@
 
 id: F2K-COMPLIANCE-TABLE
 type: framework
-version: 1.39
+version: 1.40
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION, F2K-DECISION-RECORD]
@@ -83,7 +83,7 @@ upstream: null
 |------|------|------|
 | 视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 8 / dev-log 4 / scripts 4 / templates 6 / hooks 3 / progress 40） | **通过**（repo_stats） |
 | 树与索引无缺登无幻影 | §2.1 树登记的 spec 子目录与 `spec/` 实际枚举一致；§9 索引行双向对齐；树前已**声明省略规则**（历史快照链 / 解释器瞬时产物 / 上游模板清单以目录列示） | **通过**（rs-list） |
-| M7 账本表算术 | 样本表 56 行、分桶表行列算术自洽（形态 II 合计 147 = 基线 0 + 样本列和 147）、hits 块与机械重数一致 | **通过**（m7_stats） |
+| M7 账本表算术 | 样本表 57 行、分桶表行列算术自洽（形态 II 合计 147 = 基线 0 + 样本列和 147）、hits 块与机械重数一致 | **通过**（m7_stats） |
 | 证据账本是唯一活载体 | M7 §1 为核验轮次唯一登记处；CODE_WIKI §6 与 CHECKLIST §9 仅为派生视图 | **通过** |
 
 ## 6. 登记偏离（C-1 ~ C-9）
