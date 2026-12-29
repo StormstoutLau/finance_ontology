@@ -2,9 +2,9 @@
   <rect width="520" height="150" fill="#12161d"/>
   <text x="16" y="34" fill="#e6edf3" font-family="Segoe UI, sans-serif" font-size="15">M7 证据账本 · finance2kg</text>
   <text x="16" y="66" fill="#9aa7b4" font-family="Segoe UI, sans-serif" font-size="13">样本</text>
-  <text x="76" y="66" fill="#7ee787" font-family="Consolas, monospace" font-size="18">55</text>
+  <text x="76" y="66" fill="#7ee787" font-family="Consolas, monospace" font-size="18">56</text>
   <text x="150" y="66" fill="#9aa7b4" font-family="Segoe UI, sans-serif" font-size="13">形态 II 合计</text>
-  <text x="256" y="66" fill="#ffa657" font-family="Consolas, monospace" font-size="18">146</text>
+  <text x="256" y="66" fill="#ffa657" font-family="Consolas, monospace" font-size="18">147</text>
   <text x="330" y="66" fill="#9aa7b4" font-family="Segoe UI, sans-serif" font-size="13">视图层</text>
   <text x="400" y="66" fill="#79c0ff" font-family="Consolas, monospace" font-size="18">36</text>
   <text x="16" y="100" fill="#9aa7b4" font-family="Segoe UI, sans-serif" font-size="12">统计声明 = 机械重数；由 scripts/m7_stats.py 对账</text>
