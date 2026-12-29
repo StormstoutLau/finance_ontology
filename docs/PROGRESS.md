@@ -4,7 +4,7 @@
 
 id: F2K-PROGRESS
 type: framework
-version: 1.25
+version: 1.26
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS]
@@ -61,6 +61,7 @@ upstream: null
 | P-037 | **假设区清剿 + DA-11 自证合并轮**（调研留白收敛：H2 / H3 / H13 / H14 四条假设查证 + D11 查询三分类外部对标或自拟自证） | [RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §3.3 DA-11 / 附录 C H2 / H3 / H13 / H14 条目 | 假设区四条逐一查证：H2（BIRD-Interact arXiv 2510.05318 / BEAVER arXiv 2409.02038 论文结果表逐名次摘录，名次须带官方 verified 标志注记）；H3（KGsEval 检索复查 ACL Anthology / Semantic Scholar，或确认系历史转述失真并移出断言面）；H13（ODCS spec schema 段与 OpenMetadata 数据模型字段清单原文级直取 + canonical 六类记录逐字段映射，取证与映射同步）；H14（九维标签外部金融标签标准检索：DAML 库 / IEEE 标准目录 / LSEG 等供应商公开分类学文档，或确认无外部标准、维持自拟自证）；DA-11（Q1 纯数据 / Q2 口径 / Q3 证据结论三分类）外部对标（KGQA 查询分类学 / RAG 检索分层先例）或自拟自证完备性论证；按查证结果逐条升级 A 级（H → A）或转「不可判定 / 已证伪」（状态三态词表）；现状盘点 + 按需提案走评审链；三校验器全绿 | done（2026-12-27 调研轮，M7 样本 41：A-56 Bird-Interact UNA 成绩 + A-57 BEAVER SOTA 成绩 + A-58 ODCS 契约字段级示例 + A-59 OpenMetadata 实体面 + A-60 KQA Pro 查询类型学与 qualifier knowledge + A-61 W3C SKOS 六条原文级直取——curl + grep -F 机械逐字复验 11/11；H2 / H13 / H14 升级闭合退出假设区（收缩 5 → 2，余 H3 待查证 + H7 实施期）；DA-11 支撑强度「无」→「中」（Q2 口径 ↔ KQA Pro qualifier knowledge 同构、Q3 证据综合为治理扩展自证）；C-3 / C-4 判断 rationale 补查证结论；GICS / ISO 3166 / ISO 639 / Semantic Scholar API 不可静态直取，登记为未直取项） |
 | P-038 | **总体任务批次规划**（总纲 DESIGN §9.5 P0~P5 路线向实施批次的具体化） | [批次规划](./IMPLEMENTATION_BATCH_PLAN.md) / [DESIGN](../spec/finance2kg-knowledge-engineering/DESIGN.md) §9.5 | 产出 docs/IMPLEMENTATION_BATCH_PLAN.md：B0~B6 七批拆解（B0 实施启动批含 P-014 解锁前置、B1 / B2 = P1 学术线拆分、B3 口径线、B4 消歧融合（双前置 B2 + B3）、B5 迭代版本、B6 质量交付）+ 每批任务面 / 依赖序 / 门禁准入（真值源单点于 DESIGN §9.5）+ 里程碑 M-0 ~ M-6（M-2 = H7 闭合点：gold set v1 校准 §8.1 阈值）+ 与治理待办衔接；索引式写法（DEC-028）；实施启动前置链 = 本规划 → P-014 解锁（用户裁决）→ SPEC_PROCESS Step 9 转适用 → B0 | done |
 | P-039 | **第三轮异基座独立审查轮**（opencode/deepseek-v4.1-flash-free 单会话，与前两轮同基座 ⇒ 跨轮可比；审查项 A1–A14 含批次规划与 git 化脱敏两大专项） | [任务书](./audit/INDEPENDENT_PASS_20261228_TASK.md) / [审查报告](./audit/INDEPENDENT_PASS_20261228_REPORT.md) / [原始输出](./audit/INDEPENDENT_PASS_20261228_RAW.txt) | 审查前后零改写证明（git 工作树对账 + 基线复算）；22 条发现（1P1 + 21P2）+ 3 观察 + 2 无法判定全部作者侧逐条复核属实并同批处置；M7 样本 44 登记 | done（2026-12-28 审查处置轮：22 条发现全部核实属实——判定表跨轮读数滞后 11 条为最大簇（读数列已更新而结论列滞留）、CHECKLIST 2 / CODE_WIKI 2 / IMPLEMENTATION 2 / SPEC_PROCESS 1 / PUBLISHING 1 / PROGRESS 1 / 批次规划 1 / 任务书自指 1P1；处置 = 全部同批修正 + 判定表 §7 固定刷新清单采纳（观察 3）+ IMPL 小节号采纳（观察 1）；观察 2 暂不整改（措辞增益 vs 四文档版本级联成本，现文已含「未证实不引」语义）；作者侧另自检 1P2 = 基线生成时序缺陷（已重生成留痕）；无法判定 2 条如实登记（外部 URL 当前在线状态 / GitHub 远端实态）） |
+| P-040 | **版本级联同批绑定单步脚本化**（rs-s9ver 拦截面的执行侧根治——五连犯同型：样本 47 二连 / 48 / 51 / 52 / 54 均为受管文档 bump 时漏同步 CODE_WIKI §9 索引行版本列，机制逐次全拦零逃逸但执行侧纪律未根治） | [M7 样本 47 / 48 / 51 / 52 / 54](./M7_EVIDENCE_LOG.md) / [scripts/repo_stats.py](../scripts/repo_stats.py)（rs-s9ver 对账——检出面已机制化） / [CODE_WIKI §9](../CODE_WIKI.md)（被漏同步面） | 产出 `scripts/cascade_bump.py`：给定（受管文档路径, 新版本号）原子执行 ① front-matter version bump ② CODE_WIKI §9 对应索引行版本列同步 ③ 判定表版本注记追加位预留——单步不可分裂，同批绑定由脚本保证而非执行者纪律；验收 = 对历史五连犯场景逐一复测（脚本产出必过 rs-s9ver）+ 单元测试 + 全仓演示跑一轮零违规 | pending（2026-12-29 登记：B1-T01 派发轮教训升级提议（M7 样本 54），用户裁决「登记 P-040」） |
 
 ## 2. 三域视图
 
@@ -70,6 +71,7 @@ upstream: null
 | 独立审查 | P-016、P-017 | 全部 done |
 | 独立审查（第二轮，双基座交叉） | P-030、P-031 | 全部 done |
 | 独立审查（第三轮） | P-039 | done |
+| 级联纪律机制化 | P-040 | pending |
 | 独立审查周期化 | P-029 | pending |
 | 偏离收敛 | P-018、P-019、P-020、P-021、P-022 | done |
 | 证据升级 | P-011 | done |
@@ -94,6 +96,7 @@ P-012 已完成（2026-12-25 取证轮：FIBO 域级 25 类目 + FIRE 类型级 
 P-013 已完成（2026-12-25 取证轮：基准向量集 GV-01~GV-12 落地（DESIGN v1.7 §2.8），机械核验协议 12/12 PASS；每个口径附输入 + 期望输出）
 P-014 已解除（2026-12-28 用户裁决「解除 P-014 进入 B0 实施启动」，ADR-0007 / DEC-030）：转 in-progress——B0 实施启动批开工；DEC-026 前置生效：施工依据 = docs/B0_DETAIL_DESIGN.md（实施级细化设计，已产出），不得按 DESIGN 正文直接施工；B0 退出门禁 = 批次规划 B0 行四项
 P-014 已完成（2026-12-28 B0 收官轮，M7 样本 51）：B0 批四件任务（B0-T01 至 B0-T04）全落位，退出门禁四项主控全过，M-0 达成（release 0.1.0-empty 首发）；转 done
+P-040 已登记（2026-12-29，M7 样本 54 / 55）：版本级联单步脚本化——rs-s9ver 五连犯的执行侧根治，pending 待实施
 
 P-015 独立周期（季度回流）
 P-016、P-017 已完成（异基座独立审查轮及其处置）

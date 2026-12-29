@@ -4,7 +4,7 @@
 
 id: F2K-COMPLIANCE-TABLE
 type: framework
-version: 1.36
+version: 1.38
 status: active
 date: 2026-12-25
 depends: [F2K-SPEC-PROCESS, F2K-ASSERTION, F2K-DECISION-RECORD]
@@ -81,9 +81,9 @@ upstream: null
 
 | 判据 | 读数 | 结论 |
 |------|------|------|
-| 视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 8 / dev-log 4 / scripts 4 / templates 6 / hooks 3 / progress 39） | **通过**（repo_stats） |
+| 视图与真值源一致 | `CODE_WIKI.md` stats 机读块的 declared 与文件系统机械重数逐项一致（spec feature 1 / ADR 8 / dev-log 4 / scripts 4 / templates 6 / hooks 3 / progress 40） | **通过**（repo_stats） |
 | 树与索引无缺登无幻影 | §2.1 树登记的 spec 子目录与 `spec/` 实际枚举一致；§9 索引行双向对齐；树前已**声明省略规则**（历史快照链 / 解释器瞬时产物 / 上游模板清单以目录列示） | **通过**（rs-list） |
-| M7 账本表算术 | 样本表 54 行、分桶表行列算术自洽（形态 II 合计 143 = 基线 0 + 样本列和 143）、hits 块与机械重数一致 | **通过**（m7_stats） |
+| M7 账本表算术 | 样本表 55 行、分桶表行列算术自洽（形态 II 合计 146 = 基线 0 + 样本列和 146）、hits 块与机械重数一致 | **通过**（m7_stats） |
 | 证据账本是唯一活载体 | M7 §1 为核验轮次唯一登记处；CODE_WIKI §6 与 CHECKLIST §9 仅为派生视图 | **通过** |
 
 ## 6. 登记偏离（C-1 ~ C-9）
@@ -95,7 +95,7 @@ upstream: null
 | C-1 | 四件套文件名为 `RESEARCH.md` 等，而非 DC1 举例的 `<FEATURE>_<DOCTYPE>.md` 大写下划线形 | DC1 命名规则 | 上游模板（`spec/templates/`）与上游 38 个 feature 目录的实际形态均为 `RESEARCH.md`；全局唯一性由 front-matter `id` 承载，`dc_validator` M3 **按 id 判重、不判文件名** | **不整改（登记）**——跟随上游实际形态；改文件名会使本仓与上游四件套管道不可互换 |
 | C-2 | 未复制上游 AEF 与决策记录契约全文，改用**适配层 + `upstream` 指针** | ADR-0006 决策 5 / DC1 `upstream` 字段 | 上游 AEF v1.5.0、契约 v1.2 为权威源，只读；本仓适配层登记"判据落到哪个文件、哪个位置、由哪个校验器对账" | **不整改（登记）**——避免副本漂移；副本漂移正是上游反复治理的失效模式 |
 | C-3 | 本仓**无 git 版本控制**，J-2（提交已推送）判据无对应面 | J-2 | 2026-12-26 前：非 git 仓；之后：git 仓（main，[ADR-0006](../adr/ADR-0006-git-initialization-and-sanitized-publishing.md)） | **已裁决并执行（2026-12-26，ADR-0006）**——真值仓 git 化（main、.gitattributes 字节精确 `* -text`、单一快照不伪造逐轮历史、提交门禁 = 三校验器）+ 双仓脱敏发布（发布仓 = sanitizer 机械投影，C-9）；P-023 的「非 git 仓人工口径变体」前置同步消失 |
-| C-4 | DC6 机械触发条件（上游 P≥187）在本仓不成立 | DC6-1 | 本仓 PROGRESS 编号自 P-001 起，最高 P-039 < 187（第三轮审查 F-12 检出后刷新） | **自愿合规（登记）**——五节结构已在 IMPLEMENTATION §11 落地；不通过抬高编号来"触发"门禁 |
+| C-4 | DC6 机械触发条件（上游 P≥187）在本仓不成立 | DC6-1 | 本仓 PROGRESS 编号自 P-001 起，最高 P-040 < 187（P-040 登记轮刷新） | **自愿合规（登记）**——五节结构已在 IMPLEMENTATION §11 落地；不通过抬高编号来"触发"门禁 |
 | C-5 | A 类断言的「本机可复算（A-E1）」变体：A-17~A-21 以 E1 可重放命令 + 读数承载，**不带 URL / 原文引文**；读数含本机私有路径，**第三方不可原样重放** | 上游 FWK-ASSERTION **v1.5.0** §1 + **§1.1**（A 类证据形式增列 A-E1 本机可复算变体；三要素定义与只前向）+ 上游 SPEC_PROCESS **v1.8.2** E1 行（可重放性 = 第三方可原样重放；A-E1 三要素约束，缺内容锚不得标 E1）；上游两轴正交——断言强度 × 取证等级 | RESEARCH §2.3 五条本机断言均为可重放读数（PowerShell `Test-Path` / `Get-ChildItem` / `Get-Item`），零外部依赖；**2026-12-24 复核**：上游 E2 实测指出「复算协议仅节级声明、固定环境未写明、内容锚缺」⇒ 本轮已按上游三要素逐条补齐（[RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §2.4），内容锚齐备后满足上游 E1 资格条件；判据释义的外部锚点（原文级取证）：reproducible-builds 定义「given the same source code, build environment and build instructions, any party can recreate bit-by-bit identical copies of all specified artifacts」（https://reproducible-builds.org/docs/definition）、SLSA 构建溯源「a build that takes a git repository URI as a parameter might record the specific git commit that the URI resolved to as a dependency」（https://slsa.dev/spec/v1.2/build-provenance） | **上游已裁 + 本仓已按三要素收敛（不改标签、不改判据）**——上游 [源项目·ADR-0012](%SPEC_WORKFLOW_ROOT%/adr/ADR-0012-assertion-a-e1-local-replayable-variant.md) v1.1 `accepted`（受理批 P-190，2026-12-24）：**Q1 是**（A 类增列 A-E1 本机可复算变体，**A 标签与 A 计数口径不变**）／**Q2 成立子形态、以三要素为界**（复算协议 + 固定环境 + 内容锚齐备才可标 E1，缺内容锚不得标 E1）／**Q3 是**（`sources[].url` / `sources[].quote` 可 null = 上游框架内 B 类依赖源位，非本仓缺陷）；[源项目·ADR-0006](%SPEC_WORKFLOW_ROOT%/adr/ADR-0006-assertion-framework-dual-copy-authority.md) 附录 A 入表 **RF-002**（计入 = 是，窗口 W2）。**本仓侧落地**：5 条按三要素逐条补齐（[RESEARCH](../spec/finance2kg-knowledge-engineering/RESEARCH.md) §2.4：复算协议 / 期望读数 / 判读规则 / 内容锚——内容锚 = commit `%TEXTBOOK_ROOT%@e2b4fbd` 或内容 SHA-256 清单哈希）⇒ **层 A / 层 B 的关闭条件已满足**，C-5 由「待裁决」转为「已按上游判据收敛」。上游自身实践同形读数 616 / 82 / 534（大小写敏感口径 79 / 537，见上游 ADR-0012 §4.4 口径注；复算：`Get-ChildItem '%SPEC_WORKFLOW_ROOT%\spec' -Recurse -Filter RESEARCH.md` 后逐行匹配 `【A】` 与 http）——**本次已修正原复算命令的双反斜杠笔误**（旧写法复制即不可执行）；R1（CONSUMERS 登记）上游**受理但本批不实施**（转 Layer-1 待办 ⇒ PR-1 仍未关闭）。**残余诚实边界**：A-17 / A-18 / A-20 / A-21 的被引资产为**本地路径资产**，内容 SHA-256 锚可判定「同一性」但不保证外部第三方的「可得性」；A-19 因 `%TEXTBOOK_ROOT%` 是 git 仓（commit `e2b4fbd`）可得性最强；**上游 §6 后果条款**：C-5 **可按三要素关闭**（下游补锚后），且下游须**自行**更新判定表 C-5 与派生视图（上游零写入下游）⇒ 本仓三要素齐备比例 = **5/5**；**上游 §7 闸门触发条件**：出现「未带三要素却标 A-E1」≥1 例 ⇒ 重审是否加机械校验（当前不接门禁）；**残余边界登记面见 §6.1**（F2K-DIS-013 ~ F2K-DIS-016，4 条 open） |
 
 | C-6 | 本仓发现日志曾占用上游 `DIS-` 命名空间（`DIS-001~020`），与上游 `%SPEC_WORKFLOW_ROOT%\docs\discoveries\README.md` 的 `DIS-007~010`（及 001–006 留源项目）**同号不同义** | DC4 命名空间登记 + 本仓 ADR-0004「稳定 ID 统一 `F2K-` 前缀、不与上游重号」 | 上游 README 明写「本仓序列自 007 起」；本仓 `DIS-007~010` 曾与上游 4 条**逐号不同义**；经 2026-12-24 第二轮双基座交叉审查轮检出（M7 样本 18 / 本表 §2 DC4 行） | **已整改（登记留痕）**——本仓发现编号**全序列**迁至 `F2K-DIS-001~020`（与 ADR id 的 `F2K-ADR-` 改号先例一致），全链 115 处引用同步；**残余已闭环**：历史审计制品按「不改历史正文」保留迁移前编号 ⇒ 跨仓解析歧义登记为 **F2K-DIS-020**，已于 M7 样本 19 结案（别名对照表 + 5 件历史制品「编号已迁移」注记） |
