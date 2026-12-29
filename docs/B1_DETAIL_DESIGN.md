@@ -1,7 +1,7 @@
 ---
 id: F2K-B1-DETAIL
 type: design
-version: 1.0
+version: 1.1
 status: verified
 date: 2026-12-29
 depends: [F2K-BATCH-PLAN, F2K-B0-DETAIL, F2K-ADR-0007]
@@ -103,7 +103,7 @@ upstream: null
 | 抽取 precision ≥ 0.90 | §8 gold set 实测（首测报告 §precision 节） | H7 首测报告实测值 ≥ 0.90 |
 | locator 完整率 ≥ 0.95 | §8 自动统计（chunk/claim 表 SQL 读数） | `gatekeeper run --gates G1` reading ≥ 0.95 |
 | 数值复现 ≥ 0.85 | §8 d2_numerical_replication 批跑 | 首测报告实测值 ≥ 0.85 |
-| L1 canonical 落库 | §3 七表 + 小样本三域数据在库 | `psql \dt` 七表 + 行数 > 0 |
+| L1 canonical 落库 | §3 九表全建（六类记录六表 + claim + extraction_run + schema_migrations）+ 小样本三域数据在库 | `psql \dt` 九表 + 数据表行数 > 0 |
 | 敏感度路由 T10 | §5 任务卡 local-only 轨 + §7 注册表字段 | 台账 ledger sensitivity 列全 local-only |
 
 ---

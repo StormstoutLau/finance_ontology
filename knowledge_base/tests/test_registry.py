@@ -84,10 +84,16 @@ class TestSourceRegistryData(unittest.TestCase):
         self.assertIn("version", self.registry)
         self.assertEqual(self.registry["version"], 1)
 
-    def test_sources_empty_array_zero_data(self):
-        """B0 零数据：sources 为空数组（占位合法）。"""
-        self.assertIsInstance(self.registry["sources"], list)
-        self.assertEqual(self.registry["sources"], [])
+    def test_sources_exactly_one_s1_paper_entry(self):
+        """B1 首源：sources 恰一条 S1-001，七字段填实（B0 零数据占位已按设计演进）。"""
+        sources = self.registry["sources"]
+        self.assertIsInstance(sources, list)
+        self.assertEqual(len(sources), 1)
+        entry = sources[0]
+        self.assertEqual(entry["source_id"], "S1-001")
+        self.assertEqual(entry["tier"], "S1")
+        self.assertEqual(entry["sensitivity"], "local-only")
+        self.assertEqual(entry["publish_rights"], "internal-only")
 
     def test_no_extra_top_level_keys(self):
         self.assertEqual(set(self.registry.keys()), {"version", "sources"})

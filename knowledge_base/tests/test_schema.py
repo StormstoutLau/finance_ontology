@@ -83,8 +83,10 @@ class TestSourceRegistry(unittest.TestCase):
         src = self._find_source_def()
         self.assertIn("null", src["odcs_contract"]["type"])
 
-    def test_registry_is_empty_skeleton(self):
-        self.assertEqual(self.registry["sources"], [])
+    def test_registry_has_s1_paper_source(self):
+        """B1 首源：S1-001（Paper_Organized_v2 全集）已登记。"""
+        self.assertEqual(len(self.registry["sources"]), 1)
+        self.assertEqual(self.registry["sources"][0]["source_id"], "S1-001")
         self.assertIn("version", self.registry)
 
 

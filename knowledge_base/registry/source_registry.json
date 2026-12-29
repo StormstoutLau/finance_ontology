@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "sources": []
+  "sources": [
+    {
+      "source_id": "S1-001",
+      "tier": "S1",
+      "odcs_contract": null,
+      "sensitivity": "local-only",
+      "publish_rights": "internal-only",
+      "pit_semantics": { "as_of_supported": true, "vintage_field": null, "restated_field": null },
+      "health": { "probe": "Paper_Organized_v2_report.json", "last_status": "ok", "last_check": "2026-12-29" }
+    }
+  ]
 }
